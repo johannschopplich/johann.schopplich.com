@@ -48,7 +48,7 @@ function buildJson(): string {
     colors: toTokenGroups(colors),
   };
 
-  // Matches Prettier's JSON output, so the committed file survives `format:check`.
+  // Matches Oxfmt's JSON output, so the committed file survives `format:check`.
   return `${JSON.stringify(tokens, undefined, 2)}\n`;
 }
 
