@@ -1,9 +1,9 @@
-import Alpine from "alpinejs";
+import Alpine from 'alpinejs'
 
-let isStartScheduled = false;
+let isStartScheduled = false
 
 // Expose for DevTools debugging.
-window.Alpine = Alpine;
+window.Alpine = Alpine
 
 /**
  * Returns the Alpine instance and schedules `Alpine.start()` to run
@@ -11,9 +11,9 @@ window.Alpine = Alpine;
  */
 export function useAlpine() {
   if (!isStartScheduled) {
-    isStartScheduled = true;
-    queueMicrotask(() => Alpine.start());
+    isStartScheduled = true
+    queueMicrotask(() => Alpine.start())
   }
 
-  return Alpine;
+  return Alpine
 }

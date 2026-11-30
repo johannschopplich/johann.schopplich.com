@@ -1,12 +1,12 @@
-import type { Theme } from "@unocss/preset-wind4";
-import { defineConfig, presetIcons, presetWind4 } from "unocss";
-import { breakpoints } from "./src/breakpoints.ts";
+import type { Theme } from '@unocss/preset-wind4'
+import { defineConfig, presetIcons, presetWind4 } from 'unocss'
+import { breakpoints } from './src/breakpoints.ts'
 
 export default defineConfig<Theme>({
   cli: {
     entry: {
-      patterns: ["site/{snippets,templates}/**/*", "src/modules/**/*"],
-      outFile: "src/styles/uno.css",
+      patterns: ['site/{snippets,templates}/**/*', 'src/modules/**/*'],
+      outFile: 'src/styles/uno.css',
     },
   },
   theme: {
@@ -15,123 +15,122 @@ export default defineConfig<Theme>({
     ),
     colors: {
       primary: {
-        DEFAULT: "var(--un-color-primary)",
-        50: "var(--un-color-primary-50)",
-        100: "var(--un-color-primary-100)",
-        200: "var(--un-color-primary-200)",
-        300: "var(--un-color-primary-300)",
-        400: "var(--un-color-primary-400)",
-        500: "var(--un-color-primary-500)",
-        600: "var(--un-color-primary-600)",
-        700: "var(--un-color-primary-700)",
-        800: "var(--un-color-primary-800)",
-        900: "var(--un-color-primary-900)",
-        950: "var(--un-color-primary-950)",
-        accent: "var(--un-color-primary-accent)",
+        DEFAULT: 'var(--un-color-primary)',
+        50: 'var(--un-color-primary-50)',
+        100: 'var(--un-color-primary-100)',
+        200: 'var(--un-color-primary-200)',
+        300: 'var(--un-color-primary-300)',
+        400: 'var(--un-color-primary-400)',
+        500: 'var(--un-color-primary-500)',
+        600: 'var(--un-color-primary-600)',
+        700: 'var(--un-color-primary-700)',
+        800: 'var(--un-color-primary-800)',
+        900: 'var(--un-color-primary-900)',
+        950: 'var(--un-color-primary-950)',
+        accent: 'var(--un-color-primary-accent)',
       },
       theme: {
-        base: "var(--un-color-text)",
-        background: "var(--un-color-background)",
+        base: 'var(--un-color-text)',
+        background: 'var(--un-color-background)',
       },
       contrast: {
-        lowest: "var(--un-color-contrast-lowest)",
-        lower: "var(--un-color-contrast-lower)",
-        low: "var(--un-color-contrast-low)",
-        soft: "var(--un-color-contrast-soft)",
-        medium: "var(--un-color-contrast-medium)",
-        high: "var(--un-color-contrast-high)",
-        higher: "var(--un-color-contrast-higher)",
+        lowest: 'var(--un-color-contrast-lowest)',
+        lower: 'var(--un-color-contrast-lower)',
+        low: 'var(--un-color-contrast-low)',
+        soft: 'var(--un-color-contrast-soft)',
+        medium: 'var(--un-color-contrast-medium)',
+        high: 'var(--un-color-contrast-high)',
+        higher: 'var(--un-color-contrast-higher)',
       },
     },
     radius: {
-      DEFAULT: "0.125rem",
+      DEFAULT: '0.125rem',
     },
     text: {
-      xs: { fontSize: "0.75rem", lineHeight: "var(--un-line-height-normal)" },
-      sm: { fontSize: "0.875rem", lineHeight: "var(--un-line-height-normal)" },
-      base: { fontSize: "1rem", lineHeight: "var(--un-line-height-normal)" },
+      xs: { fontSize: '0.75rem', lineHeight: 'var(--un-line-height-normal)' },
+      sm: { fontSize: '0.875rem', lineHeight: 'var(--un-line-height-normal)' },
+      base: { fontSize: '1rem', lineHeight: 'var(--un-line-height-normal)' },
       lg: {
-        fontSize: "var(--un-text-lg)",
-        lineHeight: "var(--un-line-height-heading)",
+        fontSize: 'var(--un-text-lg)',
+        lineHeight: 'var(--un-line-height-heading)',
       },
       xl: {
-        fontSize: "var(--un-text-xl)",
-        lineHeight: "var(--un-line-height-heading)",
+        fontSize: 'var(--un-text-xl)',
+        lineHeight: 'var(--un-line-height-heading)',
       },
-      "2xl": {
-        fontSize: "var(--un-text-2xl)",
-        lineHeight: "var(--un-line-height-heading)",
+      '2xl': {
+        fontSize: 'var(--un-text-2xl)',
+        lineHeight: 'var(--un-line-height-heading)',
       },
-      "3xl": {
-        fontSize: "var(--un-text-3xl)",
-        lineHeight: "var(--un-line-height-heading)",
+      '3xl': {
+        fontSize: 'var(--un-text-3xl)',
+        lineHeight: 'var(--un-line-height-heading)',
       },
-      "4xl": {
-        fontSize: "var(--un-text-4xl)",
-        lineHeight: "var(--un-line-height-heading)",
+      '4xl': {
+        fontSize: 'var(--un-text-4xl)',
+        lineHeight: 'var(--un-line-height-heading)',
       },
     },
     font: {
-      normal: "var(--un-font-family-normal)",
-      heading: "var(--un-font-family-heading)",
+      normal: 'var(--un-font-family-normal)',
+      heading: 'var(--un-font-family-heading)',
     },
     leading: {
-      normal: "var(--un-line-height-normal)",
-      heading: "var(--un-line-height-heading)",
-      dense: "var(--un-line-height-dense)",
+      normal: 'var(--un-line-height-normal)',
+      heading: 'var(--un-line-height-heading)',
+      dense: 'var(--un-line-height-dense)',
     },
     container: {
-      prose: "70ch",
+      prose: '70ch',
     },
     spacing: {
-      gutter: "var(--un-content-gutter)",
+      gutter: 'var(--un-content-gutter)',
     },
   },
   rules: [
     [
-      "hyphenate",
+      'hyphenate',
       {
-        "overflow-wrap": "break-word",
+        'overflow-wrap': 'break-word',
 
-        "-webkit-hyphens": "auto",
-        "-webkit-hyphenate-limit-before": "4",
-        "-webkit-hyphenate-limit-after": "4",
-        "-webkit-hyphenate-limit-chars": "8 4 4",
-        "-webkit-hyphenate-limit-lines": "2",
-        "-webkit-hyphenate-limit-last": "always",
-        "-webkit-hyphenate-limit-zone": "10%",
+        '-webkit-hyphens': 'auto',
+        '-webkit-hyphenate-limit-before': '4',
+        '-webkit-hyphenate-limit-after': '4',
+        '-webkit-hyphenate-limit-chars': '8 4 4',
+        '-webkit-hyphenate-limit-lines': '2',
+        '-webkit-hyphenate-limit-last': 'always',
+        '-webkit-hyphenate-limit-zone': '10%',
 
-        hyphens: "auto",
-        "hyphenate-limit-chars": "8 4 4",
-        "hyphenate-limit-lines": "2",
-        "hyphenate-limit-last": "always",
-        "hyphenate-limit-zone": "10%",
+        hyphens: 'auto',
+        'hyphenate-limit-chars': '8 4 4',
+        'hyphenate-limit-lines': '2',
+        'hyphenate-limit-last': 'always',
+        'hyphenate-limit-zone': '10%',
       },
     ],
   ],
   shortcuts: [
     {
       headline:
-        "text-2xl/[1.15] font-heading font-600 text-contrast-higher md:text-[calc(var(--un-text-4xl)+0.5vw)] md:leading-[1.05]",
-      title: "leading-heading font-heading font-600 text-contrast-higher",
-      overline: "text-sm font-500 tracking-[0.125ch] uppercase",
-      caption: "text-xs font-600 tracking-[0.125ch] uppercase",
-      subtext: "text-sm font-500",
+        'text-2xl/[1.15] font-heading font-600 text-contrast-higher md:text-[calc(var(--un-text-4xl)+0.5vw)] md:leading-[1.05]',
+      title: 'leading-heading font-heading font-600 text-contrast-higher',
+      overline: 'text-sm font-500 tracking-[0.125ch] uppercase',
+      caption: 'text-xs font-600 tracking-[0.125ch] uppercase',
+      subtext: 'text-sm font-500',
 
-      "text-underline":
-        "underline decoration-size-$un-decoration-thickness underline-offset-$un-decoration-offset decoration-current",
+      'text-underline':
+        'underline decoration-size-$un-decoration-thickness underline-offset-$un-decoration-offset decoration-current',
 
-      "section-divider": "h-$spacing-8xl md:h-[calc(var(--spacing-8xl)*1.25)]",
+      'section-divider': 'h-$spacing-8xl md:h-[calc(var(--spacing-8xl)*1.25)]',
 
-      icon: "size-[1.25em] [&>svg]:size-full",
-      "icon-inline":
-        "inline-block select-none touch-manipulation [&>svg]:h-full [&>svg]:w-auto",
-      tag: "px-2 py-1 text-xs/[1.05] font-heading font-500 whitespace-nowrap border-1 border-solid border-theme-base rounded-full dark:border-contrast-low",
-      "action-link":
-        "inline-flex items-center -m-2 p-2 text-xs/[1.05] font-heading font-500 uppercase tracking-[0.125ch]",
+      icon: 'size-[1.25em] [&>svg]:size-full',
+      'icon-inline': 'inline-block select-none touch-manipulation [&>svg]:h-full [&>svg]:w-auto',
+      tag: 'px-2 py-1 text-xs/[1.05] font-heading font-500 whitespace-nowrap border-1 border-solid border-theme-base rounded-full dark:border-contrast-low',
+      'action-link':
+        'inline-flex items-center -m-2 p-2 text-xs/[1.05] font-heading font-500 uppercase tracking-[0.125ch]',
     },
   ],
-  safelist: ["sr-only", "invisible"],
+  safelist: ['sr-only', 'invisible'],
   outputToCssLayers: true,
   presets: [
     presetWind4({
@@ -145,11 +144,11 @@ export default defineConfig<Theme>({
     }),
     presetIcons({
       extraProperties: {
-        display: "inline-block",
-        height: "1.25em",
-        width: "1.25em",
-        "vertical-align": "text-bottom",
+        display: 'inline-block',
+        height: '1.25em',
+        width: '1.25em',
+        'vertical-align': 'text-bottom',
       },
     }),
   ],
-});
+})

@@ -5,7 +5,7 @@ icon: 🔗
 options:
   changeStatus: false
   delete: false
-  preview: "https://byjohann.link"
+  preview: 'https://byjohann.link'
 
 buttons:
   - open

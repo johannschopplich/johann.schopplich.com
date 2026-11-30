@@ -1,45 +1,44 @@
-import { colors as presetColors } from "@unocss/preset-wind4/colors";
+import { colors as presetColors } from '@unocss/preset-wind4/colors'
 
 /** Warm orange brand color. The hue stays at 39 across every step. */
 const primary = {
-  50: "oklch(97% 0.0145 39)",
-  100: "oklch(94% 0.028 39)",
-  200: "oklch(89% 0.0491 39)",
-  300: "oklch(83% 0.0785 39)",
-  400: "oklch(75% 0.117 39)",
-  500: "oklch(65% 0.1624 39)",
-  600: "oklch(55% 0.143 39)",
-  700: "oklch(46% 0.1172 39)",
-  800: "oklch(38% 0.0938 39)",
-  900: "oklch(31% 0.0731 39)",
-  950: "oklch(21% 0.0549 39)",
-};
+  50: 'oklch(97% 0.0145 39)',
+  100: 'oklch(94% 0.028 39)',
+  200: 'oklch(89% 0.0491 39)',
+  300: 'oklch(83% 0.0785 39)',
+  400: 'oklch(75% 0.117 39)',
+  500: 'oklch(65% 0.1624 39)',
+  600: 'oklch(55% 0.143 39)',
+  700: 'oklch(46% 0.1172 39)',
+  800: 'oklch(38% 0.0938 39)',
+  900: 'oklch(31% 0.0731 39)',
+  950: 'oklch(21% 0.0549 39)',
+}
 
 /**
  * Muted olive green. The hue drifts from 120 to 132 across the dark half of the
  * scale; without that shift the darkest steps read as plain gray.
  */
 const secondary = {
-  50: "oklch(97% 0.016 120)",
-  100: "oklch(94% 0.0258 120)",
-  200: "oklch(89% 0.0388 120)",
-  300: "oklch(83% 0.0546 120)",
-  400: "oklch(75% 0.0729 120)",
-  500: "oklch(65% 0.0926 120)",
-  600: "oklch(55% 0.0815 123)",
-  700: "oklch(46% 0.0668 126)",
-  800: "oklch(38% 0.0535 128)",
-  900: "oklch(31% 0.0417 130)",
-  950: "oklch(21% 0.0313 132)",
-};
+  50: 'oklch(97% 0.016 120)',
+  100: 'oklch(94% 0.0258 120)',
+  200: 'oklch(89% 0.0388 120)',
+  300: 'oklch(83% 0.0546 120)',
+  400: 'oklch(75% 0.0729 120)',
+  500: 'oklch(65% 0.0926 120)',
+  600: 'oklch(55% 0.0815 123)',
+  700: 'oklch(46% 0.0668 126)',
+  800: 'oklch(38% 0.0535 128)',
+  900: 'oklch(31% 0.0417 130)',
+  950: 'oklch(21% 0.0313 132)',
+}
 
-const { DEFAULT: _, ...stone } =
-  presetColors.stone as typeof presetColors.stone & {
-    DEFAULT: string;
-  };
+const { DEFAULT: _, ...stone } = presetColors.stone as typeof presetColors.stone & {
+  DEFAULT: string
+}
 
 /** Swatches, keyed by step. What a color is, before anything decides what it is for. */
-export const palette = { primary, secondary, stone };
+export const palette = { primary, secondary, stone }
 
 /**
  * Roles, keyed by the variant that selects them – what a color is for, either
@@ -50,7 +49,7 @@ export const palette = { primary, secondary, stone };
  */
 export const colors = {
   background: {
-    light: "oklch(99.1% 0.006 85)",
+    light: 'oklch(99.1% 0.006 85)',
     dark: stone[900],
   },
-};
+}

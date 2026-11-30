@@ -1,17 +1,17 @@
 @layer properties, theme, base, blossom-carousel, icons, foundations, components, shortcuts, default;
 
-@import "uno.css";
-@import "@blossom-carousel/core/style.css";
-@import "../generated/tokens.css";
+@import 'uno.css';
+@import '@blossom-carousel/core/style.css';
+@import '../generated/tokens.css';
 
-@import "base/base.css";
-@import "base/prose.css";
+@import 'base/base.css';
+@import 'base/prose.css';
 
-@import "components/prose.css";
-@import "components/syntax.css";
-@import "components/drauu.css";
-@import "components/image-zoom.css";
-@import "components/cross-box.css";
-@import "components/halftone.css";
-@import "components/lite-youtube.css";
-@import "components/skip-link.css";
+@import 'components/prose.css';
+@import 'components/syntax.css';
+@import 'components/drauu.css';
+@import 'components/image-zoom.css';
+@import 'components/cross-box.css';
+@import 'components/halftone.css';
+@import 'components/lite-youtube.css';
+@import 'components/skip-link.css';

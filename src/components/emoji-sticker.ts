@@ -1,6 +1,6 @@
-import { adoptStyles } from "./_shared";
+import { adoptStyles } from './_shared'
 
-let sharedSheet: CSSStyleSheet | HTMLStyleElement | undefined;
+let sharedSheet: CSSStyleSheet | HTMLStyleElement | undefined
 
 export class EmojiSticker extends HTMLElement {
   #css = `
@@ -10,32 +10,27 @@ export class EmojiSticker extends HTMLElement {
   user-select: none;
   filter: drop-shadow(0.5px 0.5px 2px rgba(0, 0, 0, 0.25));
 }
-`;
+`
 
-  #filterId: string;
-  #emoji: string;
-  #lightElement?: SVGFEPointLightElement;
-  #latestMouseEvent?: MouseEvent;
-  #rafId?: number;
+  #filterId: string
+  #emoji: string
+  #lightElement?: SVGFEPointLightElement
+  #latestMouseEvent?: MouseEvent
+  #rafId?: number
 
   constructor() {
-    super();
-    this.#filterId = `emoji-sticker-filter-${Math.random()
-      .toString(36)
-      .substring(2, 15)}`;
-    this.#emoji = this.textContent || "😀";
+    super()
+    this.#filterId = `emoji-sticker-filter-${Math.random().toString(36).substring(2, 15)}`
+    this.#emoji = this.textContent || '😀'
   }
 
   connectedCallback() {
-    this.attachShadow({ mode: "open" });
-    sharedSheet = adoptStyles(this.shadowRoot!, this.#css, sharedSheet);
+    this.attachShadow({ mode: 'open' })
+    sharedSheet = adoptStyles(this.shadowRoot!, this.#css, sharedSheet)
 
-    const filterSvg = document.createElementNS(
-      "http://www.w3.org/2000/svg",
-      "svg",
-    );
-    filterSvg.setAttribute("width", "0");
-    filterSvg.setAttribute("height", "0");
+    const filterSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+    filterSvg.setAttribute('width', '0')
+    filterSvg.setAttribute('height', '0')
 
     filterSvg.innerHTML = `
 <filter id="${this.#filterId}" color-interpolation-filters="sRGB">
@@ -46,53 +41,52 @@ export class EmojiSticker extends HTMLElement {
   <feComposite in="specularLightingEffect" in2="SourceAlpha" operator="in" result="specularComposite"></feComposite>
   <feComposite in="SourceGraphic" in2="specularComposite" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="litPaint"></feComposite>
 </filter>
-`;
+`
 
-    const span = document.createElement("span");
-    span.textContent = this.#emoji;
-    span.style.filter = `url(#${this.#filterId})`;
+    const span = document.createElement('span')
+    span.textContent = this.#emoji
+    span.style.filter = `url(#${this.#filterId})`
 
-    this.shadowRoot!.append(filterSvg, span);
+    this.shadowRoot!.append(filterSvg, span)
 
     this.#lightElement =
-      this.shadowRoot!.querySelector<SVGFEPointLightElement>("fePointLight") ??
-      undefined;
+      this.shadowRoot!.querySelector<SVGFEPointLightElement>('fePointLight') ?? undefined
 
-    window.addEventListener("mousemove", this.queueMouseMove);
+    window.addEventListener('mousemove', this.queueMouseMove)
   }
 
   disconnectedCallback() {
-    window.removeEventListener("mousemove", this.queueMouseMove);
+    window.removeEventListener('mousemove', this.queueMouseMove)
 
     if (this.#rafId) {
-      cancelAnimationFrame(this.#rafId);
-      this.#rafId = undefined;
+      cancelAnimationFrame(this.#rafId)
+      this.#rafId = undefined
     }
   }
 
   queueMouseMove = (event: MouseEvent) => {
-    this.#latestMouseEvent = event;
-    this.#rafId ||= requestAnimationFrame(this.updateLightPosition);
-  };
+    this.#latestMouseEvent = event
+    this.#rafId ||= requestAnimationFrame(this.updateLightPosition)
+  }
 
   updateLightPosition = () => {
-    this.#rafId = undefined;
+    this.#rafId = undefined
 
-    if (!this.#latestMouseEvent || !this.#lightElement) return;
+    if (!this.#latestMouseEvent || !this.#lightElement) return
 
-    const { top, left, width, height } = this.getBoundingClientRect();
-    const centerX = left + width / 2;
-    const centerY = top + height / 2;
-    const dx = Math.ceil(this.#latestMouseEvent.clientX - centerX);
-    const dy = Math.ceil(this.#latestMouseEvent.clientY - centerY);
+    const { top, left, width, height } = this.getBoundingClientRect()
+    const centerX = left + width / 2
+    const centerY = top + height / 2
+    const dx = Math.ceil(this.#latestMouseEvent.clientX - centerX)
+    const dy = Math.ceil(this.#latestMouseEvent.clientY - centerY)
 
-    this.#lightElement.setAttribute("x", dx.toString());
-    this.#lightElement.setAttribute("y", dy.toString());
+    this.#lightElement.setAttribute('x', dx.toString())
+    this.#lightElement.setAttribute('y', dy.toString())
 
-    this.#latestMouseEvent = undefined;
-  };
+    this.#latestMouseEvent = undefined
+  }
 }
 
 export function setup() {
-  customElements.define("emoji-sticker", EmojiSticker);
+  customElements.define('emoji-sticker', EmojiSticker)
 }

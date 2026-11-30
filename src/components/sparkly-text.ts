@@ -1,15 +1,15 @@
 // Forked from: https://github.com/stefanjudis/sparkly-text
 
-import { adoptStyles, prefersReducedMotion } from "./_shared";
+import { adoptStyles, prefersReducedMotion } from './_shared'
 
-let sharedSheet: CSSStyleSheet | HTMLStyleElement | undefined;
-let sparkleTemplate: Node;
+let sharedSheet: CSSStyleSheet | HTMLStyleElement | undefined
+let sparkleTemplate: Node
 
 export class SparklyText extends HTMLElement {
-  #numberOfSparkles = 3;
+  #numberOfSparkles = 3
   #sparkleSvg = `<svg width="1200" height="1200" viewBox="0 0 1200 1200" aria-hidden="true">
   <path fill="red" d="m611.04 866.16c17.418-61.09 50.25-116.68 95.352-161.42 45.098-44.742 100.94-77.133 162.17-94.062l38.641-10.68-38.641-10.68c-61.227-16.93-117.07-49.32-162.17-94.062-45.102-44.738-77.934-100.33-95.352-161.42l-11.039-38.641-11.039 38.641c-17.418 61.09-50.25 116.68-95.352 161.42-45.098 44.742-100.94 77.133-162.17 94.062l-38.641 10.68 38.641 10.68c61.227 16.93 117.07 49.32 162.17 94.062 45.102 44.738 77.934 100.33 95.352 161.42l11.039 38.641z"/>
-</svg>`;
+</svg>`
 
   #css = `
 :host {
@@ -72,115 +72,105 @@ svg path {
     rotate: 180deg;
   }
 }
-`;
+`
 
   connectedCallback() {
-    const needsSparkles = !prefersReducedMotion.matches || !this.shadowRoot;
+    const needsSparkles = !prefersReducedMotion.matches || !this.shadowRoot
 
     if (!this.shadowRoot) {
-      this.attachShadow({ mode: "open" });
+      this.attachShadow({ mode: 'open' })
     }
 
-    sharedSheet = adoptStyles(this.shadowRoot!, this.#css, sharedSheet);
-    if (!this.shadowRoot!.querySelector("slot")) {
-      this.shadowRoot!.append(document.createElement("slot"));
+    sharedSheet = adoptStyles(this.shadowRoot!, this.#css, sharedSheet)
+    if (!this.shadowRoot!.querySelector('slot')) {
+      this.shadowRoot!.append(document.createElement('slot'))
     }
 
     if (needsSparkles) {
       this.#numberOfSparkles = Number.parseInt(
-        this.getAttribute("number-of-sparkles") || `${this.#numberOfSparkles}`,
+        this.getAttribute('number-of-sparkles') || `${this.#numberOfSparkles}`,
         10,
-      );
+      )
 
       if (Number.isNaN(this.#numberOfSparkles)) {
-        throw new TypeError(`Invalid number-of-sparkles value`);
+        throw new TypeError(`Invalid number-of-sparkles value`)
       }
-      this.cleanupSparkles();
-      this.addSparkles();
+      this.cleanupSparkles()
+      this.addSparkles()
     }
 
-    prefersReducedMotion.addEventListener(
-      "change",
-      this.handleMotionPreferenceChange,
-    );
-    window.addEventListener("popstate", this.handleNavigation);
-    window.addEventListener("pageshow", this.handlePageShow);
+    prefersReducedMotion.addEventListener('change', this.handleMotionPreferenceChange)
+    window.addEventListener('popstate', this.handleNavigation)
+    window.addEventListener('pageshow', this.handlePageShow)
   }
 
   disconnectedCallback() {
-    prefersReducedMotion.removeEventListener(
-      "change",
-      this.handleMotionPreferenceChange,
-    );
-    window.removeEventListener("popstate", this.handleNavigation);
-    window.removeEventListener("pageshow", this.handlePageShow);
-    this.cleanupSparkles();
+    prefersReducedMotion.removeEventListener('change', this.handleMotionPreferenceChange)
+    window.removeEventListener('popstate', this.handleNavigation)
+    window.removeEventListener('pageshow', this.handlePageShow)
+    this.cleanupSparkles()
   }
 
   handleNavigation = () => {
     if (!prefersReducedMotion.matches) {
-      this.cleanupSparkles();
-      this.addSparkles();
+      this.cleanupSparkles()
+      this.addSparkles()
     }
-  };
+  }
 
   handlePageShow = (event: PageTransitionEvent) => {
     // If the page is being loaded from the bfcache.
     if (event.persisted && !prefersReducedMotion.matches) {
-      this.cleanupSparkles();
-      this.addSparkles();
+      this.cleanupSparkles()
+      this.addSparkles()
     }
-  };
+  }
 
   cleanupSparkles() {
-    const sparkles = this.shadowRoot!.querySelectorAll("svg");
-    sparkles.forEach((sparkle) => sparkle.remove());
+    const sparkles = this.shadowRoot!.querySelectorAll('svg')
+    sparkles.forEach((sparkle) => sparkle.remove())
   }
 
   // Declare as an arrow function to get the appropriate `this`.
   handleMotionPreferenceChange = () => {
     if (!prefersReducedMotion.matches) {
-      this.addSparkles();
+      this.addSparkles()
     }
-  };
+  }
 
   addSparkles() {
     for (let i = 0; i < this.#numberOfSparkles; i++) {
       setTimeout(() => {
         this.addSparkle((sparkle) => {
-          sparkle.style.top = `calc(${
-            Math.random() * 110 - 5
-          }% - var(--_sparkle-base-size) / 2)`;
-          sparkle.style.left = `calc(${
-            Math.random() * 110 - 5
-          }% - var(--_sparkle-base-size) / 2)`;
-        });
-      }, i * 500);
+          sparkle.style.top = `calc(${Math.random() * 110 - 5}% - var(--_sparkle-base-size) / 2)`
+          sparkle.style.left = `calc(${Math.random() * 110 - 5}% - var(--_sparkle-base-size) / 2)`
+        })
+      }, i * 500)
     }
   }
 
   addSparkle(update: (sparkle: HTMLElement) => void) {
     if (!sparkleTemplate) {
-      const span = document.createElement("span");
-      span.innerHTML = this.#sparkleSvg;
-      sparkleTemplate = span.firstElementChild!.cloneNode(true);
+      const span = document.createElement('span')
+      span.innerHTML = this.#sparkleSvg
+      sparkleTemplate = span.firstElementChild!.cloneNode(true)
     }
 
-    const sparkleWrapper = sparkleTemplate.cloneNode(true) as HTMLElement;
+    const sparkleWrapper = sparkleTemplate.cloneNode(true) as HTMLElement
 
-    const styles = getComputedStyle(this);
-    if (styles.getPropertyValue("--sparkly-text-color").trim() === "rainbow") {
-      sparkleWrapper.classList.add("rainbow");
+    const styles = getComputedStyle(this)
+    if (styles.getPropertyValue('--sparkly-text-color').trim() === 'rainbow') {
+      sparkleWrapper.classList.add('rainbow')
     }
 
-    update(sparkleWrapper);
-    this.shadowRoot!.appendChild(sparkleWrapper);
-    sparkleWrapper.addEventListener("animationiteration", () => {
-      update(sparkleWrapper);
-    });
+    update(sparkleWrapper)
+    this.shadowRoot!.appendChild(sparkleWrapper)
+    sparkleWrapper.addEventListener('animationiteration', () => {
+      update(sparkleWrapper)
+    })
   }
 }
 
 export function setup() {
-  customElements.define("sparkly-text", SparklyText);
+  customElements.define('sparkly-text', SparklyText)
 }

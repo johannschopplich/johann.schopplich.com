@@ -6,15 +6,15 @@
     &::after {
       --_cross-size: 11px;
       --_cross-thickness: 1.5px;
-      content: "";
+      content: '';
       position: absolute;
       width: var(--_cross-size);
       height: var(--_cross-size);
       background:
-        linear-gradient(var(--un-color-primary), var(--un-color-primary))
-          center / var(--_cross-thickness) 100% no-repeat,
-        linear-gradient(var(--un-color-primary), var(--un-color-primary))
-          center / 100% var(--_cross-thickness) no-repeat;
+        linear-gradient(var(--un-color-primary), var(--un-color-primary)) center /
+          var(--_cross-thickness) 100% no-repeat,
+        linear-gradient(var(--un-color-primary), var(--un-color-primary)) center / 100%
+          var(--_cross-thickness) no-repeat;
     }
 
     &::before {

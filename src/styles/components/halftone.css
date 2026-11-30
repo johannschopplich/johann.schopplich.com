@@ -31,7 +31,7 @@
       2px 2px 0 var(--un-halftone-bg, var(--un-color-background));
 
     &::before {
-      content: "";
+      content: '';
       position: absolute;
       inset: 0;
       z-index: -1;

@@ -44,7 +44,7 @@ tabs:
           listed:
             type: pages
             template: project
-            info: "{{ page.subtitle }}"
+            info: '{{ page.subtitle }}'
             label:
               de: Veröffentlichte Projekte
               en: Published Projects

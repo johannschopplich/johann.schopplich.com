@@ -47,7 +47,7 @@
       line-height: var(--un-line-height-heading);
       scroll-margin-top: var(--spacing-5xl);
 
-      & a:not([href^="http"]) {
+      & a:not([href^='http']) {
         color: inherit;
         text-decoration-line: none;
       }
@@ -73,10 +73,10 @@
       font-style: italic;
       text-align: center;
       padding: calc(2 * var(--un-prose-space-y)) 2rem;
-      quotes: "“" "”";
+      quotes: '“' '”';
 
       &:lang(de) {
-        quotes: "„" "“";
+        quotes: '„' '“';
       }
 
       &::before,
@@ -126,9 +126,7 @@
       background-color: var(--un-prose-bg-soft);
     }
 
-    &
-      :where(a, h1, h2, h3, h4, h5, h6)
-      code:not(:where(.not-prose, .not-prose *)) {
+    & :where(a, h1, h2, h3, h4, h5, h6) code:not(:where(.not-prose, .not-prose *)) {
       padding: 0;
       background-color: transparent;
     }
@@ -191,10 +189,7 @@
 
     &:is(.is-contained) {
       @media (--lg) {
-        &
-          :where(figure.is-pulled-right, figure.is-outset):not(
-            :where(.not-prose, .not-prose *)
-          ) {
+        & :where(figure.is-pulled-right, figure.is-outset):not(:where(.not-prose, .not-prose *)) {
           margin-inline-end: 0;
         }
       }
@@ -209,7 +204,7 @@
       text-align: start;
 
       &::before {
-        content: "[ FIG. " counter(figure) " ] ";
+        content: '[ FIG. ' counter(figure) ' ] ';
         font-family: var(--un-font-family-normal);
         font-size: 0.875em;
         color: var(--un-color-contrast-soft);

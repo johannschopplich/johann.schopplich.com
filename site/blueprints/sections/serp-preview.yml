@@ -1,8 +1,8 @@
 type: serp-preview
 defaultLanguagePrefix: true
 faviconUrl: /assets/icon.svg
-siteTitle: "{{ site.title.value }}"
-siteUrl: "{{ kirby.url }}"
-titleSeparator: "-"
+siteTitle: '{{ site.title.value }}'
+siteUrl: '{{ kirby.url }}'
+titleSeparator: '-'
 titleContentKey: customTitle
 descriptionContentKey: description
