@@ -180,6 +180,9 @@ importers:
       '@blossom-carousel/core':
         specifier: ^1.1.10
         version: 1.1.10
+      '@dekit/cli':
+        specifier: ^0.10.3
+        version: 0.10.3
       '@iconify-json/ri':
         specifier: ^1.2.10
         version: 1.2.10
@@ -231,9 +234,6 @@ importers:
       kirbyferry:
         specifier: ^0.2.0
         version: 0.2.0
-      mprocs:
-        specifier: ^0.9.6
-        version: 0.9.6
       oxfmt:
         specifier: ^0.80.0
         version: 0.80.0
@@ -398,6 +398,36 @@ packages:
     engines: {node: '>=20.19.0'}
     peerDependencies:
       postcss-selector-parser: ^7.1.1
+
+  '@dekit/cli@0.10.3':
+    resolution: {integrity: sha512-0iF5B/FkfmPhHKDuOrK6FuUEatGMEFSLlTFTIFbAWZpCP1Md9PPuz9Op7rod0u7Y2jK0Gutxvdx9mz/DG5f/7g==}
+    engines: {node: '>=16'}
+    hasBin: true
+
+  '@dekit/dekit-darwin-arm64@0.10.3':
+    resolution: {integrity: sha512-s/U6EigQGKpYmktZkOBn7kS5n8NqSpGma99XA0GiXiHiWbRWPRCc1U5SsarmKt/3f+N/wWOMOizXX/LXTqB/HA==}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@dekit/dekit-darwin-x64@0.10.3':
+    resolution: {integrity: sha512-r4PsSKTLjXjjtkPJN+tZgBZOr29/e0R3yzJ8PZ70E7O6HNM4EDzMU3eWhDC6rfWnvzyPmSzHwhMr29zA5WqkcQ==}
+    cpu: [x64]
+    os: [darwin]
+
+  '@dekit/dekit-linux-arm64@0.10.3':
+    resolution: {integrity: sha512-mxggQB24mZ7xOiJlGz1fQ0Av9VKUhwRd3z2/iVRQcICBccxt9KVAqImEf3uxm/QN+bmLTVJqk13BUKoVEyWbVg==}
+    cpu: [arm64]
+    os: [linux]
+
+  '@dekit/dekit-linux-x64@0.10.3':
+    resolution: {integrity: sha512-CIfA2LbsLWHBqsc9tnUpyzQVpdHVHsG7v1hBCtvtIuQFkXxazowpYS33MbhJw/Gg4NazKTxoyko4xueu4w2O9A==}
+    cpu: [x64]
+    os: [linux]
+
+  '@dekit/dekit-win32-x64@0.10.3':
+    resolution: {integrity: sha512-J0HzC8mMN34dYVV+GU/PKal811Y7WU+XIQlOtuDNrQuAoRla/to8eE7ss4MAiGOBjJ9s/OZy1DLWB3kutabvvw==}
+    cpu: [x64]
+    os: [win32]
 
   '@drauu/core@1.0.0':
     resolution: {integrity: sha512-r1fPyuKaGuNHc8vxRFUT8LxqWjJ3nx+U+zsHcEOurmJoB7uN+zpFw5kTLInfdfvQZ+qF/ebQjw1AwbGcc1XKsQ==}
@@ -2126,11 +2156,6 @@ packages:
   module-replacements@3.0.0-beta.8:
     resolution: {integrity: sha512-sc8TepP9elxoOBXEpxmhPzKKjTjbswHVcmsKGbgvm3k6jZlLu/WMV/Lfmga6IGMgHU/V3WtY2s6VEgM4nTElUQ==}
 
-  mprocs@0.9.6:
-    resolution: {integrity: sha512-sEwB5XD3/rReB47h0YbN2L5fXOLcMjF8sOEDTMr/daCLyVZfU4CegbanxO0ybiaFx0MQ/nV7yzOHmprmy2Wq9w==}
-    engines: {node: '>=0.10.0'}
-    hasBin: true
-
   mrmime@2.0.1:
     resolution: {integrity: sha512-Y3wQdFg2Va6etvQ5I82yUhGdsKrcYox6p7FfL1LbK2J4V01F9TGlepTIhnK24t7koZibmg82KGglhA1XK5IsLQ==}
     engines: {node: '>=10'}
@@ -2701,6 +2726,29 @@ snapshots:
   '@csstools/selector-specificity@6.0.0(postcss-selector-parser@7.1.4)':
     dependencies:
       postcss-selector-parser: 7.1.4
+
+  '@dekit/cli@0.10.3':
+    optionalDependencies:
+      '@dekit/dekit-darwin-arm64': 0.10.3
+      '@dekit/dekit-darwin-x64': 0.10.3
+      '@dekit/dekit-linux-arm64': 0.10.3
+      '@dekit/dekit-linux-x64': 0.10.3
+      '@dekit/dekit-win32-x64': 0.10.3
+
+  '@dekit/dekit-darwin-arm64@0.10.3':
+    optional: true
+
+  '@dekit/dekit-darwin-x64@0.10.3':
+    optional: true
+
+  '@dekit/dekit-linux-arm64@0.10.3':
+    optional: true
+
+  '@dekit/dekit-linux-x64@0.10.3':
+    optional: true
+
+  '@dekit/dekit-win32-x64@0.10.3':
+    optional: true
 
   '@drauu/core@1.0.0': {}
 
@@ -4514,8 +4562,6 @@ snapshots:
       ufo: 1.6.4
 
   module-replacements@3.0.0-beta.8: {}
-
-  mprocs@0.9.6: {}
 
   mrmime@2.0.1: {}
 
