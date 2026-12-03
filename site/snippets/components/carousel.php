@@ -40,7 +40,7 @@ $cellHeight = match ($height ?? null) {
       // A mockup-less image is sized by width, so below `md` it can end shorter
       // than the row and the cell shows through above and below it.
       $cellBg = $bgHex ?? ($mockup === 'none'
-        ? 'url(' . $image->thumbhashUri() . ') center/cover'
+        ? $image->averageColor()
         : 'var(--un-color-contrast-lower)');
 
       if ($borderHex === null && $isDocument && $bgHex !== null) {
@@ -85,7 +85,7 @@ $cellHeight = match ($height ?? null) {
               'desktop' => 'w-auto h-[min(calc((100%-1rem)*min(1,var(--max-ar)/var(--ar))),calc((100vw-2.25rem)/var(--ar)))] border border-solid border-$cell-border rounded-b-lg',
               default => 'w-auto h-[min(calc(100vw/var(--ar)),var(--cell-h))]'
             } ?>"
-            src="<?= $image->thumbhashUri() ?>"
+            data-thumbhash="<?= $image->thumbhash() ?>"
             loading="lazy"
             data-srcset="<?= $image->srcset() ?>"
             data-sizes="auto"

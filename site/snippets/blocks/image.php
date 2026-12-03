@@ -20,10 +20,11 @@ if ($image) {
     $caption = $caption->or($image->caption()->permalinksToUrls());
   }
 
-  $img = Html::img(
-    // Disable blurry images for feeds.
-    $isFeed ? $image->resize(1024)->url() : $image->thumbhashUri(),
+  $img = Html::tag(
+    'img',
+    '',
     [
+      ...($isFeed ? ['src' => $image->resize(1024)->url()] : ['data-thumbhash' => $image->thumbhash()]),
       'loading' => 'lazy',
       'data-srcset' => $image->srcset(),
       'data-sizes' => 'auto',

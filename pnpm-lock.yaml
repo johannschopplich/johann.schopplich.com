@@ -253,8 +253,8 @@ importers:
         specifier: ^6.0.3
         version: 6.0.3
       unlazy:
-        specifier: ^3.0.0
-        version: 3.0.0
+        specifier: ^3.1.0
+        version: 3.1.0
       unocss:
         specifier: ^66.7.3
         version: 66.7.3(vite@8.1.0(@types/node@26.0.1)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.0))
@@ -2491,8 +2491,8 @@ packages:
   unist-util-visit@5.1.0:
     resolution: {integrity: sha512-m+vIdyeCOpdr/QeQCu2EzxX/ohgS8KbnPDgFni4dQsfSCtpz8UqDyY5GjRru8PDKuYn7Fq19j1CQ+nJSsGKOzg==}
 
-  unlazy@3.0.0:
-    resolution: {integrity: sha512-euWn+cjn0OC/4CoSzr3P63xfXoo/UxefgtO+mZMAlNvRN4a33MxhJZsX030av9x8JNDRmXpbVwnNFFAJxTbFWA==}
+  unlazy@3.1.0:
+    resolution: {integrity: sha512-nognbDCA9tGCmAivA3+2aq1UKX9NPBV92BZ501q4WIIeyDi0F1BpmQwZ9WBSl4+higowVzcdaOWRp4eaeoAf8A==}
 
   unocss@66.7.3:
     resolution: {integrity: sha512-fxqGxDIAxzWhc6ZI6czx/xW/z8Z4UMiPs/XcwzR7WczTQjeHsrzvuk7UZLzMHUQRdLMEBCw1b1omUv9BpEzKOg==}
@@ -4919,7 +4919,7 @@ snapshots:
       unist-util-is: 6.0.1
       unist-util-visit-parents: 6.0.2
 
-  unlazy@3.0.0: {}
+  unlazy@3.1.0: {}
 
   unocss@66.7.3(vite@8.1.0(@types/node@26.0.1)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.0)):
     dependencies:

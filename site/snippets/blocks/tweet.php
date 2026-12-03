@@ -84,7 +84,7 @@ if ($isFeed): ?>
 
     <?php if ($image): ?>
       <img
-        src="<?= $image->thumbhashUri() ?>"
+        data-thumbhash="<?= $image->thumbhash() ?>"
         data-srcset="<?= $image->srcset() ?>"
         data-sizes="auto"
         width="<?= $image->width() ?>"

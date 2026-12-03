@@ -17,7 +17,7 @@ $isFeed = preg_match('/feeds\/(?:rss|json)$/', Url::current());
   <?php foreach ($query as $image): ?>
     <figure>
       <img
-        src="<?= $isFeed ? $image->resize(1024)->url() : $image->thumbhashUri() ?>"
+        <?= attr($isFeed ? ['src' => $image->resize(1024)->url()] : ['data-thumbhash' => $image->thumbhash()]) ?>
         loading="lazy"
         data-srcset="<?= $image->srcset() ?>"
         data-sizes="auto"

@@ -4,8 +4,8 @@
   "packageManager": "pnpm@12.16.1",
   "scripts": {
     "tokens": "node scripts/build-tokens.ts",
-    "inline": "esbuild src/inline/*.js --minify --outdir=public/dist/inline",
-    "dev": "rm -rf public/dist && pnpm run tokens && dekit up && dekit attach",
+    "inline": "esbuild src/inline/*.js --minify --outdir=public/dist/inline && cp node_modules/unlazy/dist/unlazy.inline-decoder.iife.js public/dist/inline/",
+    "dev": "rm -rf public/dist && pnpm run tokens && pnpm run inline && dekit up && dekit attach",
     "build": "pnpm run tokens && unocss && vite build && pnpm run inline",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
@@ -40,7 +40,7 @@
     "postcss-import": "^16.1.1",
     "postcss-nesting": "^14.0.0",
     "typescript": "^6.0.3",
-    "unlazy": "^3.0.0",
+    "unlazy": "^3.1.0",
     "unocss": "^66.7.3",
     "vite": "^8.1.0",
     "vite-plugin-full-reload": "^1.2.0"
