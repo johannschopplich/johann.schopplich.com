@@ -6,6 +6,29 @@ noCvSs = true
 exportGlyphNames = false
 webfontFormats = ['WOFF2']
 
+[buildPlans.IosevkaAile.subset.exclude]
+ranges = [
+  [1024, 1423],     # Cyrillic, Cyrillic Supplement, Armenian.
+  [3584, 3711],     # Thai.
+  [4256, 4351],     # Georgian.
+  [6832, 6911],     # Combining Diacritical Marks Extended.
+  [7296, 7311],     # Cyrillic Extended-C.
+  [7424, 7679],     # Phonetic Extensions through Combining Diacritical Marks Supplement.
+  [7936, 8191],     # Greek Extended.
+  [8704, 9471],     # Mathematical Operators through Enclosed Alphanumerics.
+  [9472, 9599],     # Box Drawing.
+  [9632, 11263],    # Geometric Shapes through Miscellaneous Symbols and Arrows.
+  [11744, 11775],   # Cyrillic Extended-A.
+  [11776, 11903],   # Supplemental Punctuation.
+  [12800, 13055],   # Enclosed CJK Letters and Months.
+  [19904, 19967],   # Yijing Hexagram Symbols.
+  [42560, 42655],   # Cyrillic Extended-B.
+  [42752, 42783],   # Modifier Tone Letters.
+  [43264, 43311],   # Kayah Li.
+  [57344, 63743],   # Private Use Area.
+  [65536, 1114111], # Supplementary planes.
+]
+
 [buildPlans.IosevkaAile.variants]
 inherits = "ss14"
 
