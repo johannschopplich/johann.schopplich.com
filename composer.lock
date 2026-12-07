@@ -1248,16 +1248,16 @@
         },
         {
             "name": "johannschopplich/kirby-helpers",
-            "version": "7.2.0",
+            "version": "7.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/johannschopplich/kirby-helpers.git",
-                "reference": "d6f187eb87479110c9a0aa0b890b3b58484d60cc"
+                "reference": "b246c5aef015a4a9eab654d82542823ec0d03ca2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/johannschopplich/kirby-helpers/zipball/d6f187eb87479110c9a0aa0b890b3b58484d60cc",
-                "reference": "d6f187eb87479110c9a0aa0b890b3b58484d60cc",
+                "url": "https://api.github.com/repos/johannschopplich/kirby-helpers/zipball/b246c5aef015a4a9eab654d82542823ec0d03ca2",
+                "reference": "b246c5aef015a4a9eab654d82542823ec0d03ca2",
                 "shasum": ""
             },
             "require": {
@@ -1267,7 +1267,7 @@
             },
             "require-dev": {
                 "getkirby/cms": "^5 || ^6",
-                "phpunit/phpunit": "^12"
+                "phpunit/phpunit": "^13"
             },
             "type": "kirby-plugin",
             "extra": {
@@ -1292,7 +1292,7 @@
                 {
                     "name": "Johann Schopplich",
                     "email": "hello@johannschopplich.com",
-                    "homepage": "https://johannschopplich.com"
+                    "homepage": "https://johann.schopplich.com"
                 }
             ],
             "description": "Environment variables, meta tags, sitemap, redirects, and Vite",
@@ -1309,7 +1309,7 @@
             ],
             "support": {
                 "issues": "https://github.com/johannschopplich/kirby-helpers/issues",
-                "source": "https://github.com/johannschopplich/kirby-helpers/tree/v7.2.0"
+                "source": "https://github.com/johannschopplich/kirby-helpers/tree/v7.4.0"
             },
             "funding": [
                 {
@@ -1317,7 +1317,8 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-11-04T07:06:02+00:00"
+            "time": "2026-12-07T10:06:27+00:00",
+            "published-time": "2026-12-07T10:06:54+00:00"
         },
         {
             "name": "johannschopplich/kirby-serp-preview",
@@ -3292,5 +3293,5 @@
     "prefer-lowest": false,
     "platform": {},
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }
