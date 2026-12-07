@@ -15,7 +15,7 @@ class ProjectPage extends \Kirby\Cms\Page
     public function metadata(): array
     {
         $description = $this->description()->or($this->text()->toExcerpt(140))->value();
-        $thumbnail = $this->thumbnail()->toFile()?->resize(1200);
+        $thumbnail = $this->thumbnail()->toFile()?->thumb('thumbnail');
 
         $creativeWork = [
             'name' => $this->title()->value(),

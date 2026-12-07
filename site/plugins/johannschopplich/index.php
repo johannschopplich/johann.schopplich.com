@@ -143,7 +143,7 @@ App::plugin('johannschopplich/website', [
             }
 
             $aboutPage = $this->find('about');
-            $portrait = ($aboutPage?->thumbnail()->toFile() ?? $aboutPage?->image())?->resize(1200);
+            $portrait = ($aboutPage?->thumbnail()->toFile() ?? $aboutPage?->image())?->thumb('thumbnail');
             if ($portrait) {
                 $person['image'] = [
                     '@type' => 'ImageObject',

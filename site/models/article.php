@@ -9,7 +9,7 @@ class ArticlePage extends \Kirby\Cms\Page
         $author = $this->author()->toUser()?->name()->value()
             ?: $this->kirby()->users()->first()?->name()->value()
             ?: $site->title()->value();
-        $thumbnail = $this->thumbnail()->toFile()?->resize(1200);
+        $thumbnail = $this->thumbnail()->toFile()?->thumb('thumbnail');
         $published = $this->published()->toDate('Y-m-d');
 
         $blogPosting = [
