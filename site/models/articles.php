@@ -5,12 +5,14 @@ use Kirby\Exception\Exception;
 
 class ArticlesPage extends \Kirby\Cms\Page
 {
+    private \Kirby\Cms\Pages|null $paginated = null;
+
     public function paginated(): \Kirby\Cms\Pages
     {
         $articles = $this->kirby()->collection('articles');
 
         try {
-            return $articles->paginate(6);
+            return $this->paginated ??= $articles->paginate(6);
         } catch (Exception) {
             // Kirby rejects a non-numeric page param with a generic exception, which renders as a 500.
             throw new ErrorPageException();
