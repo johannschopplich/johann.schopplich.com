@@ -163,9 +163,17 @@ App::plugin('johannschopplich/website', [
         }
     ],
     'pageMethods' => [
+        // Returns the params of the page's own URL; a page model overrides this default.
+        'urlParams' => function (): array|null {
+            return null;
+        },
+        'selfUrl' => function (string|null $languageCode = null): string {
+            $params = $this->urlParams();
+            return $this->urlForLanguage($languageCode, $params ? ['params' => $params] : null);
+        },
         // Each translation is its own WebPage, so these `@id`s use the language URL.
         'webPageId' => function (): string {
-            return $this->url() . '#webpage';
+            return $this->selfUrl() . '#webpage';
         },
         'breadcrumbId' => function (): string {
             return $this->url() . '#breadcrumb';

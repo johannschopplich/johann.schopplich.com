@@ -6,6 +6,7 @@ use Kirby\Cms\Site;
 
 return function (App $kirby, Site $site, Page $page): array {
     return [
+        'params' => $page->urlParams(),
         'jsonld' => [
             'Person' => $site->person(),
             'WebSite' => [
@@ -18,7 +19,7 @@ return function (App $kirby, Site $site, Page $page): array {
             ],
             'WebPage' => [
                 '@id' => $page->webPageId(),
-                'url' => $page->url(),
+                'url' => $page->selfUrl(),
                 'name' => $page->customTitle()->or($page->title())->value(),
                 'inLanguage' => $kirby->languageCode(),
                 'isPartOf' => $site->webSiteReference()

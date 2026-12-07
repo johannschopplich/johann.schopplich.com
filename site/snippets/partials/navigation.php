@@ -40,7 +40,7 @@
       <?php endif ?>
       <?php if ($language->code() === $kirby->languageCode()): ?>
         <a
-          href="<?= $page->urlForLanguage($language->code()) ?>"
+          href="<?= $page->selfUrl($language->code()) ?>"
           hreflang="<?= $language->code() ?>"
           aria-current="page"
           class="no-underline"
@@ -48,7 +48,7 @@
         >[<?= $language->code() ?>]</a>
       <?php else: ?>
         <a
-          href="<?= $page->urlForLanguage($language->code()) ?>"
+          href="<?= $page->selfUrl($language->code()) ?>"
           hreflang="<?= $language->code() ?>"
           class="link-default text-contrast-medium hover:text-contrast-higher"
           aria-label="<?= $language->name() ?>"
