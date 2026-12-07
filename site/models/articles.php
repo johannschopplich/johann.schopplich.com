@@ -1,10 +1,20 @@
 <?php
 
+use Kirby\Exception\ErrorPageException;
+use Kirby\Exception\Exception;
+
 class ArticlesPage extends \Kirby\Cms\Page
 {
     public function paginated(): \Kirby\Cms\Pages
     {
-        return $this->kirby()->collection('articles')->paginate(6);
+        $articles = $this->kirby()->collection('articles');
+
+        try {
+            return $articles->paginate(6);
+        } catch (Exception) {
+            // Kirby rejects a non-numeric page param with a generic exception, which renders as a 500.
+            throw new ErrorPageException();
+        }
     }
 
     /** Google wants each page of a listing as its own canonical URL rather than page 1. */
