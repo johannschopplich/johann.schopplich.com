@@ -9,7 +9,7 @@ class ProfilePage extends \Kirby\Cms\Page
                 'WebPage' => [
                     '@type' => 'ProfilePage',
                     'mainEntity' => $this->site()->personReference(),
-                    'dateModified' => $this->modified('yyyy-MM-dd')
+                    'dateModified' => $this->modified('Y-m-d')
                 ]
             ]
         ];

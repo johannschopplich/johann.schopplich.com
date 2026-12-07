@@ -22,7 +22,7 @@ class ArticlePage extends \Kirby\Cms\Page
             'author' => $site->personReference(),
             'publisher' => $site->personReference(),
             'datePublished' => $published,
-            'dateModified' => $this->modified('yyyy-MM-dd')
+            'dateModified' => $this->modified('Y-m-d')
         ];
 
         if ($thumbnail) {
