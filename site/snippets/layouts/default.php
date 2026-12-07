@@ -27,6 +27,7 @@ https://github.com/johannschopplich/johann.schopplich.com
 
   <?php $meta = $page->meta() ?>
   <?= $meta->robots() ?>
+  <?= $meta->alternates() ?>
   <?= $meta->jsonld() ?>
   <?= $meta->social() ?>
 
@@ -34,11 +35,6 @@ https://github.com/johannschopplich/johann.schopplich.com
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-
-  <?php foreach ($kirby->languages() as $language): ?>
-    <?php if ($language->code() === $kirby->languageCode()) continue ?>
-    <link rel="alternate" hreflang="<?= $language->code() ?>" href="<?= $page->urlForLanguage($language->code()) ?>">
-  <?php endforeach ?>
 
   <link rel="alternate" type="application/rss+xml" title="<?= $site->title()->escape() ?>" href="<?= url('feeds/rss') ?>">
   <link rel="alternate" type="application/json" title="<?= $site->title()->escape() ?>" href="<?= url('feeds/json') ?>">
