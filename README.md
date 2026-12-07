@@ -18,7 +18,7 @@ It's also where my Kirby + Vite setup was worked out in the first place – the 
 
 ## How It's Built
 
-- [Kirby 5](https://getkirby.com) – flat-file CMS, content as folders and text files
+- [Kirby 6](https://getkirby.com) – flat-file CMS, content as folders and text files
 - [Vite](https://vite.dev) + [UnoCSS](https://unocss.dev) (preset-wind4) + TypeScript – styling and frontend build
 - [kirby-helpers](https://github.com/johannschopplich/kirby-helpers) – meta, redirects, robots.txt and sitemap
 - [Kirby Copilot](https://kirby.tools/copilot) + [Kirby Content Translator](https://kirby.tools/content-translator) – Panel writing aids
