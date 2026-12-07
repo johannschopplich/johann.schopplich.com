@@ -35,6 +35,7 @@ return [
         'quality' => 85,
         'presets' => [
             'default' => ['format' => 'webp', 'quality' => 85],
+            'thumbnail' => ['width' => 1200]
         ],
         'srcsets' => [
             'default' => [
