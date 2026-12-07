@@ -14,7 +14,7 @@ fields:
       web: Web
   image:
     label: field.blocks.image.name
-    type: files
+    type: filepicker
     query: page.files.template("image")
     multiple: false
     uploads:

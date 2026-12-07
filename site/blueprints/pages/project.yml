@@ -80,7 +80,7 @@ tabs:
                     label:
                       de: Datei
                       en: File
-                    type: files
+                    type: filepicker
                     multiple: false
                     query: page.files.filterBy("template", "not in", ["image"])
                     uploads:

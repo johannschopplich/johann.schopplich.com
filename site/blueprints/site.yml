@@ -62,7 +62,7 @@ tabs:
                 label:
                   de: Beliebte Artikel
                   en: Popular Articles
-                type: pages
+                type: pagepicker
                 query: kirby.page("blog")
                 image:
                   query: page.thumbnail.toFile
@@ -96,7 +96,7 @@ tabs:
                 label:
                   de: Verlinkte Seiten
                   en: Linked Pages
-                type: pages
+                type: pagepicker
                 image:
                   query: page.thumbnail.toFile
                   cover: true

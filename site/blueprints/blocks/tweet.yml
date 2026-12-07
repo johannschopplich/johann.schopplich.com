@@ -57,7 +57,7 @@ fields:
     label:
       de: Profilbild
       en: Avatar
-    type: files
+    type: filepicker
     query: model.images
     multiple: false
     uploads:
@@ -67,7 +67,7 @@ fields:
       external: true
   image:
     label: field.blocks.image.name
-    type: files
+    type: filepicker
     query: model.images
     multiple: false
     image:
