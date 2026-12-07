@@ -19,6 +19,7 @@ return [
         'generic.more' => 'Mehr',
         'generic.contact' => 'Sag Hallo',
         'articles.all' => 'Alle Artikel',
+        'articles.page' => 'Seite {number}',
         'articles.latest' => 'Schriftstücke',
         'articles.more' => 'Alle Artikel',
         'articles.popular' => 'Artikel, die mir wichtig sind',
