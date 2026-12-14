@@ -41,7 +41,6 @@ process.stdout.write(
 
 function buildJson(): string {
   const tokens = {
-    palette: toTokenGroups(palette),
     colors: toTokenGroups(colors),
   }
 

@@ -4,15 +4,6 @@ use Kirby\Cms\Language;
 use Kirby\Http\Response;
 
 return [
-    [
-        'pattern'  => 'feeds/rss.xsl',
-        'language' => '*',
-        'method'   => 'GET',
-        'action'   => fn (Language $language) => new Response(
-            snippet('feed/rss.xsl', [], true),
-            'text/xml'
-        )
-    ],
     // Serve `md` content representations when `Accept: text/markdown` is requested.
     [
         'pattern'  => '(:all)',
