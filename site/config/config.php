@@ -93,7 +93,8 @@ return [
                 'apiKey' => env('GOOGLE_API_KEY', 'YOUR_API_KEY')
             ]
         ],
-        'completion' => false
+        'completion' => false,
+        'agents' => true
     ]
 
 ];
