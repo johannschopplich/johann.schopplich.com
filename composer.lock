@@ -1142,16 +1142,16 @@
         },
         {
             "name": "johannschopplich/kirby-copilot",
-            "version": "4.3.0",
+            "version": "4.3.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/kirby-tools/kirby-copilot.git",
-                "reference": "961034b5e401a85e7b334558c12b8b5f7efaacdd"
+                "reference": "332ff563f92cd0234fc7e83c67f0f8569de8817e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/kirby-tools/kirby-copilot/zipball/961034b5e401a85e7b334558c12b8b5f7efaacdd",
-                "reference": "961034b5e401a85e7b334558c12b8b5f7efaacdd",
+                "url": "https://api.github.com/repos/kirby-tools/kirby-copilot/zipball/332ff563f92cd0234fc7e83c67f0f8569de8817e",
+                "reference": "332ff563f92cd0234fc7e83c67f0f8569de8817e",
                 "shasum": ""
             },
             "require": {
@@ -1206,10 +1206,10 @@
             ],
             "support": {
                 "issues": "https://github.com/kirby-tools/kirby-copilot/issues",
-                "source": "https://github.com/kirby-tools/kirby-copilot/tree/v4.3.0"
+                "source": "https://github.com/kirby-tools/kirby-copilot/tree/v4.3.1"
             },
-            "time": "2026-12-14T14:45:38+00:00",
-            "published-time": "2026-12-14T14:47:42+00:00"
+            "time": "2026-12-16T06:27:52+00:00",
+            "published-time": "2026-12-16T06:28:00+00:00"
         },
         {
             "name": "johannschopplich/kirby-headless",
