@@ -7,8 +7,8 @@
     "johannschopplich/kirby-headless": "^8",
     "johannschopplich/kirby-serp-preview": "^2",
     "johannschopplich/kirby-copilot": "^4",
-    "tobimori/kirby-thumbhash": "^3.1",
-    "league/html-to-markdown": "^5.1",
+    "tobimori/kirby-thumbhash": "^3",
+    "league/html-to-markdown": "^5",
     "ozdemirburak/iris": "^5"
   },
   "scripts": {
