@@ -66,14 +66,6 @@ tabs:
                     label: URL
                     type: url
                     width: 1/2
-                  isEducation:
-                    label:
-                      de: Ausbildung
-                      en: Education
-                    type: toggle
-                    help:
-                      de: Zeichnet den Balken schraffiert.
-                      en: Draws the bar hatched.
                   summary:
                     label:
                       de: Zusammenfassung

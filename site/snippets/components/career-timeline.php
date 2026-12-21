@@ -27,7 +27,8 @@ $yearLines = 'background-image: repeating-linear-gradient(to right, var(--un-col
 
 $barClass = fn (array $stage) => match (true) {
   $stage['isCurrent'] => 'bg-primary-accent',
-  $stage['entry']->isEducation()->toBool() => 'bg-theme-background bg-[image:repeating-linear-gradient(-45deg,var(--un-color-contrast-soft)_0_1px,transparent_1px_6px)] border-1 border-solid border-contrast-medium',
+  // The last entry is the degree.
+  $stage['entry']->isLast() => 'bg-theme-background bg-[image:repeating-linear-gradient(-45deg,var(--un-color-contrast-soft)_0_1px,transparent_1px_6px)] border-1 border-solid border-contrast-medium',
   default => 'bg-contrast-lower border-1 border-solid border-current'
 };
 
