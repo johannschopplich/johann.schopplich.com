@@ -1,0 +1,9 @@
+name:
+  de: Stimme
+  en: Voice
+icon: quote
+wysiwyg: true
+preview: fields
+fields:
+  voice:
+    extends: fields/voice

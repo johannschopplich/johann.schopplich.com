@@ -1,0 +1,20 @@
+name:
+  de: Ausgewählte Arbeiten
+  en: Selected Work
+icon: dashboard
+wysiwyg: true
+preview: fields
+fields:
+  projects:
+    label:
+      de: Projekte
+      en: Projects
+    type: pagepicker
+    query: kirby.page("projects").children.listed
+    max: 3
+    subpages: false
+    info: '{{ page.subtitle }}'
+    image:
+      query: page.thumbnail.toFile
+      cover: true
+      back: white

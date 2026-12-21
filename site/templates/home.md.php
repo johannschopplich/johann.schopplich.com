@@ -19,33 +19,31 @@ $parts = [
   )),
 ];
 
-if ($packages !== []) {
-  $parts[] = '## Packages';
+foreach ($page->sections()->toBlocks() as $block) {
+  if ($block->type() === 'home-packages' && $packages !== []) {
+    $parts[] = '## Packages';
 
-  foreach ($packages as $package) {
-    $parts[] = implode("\n", [
-      '### ' . $package['name'],
-      '- **URL:** ' . $package['url'],
-      '- **Monthly downloads:** ' . $package['monthlyDownloads'],
-      '',
-      html_entity_decode(strip_tags($package['description']))
-    ]);
+    foreach ($packages as $package) {
+      $parts[] = implode("\n", [
+        '### ' . $package['name'],
+        '- **URL:** ' . $package['url'],
+        '- **Monthly downloads:** ' . $package['monthlyDownloads'],
+        '',
+        html_entity_decode(strip_tags($package['description']))
+      ]);
+    }
   }
-}
 
-if ($voice = $page->openSourceVoice()->toListedPage()) {
-  $parts[] = snippet('llm/voice', ['voice' => $voice], true);
-}
+  if ($block->type() === 'home-projects' && ($projects = $block->projects()->toListedPages())->isNotEmpty()) {
+    $parts[] = '## Selected Work';
+    $parts[] = implode("\n", $projects->values(
+      fn ($project) => '- [' . $project->title()->value() . '](' . $project->markdownUrl() . ') – ' . $project->subtitle()->value()
+    ));
+  }
 
-if (($projects = $page->selectedProjects()->toListedPages())->isNotEmpty()) {
-  $parts[] = '## Selected Work';
-  $parts[] = implode("\n", $projects->values(
-    fn ($project) => '- [' . $project->title()->value() . '](' . $project->markdownUrl() . ') – ' . $project->subtitle()->value()
-  ));
-}
-
-if ($voice = $page->closingVoice()->toListedPage()) {
-  $parts[] = snippet('llm/voice', ['voice' => $voice], true);
+  if ($block->type() === 'voice' && ($voice = $block->voice()->toListedPage())) {
+    $parts[] = snippet('llm/voice', ['voice' => $voice], true);
+  }
 }
 
 echo renderMarkdown(...$parts);

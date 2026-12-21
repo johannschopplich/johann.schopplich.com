@@ -47,6 +47,18 @@ tabs:
                     type: url
                     required: true
               text: fields/blocks
+              sections:
+                label:
+                  de: Sektionen
+                  en: Sections
+                type: blocks
+                translate: false
+                fieldsets:
+                  - home-articles
+                  - home-packages
+                  - home-projects
+                  - home-photos
+                  - voice
               headline02:
                 label: Open Source
                 type: headline
@@ -72,43 +84,6 @@ tabs:
                     marks:
                       - italic
                     required: true
-              openSourceVoice:
-                extends: fields/voice
-                label:
-                  de: Stimme unter Open Source
-                  en: Voice Below Open Source
-              headline03:
-                label:
-                  de: Ausgewählte Arbeiten
-                  en: Selected Work
-                type: headline
-              selectedProjects:
-                label:
-                  de: Projekte
-                  en: Projects
-                type: pagepicker
-                query: kirby.page("projects").children.listed
-                max: 3
-                subpages: false
-                info: '{{ page.subtitle }}'
-                image:
-                  query: page.thumbnail.toFile
-                  cover: true
-                  back: white
-                translate: false
-                help:
-                  de: Ohne Auswahl entfällt die Sektion.
-                  en: Without a selection, the section is left out.
-              headline04:
-                label:
-                  de: Seitenende
-                  en: End of the Page
-                type: headline
-              closingVoice:
-                extends: fields/voice
-                label:
-                  de: Stimme am Seitenende
-                  en: Voice at the End of the Page
 
       - width: 1/3
         sections:

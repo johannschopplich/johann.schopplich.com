@@ -55,103 +55,14 @@
   </div>
 </div>
 
-<div class="section-divider"></div>
+<?php foreach ($page->sections()->toBlocks() as $block): ?>
+  <?php $section = snippet('blocks/' . $block->type(), ['block' => $block, 'packages' => $packages], true) ?>
+  <?php if (trim($section) !== ''): ?>
+    <div class="section-divider"></div>
 
-<?php snippet('components/section-head', [
-  'title' => t('articles.latest'),
-  'url' => page('blog')->url(),
-  'label' => t('articles.more')
-]) ?>
-
-<div class="border-y border-solid border-contrast-low dark:border-contrast-lower">
-    <div class="px-lg md:px-gutter">
-    <div class="overflow-hidden max-w-screen-lg">
-      <?php snippet('components/article-grid', [
-        'query' => $kirby->collection('articles')->paginate(4),
-        'level' => 3
-      ]) ?>
-    </div>
-  </div>
-</div>
-
-<?php if ($packages !== []): ?>
-  <div class="section-divider"></div>
-
-  <?php snippet('components/section-head', [
-    'title' => t('packages'),
-    'url' => 'https://github.com/johannschopplich',
-    'label' => t('packages.more'),
-    'isExternal' => true
-  ]) ?>
-
-  <div class="border-y border-solid border-contrast-low dark:border-contrast-lower">
-    <div class="max-sm:pl-lg sm:px-lg md:px-gutter">
-      <div class="overflow-hidden max-w-screen-lg">
-        <?php snippet('components/package-stats', ['packages' => $packages]) ?>
-      </div>
-    </div>
-  </div>
-<?php endif ?>
-
-<?php if ($voice = $page->openSourceVoice()->toListedPage()): ?>
-  <div class="section-divider"></div>
-
-  <?php snippet('components/voice', ['voice' => $voice, 'isHeadline' => true]) ?>
-<?php endif ?>
-
-<?php $projects = $page->selectedProjects()->toListedPages() ?>
-<?php if ($projects->isNotEmpty()): ?>
-  <div class="section-divider"></div>
-
-  <?php snippet('components/section-head', [
-    'title' => t('projects.selected'),
-    'url' => page('projects')->url(),
-    'label' => t('project.allWorks')
-  ]) ?>
-
-  <div class="border-y border-solid border-contrast-low dark:border-contrast-lower">
-    <div class="px-lg md:px-gutter">
-      <div class="overflow-hidden max-w-screen-lg">
-        <?php snippet('components/project-grid', ['query' => $projects, 'level' => 3]) ?>
-      </div>
-    </div>
-  </div>
-<?php endif ?>
-
-<?php if ($photography = page('photography')): ?>
-  <?php $query = $photography
-    ->files()
-    ->shuffle()
-    ->filterBy('ratio', '<', '1')
-    ->limit(5)
-  ?>
-
-  <div class="section-divider"></div>
-
-  <?php snippet('components/section-head', [
-    'title' => t('photography'),
-    'url' => $photography->url(),
-    'label' => t('photography.more'),
-    'marginClass' => 'mb-3xl'
-  ]) ?>
-
-  <?php snippet('components/carousel', ['query' => $query], slots: true) ?>
-  <div class="shrink-0 min-w-0">
-    <div class="relative flex items-center justify-center h-$cell-h aspect-[4/5] bg-contrast-lowest outline outline-1 -outline-offset-2 outline-transparent hover:outline-current">
-      <a href="<?= $query->first()->parent()->url() ?>" class="action-link link-default">
-        <span class="absolute inset-0" aria-hidden="true"></span>
-        <?= t('photography.more') ?><span class="i-tabler-arrow-right ml-1" aria-hidden="true"></span>
-      </a>
-    </div>
-  </div>
-  <?php endsnippet() ?>
-<?php endif ?>
-
-<?php if ($voice = $page->closingVoice()->toListedPage()): ?>
-  <div class="section-divider"></div>
-
-  <?php snippet('components/voice', ['voice' => $voice, 'isHeadline' => true]) ?>
-<?php endif ?>
+    <?= $section ?>
+  <?php endif ?>
+<?php endforeach ?>
 
 <div class="pb-8xl"></div>
 <?php endsnippet() ?>
