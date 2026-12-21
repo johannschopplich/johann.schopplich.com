@@ -1,0 +1,48 @@
+<?php
+
+/** @var \Kirby\Cms\Block $block */
+
+?>
+<div class="relative px-lg pt-5xl max-w-screen-lg md:px-gutter md:pt-8xl">
+  <div class="prose" style="--un-decoration-color: transparent; --un-prose-links: var(--un-color-link);">
+    <h1 class="headline" style="--un-decoration-offset: max(2px, 0.1em);">
+      <?php
+      $words = explode(' ', $block->heading());
+      $lastWord = array_pop($words);
+      $rest = implode(' ', $words);
+      $leadLines = $rest === '' ? [] : explode('<br>', $rest);
+      foreach ($leadLines as $i => $line) {
+        if ($i > 0) echo '<br>';
+        if ($line !== '') echo '<scramble-text from="left">' . $line . '</scramble-text>';
+      }
+      ?>
+      <span class="whitespace-nowrap">
+        <scramble-text from="random"><?= $lastWord ?></scramble-text>
+        <a
+          href="<?= page('about')->url() ?>"
+          class="icon-inline h-[0.825em]"
+          data-sticker="svg"
+        >
+          <?= icon('johann.svg') ?>
+          <span class="sr-only"><?= page('about')->title()->escape() ?></span>
+        </a>
+      </span>
+    </h1>
+
+    <?php if ($block->text()->isNotEmpty()): ?>
+      <div class="max-w-prose text-contrast-medium">
+        <?= $block->text()->permalinksToUrls() ?>
+      </div>
+    <?php endif ?>
+
+    <?php if (($links = $block->links()->toStructure())->isNotEmpty()): ?>
+      <div class="flex items-center gap-sm">
+        <?php foreach ($links as $link): ?>
+          <span class="inline-flex not-last:after:content-['/'] not-last:after:pl-sm not-last:after:text-contrast-low">
+            <a href="<?= $link->url() ?>" target="_blank"><?= $link->platform()->escape() ?></a>
+          </span>
+        <?php endforeach ?>
+      </div>
+    <?php endif ?>
+  </div>
+</div>

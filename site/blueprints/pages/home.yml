@@ -26,64 +26,18 @@ tabs:
           content:
             type: fields
             fields:
-              headline01:
-                label: Intro
-                type: headline
-              socialLinks:
-                label:
-                  de: Soziale Netzwerke
-                  en: Social Links
-                type: structure
-                translate: false
-                fields:
-                  platform:
-                    label:
-                      de: Plattform
-                      en: Platform
-                    type: text
-                    required: true
-                  url:
-                    label: URL
-                    type: url
-                    required: true
-              text: fields/blocks
               sections:
                 label:
                   de: Sektionen
                   en: Sections
                 type: blocks
-                translate: false
                 fieldsets:
+                  - home-intro
                   - home-articles
                   - home-packages
                   - home-projects
                   - home-photos
                   - voice
-              headline02:
-                label: Open Source
-                type: headline
-              packages:
-                label: Packages
-                type: structure
-                max: 3
-                fields:
-                  name:
-                    label: Name
-                    type: text
-                    required: true
-                  url:
-                    label: URL
-                    type: url
-                    required: true
-                  description:
-                    label:
-                      de: Beschreibung
-                      en: Description
-                    type: writer
-                    inline: true
-                    marks:
-                      - italic
-                    required: true
 
       - width: 1/3
         sections:

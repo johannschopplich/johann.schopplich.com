@@ -1,0 +1,34 @@
+name: Intro
+icon: title
+wysiwyg: true
+preview: fields
+fields:
+  heading:
+    label:
+      de: Überschrift
+      en: Heading
+    type: writer
+    inline: true
+    marks: false
+    required: true
+  text:
+    label: Text
+    type: writer
+    nodes: false
+    marks:
+      - italic
+      - link
+  links:
+    label: Links
+    type: structure
+    fields:
+      platform:
+        label:
+          de: Plattform
+          en: Platform
+        type: text
+        required: true
+      url:
+        label: URL
+        type: url
+        required: true

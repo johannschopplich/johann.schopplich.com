@@ -7,19 +7,16 @@
 
 $kirby->response()->type('text/markdown');
 
-$parts = [
-  snippet('llm/frontmatter', [], true),
-  snippet('llm/blocks', ['blocks' => $page->text()->toBlocks()], true),
-  implode("\n", $page->socialLinks()->toStructure()->values(
-    fn ($social) => '- [' . $social->platform()->value() . '](' . $social->url()->value() . ')'
-  )),
-  '## Sections',
-  implode("\n", $site->children()->listed()->values(
-    fn ($child) => '- [' . $child->title()->value() . '](' . $child->markdownUrl() . ')'
-  )),
-];
+$parts = [snippet('llm/frontmatter', [], true)];
 
 foreach ($page->sections()->toBlocks() as $block) {
+  if ($block->type() === 'home-intro') {
+    $parts[] = snippet('llm/html', ['html' => '<h1>' . $block->heading() . '</h1>' . $block->text()->permalinksToUrls()], true);
+    $parts[] = implode("\n", $block->links()->toStructure()->values(
+      fn ($link) => '- [' . $link->platform()->value() . '](' . $link->url()->value() . ')'
+    ));
+  }
+
   if ($block->type() === 'home-packages' && $packages !== []) {
     $parts[] = '## Packages';
 
@@ -45,5 +42,10 @@ foreach ($page->sections()->toBlocks() as $block) {
     $parts[] = snippet('llm/voice', ['voice' => $voice], true);
   }
 }
+
+$parts[] = '## Sections';
+$parts[] = implode("\n", $site->children()->listed()->values(
+  fn ($child) => '- [' . $child->title()->value() . '](' . $child->markdownUrl() . ')'
+));
 
 echo renderMarkdown(...$parts);

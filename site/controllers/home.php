@@ -3,13 +3,13 @@
 return function (\Kirby\Cms\App $kirby, \Kirby\Cms\Site $site, \Kirby\Cms\Page $page) {
     $kirby->response()->cache(false);
 
-    $packageItems = $page->packages()->toStructure();
-    $packageNames = $packageItems->values(fn ($item) => $item->name()->value());
+    $packageItems = $page->sections()->toBlocks()->findBy('type', 'home-packages')?->packages()->toStructure();
+    $packageNames = $packageItems?->values(fn ($item) => $item->name()->value()) ?? [];
 
     $stats = $packageNames === [] ? [] : $site->npmDownloadStats($packageNames);
 
     $packages = [];
-    foreach ($packageItems as $item) {
+    foreach ($packageItems ?? [] as $item) {
         $name = $item->name()->value();
         if (!isset($stats[$name])) continue;
 

@@ -1,2 +1,27 @@
 name: Open Source
 icon: github
+wysiwyg: true
+preview: fields
+fields:
+  packages:
+    label: Packages
+    type: structure
+    max: 3
+    fields:
+      name:
+        label: Name
+        type: text
+        required: true
+      url:
+        label: URL
+        type: url
+        required: true
+      description:
+        label:
+          de: Beschreibung
+          en: Description
+        type: writer
+        inline: true
+        marks:
+          - italic
+        required: true
