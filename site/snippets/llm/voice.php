@@ -2,13 +2,9 @@
 
 /** @var \VoicePage $voice */
 
-$source = $voice->source()->value();
-
-if ($source !== '' && $voice->link()->isNotEmpty()) {
-  $source = '[' . $source . '](<' . $voice->link()->value() . '>)';
-}
+$toQuote = fn (string $html) => str_replace("\n", "\n> ", snippet('llm/html', ['html' => $html], true));
 
 ?>
-> <?= $voice->quoted($voice->text()->value()) . "\n" ?>
+> <?= $toQuote($voice->quote()) . "\n" ?>
 >
-> – <?= implode(' · ', array_filter([$voice->byline(), $source])) ?>
+> – <?= $toQuote($voice->citation()) ?>

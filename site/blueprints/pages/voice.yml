@@ -7,6 +7,10 @@ icon: 💬
 options:
   preview: false
 
+create:
+  title:
+    label: Name
+
 status:
   draft:
     label:
@@ -33,32 +37,14 @@ fields:
     label:
       de: Zitat
       en: Quote
-    type: text
+    type: writer
+    inline: true
+    marks:
+      - bold
     required: true
     help:
-      de: Ohne Anführungszeichen, die setzt die Website. Der Seitentitel ist der Name der Person.
-      en: Without quotation marks, the website adds them. The page title is the name of the person.
-  highlight:
-    label:
-      de: Hervorhebung
-      en: Highlight
-    type: text
-    width: 1/2
-    help:
-      de: Wörter aus dem Zitat, die in der Akzentfarbe stehen.
-      en: Words from the quote shown in the accent color.
-  language:
-    label:
-      de: Sprache des Zitats
-      en: Quote Language
-    type: select
-    width: 1/2
-    options:
-      de: Deutsch
-      en: English
-    help:
-      de: Nur nötig, wenn das Zitat nicht in der Sprache der Seite steht.
-      en: Only needed if the quote is not in the language of the page.
+      de: Ohne Anführungszeichen. Fett gesetzte Wörter stehen in der Akzentfarbe.
+      en: Without quotation marks. Bold words show in the accent color.
   role:
     label:
       de: Rolle
@@ -69,10 +55,8 @@ fields:
     label:
       de: Quelle
       en: Source
-    type: text
+    type: writer
+    inline: true
+    marks:
+      - link
     width: 1/2
-  link:
-    label:
-      de: Link zur Quelle
-      en: Source Link
-    type: url

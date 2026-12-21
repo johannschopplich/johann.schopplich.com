@@ -2,18 +2,17 @@
 
 class VoicePage extends \Kirby\Cms\Page
 {
-    public function quoted(string $text): string
+    public function quote(): string
     {
-        return $this->quoteLanguage() === 'de' ? '„' . $text . '“' : '“' . $text . '”';
+        $text = $this->text()->value();
+
+        return $this->kirby()->languageCode() === 'de' ? '„' . $text . '“' : '“' . $text . '”';
     }
 
-    public function quoteLanguage(): string
+    public function citation(): string
     {
-        return $this->language()->or($this->kirby()->languageCode())->value();
-    }
+        $person = implode(', ', array_filter([$this->title()->escape()->value(), $this->role()->escape()->value()]));
 
-    public function byline(): string
-    {
-        return implode(', ', array_filter([$this->title()->value(), $this->role()->value()]));
+        return implode(' · ', array_filter([$person, $this->source()->permalinksToUrls()->value()]));
     }
 }
