@@ -29,6 +29,15 @@ tabs:
                   de: Werdegang
                   en: Career
                 type: structure
+                columns:
+                  company:
+                    width: 1/3
+                  role:
+                    width: 1/3
+                  from:
+                    width: 1/6
+                  to:
+                    width: 1/6
                 fields:
                   company:
                     label:
