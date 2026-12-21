@@ -116,11 +116,9 @@ $barClass = fn (array $stage) => match (true) {
             </div>
           <?php endif ?>
 
-          <?php if (($blocks = $entry->description()->toBlocks())->isNotEmpty()): ?>
+          <?php if ($entry->description()->isNotEmpty()): ?>
             <div class="prose mt-lg max-w-prose text-sm">
-              <?php foreach ($blocks as $block): ?>
-                <?= $block ?>
-              <?php endforeach ?>
+              <?= $entry->description()->permalinksToUrls() ?>
             </div>
           <?php endif ?>
 

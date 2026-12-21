@@ -6,7 +6,7 @@
 
 $kirby->response()->type('text/markdown');
 
-$toMarkdown = fn (\Kirby\Content\Field $html) => snippet('llm/html', ['html' => $html->value()], true);
+$toMarkdown = fn (\Kirby\Content\Field $html) => snippet('llm/html', ['html' => $html->permalinksToUrls()->value()], true);
 
 $parts = [
   snippet('llm/frontmatter', [], true),
@@ -29,8 +29,8 @@ foreach ($page->career()->toStructure() as $entry) {
       fn ($fact) => rtrim('- **' . $fact->value()->value() . ' ' . $fact->label()->value() . ':** ' . $toMarkdown($fact->description()))
     ));
   }
-  if ($entry->description()->toBlocks()->isNotEmpty()) {
-    $parts[] = snippet('llm/blocks', ['blocks' => $entry->description()->toBlocks()], true);
+  if ($entry->description()->isNotEmpty()) {
+    $parts[] = $toMarkdown($entry->description());
   }
   if ($voice = $entry->voice()->toListedPage()) {
     $parts[] = snippet('llm/voice', ['voice' => $voice], true);

@@ -116,10 +116,14 @@ tabs:
                     label:
                       de: Beschreibung
                       en: Description
-                    type: blocks
-                    fieldsets:
-                      - text
-                      - list
+                    type: writer
+                    nodes:
+                      - paragraph
+                      - bulletList
+                    marks:
+                      - bold
+                      - italic
+                      - link
                   voice:
                     extends: fields/voice
 
