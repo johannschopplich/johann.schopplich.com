@@ -57,19 +57,11 @@
 
 <div class="section-divider"></div>
 
-<div class="px-lg mb-lg md:px-gutter">
-  <div class="flex gap-xl justify-between items-center max-w-screen-lg md:items-baseline">
-    <h2 class="title text-xl text-primary-accent md:text-2xl">
-      <?= t('articles.latest') ?>
-    </h2>
-
-    <a href="<?= page('blog')->url() ?>" class="action-link link-default">
-      <span class="sm:hidden"><?= t('generic.more') ?></span>
-      <span class="hidden sm:inline"><?= t('articles.more') ?></span>
-      <span class="i-tabler-arrow-right ml-1" aria-hidden="true"></span>
-    </a>
-  </div>
-</div>
+<?php snippet('components/section-head', [
+  'title' => t('articles.latest'),
+  'url' => page('blog')->url(),
+  'label' => t('articles.more')
+]) ?>
 
 <div class="border-y border-solid border-contrast-low dark:border-contrast-lower">
     <div class="px-lg md:px-gutter">
@@ -85,19 +77,12 @@
 <?php if ($packages !== []): ?>
   <div class="section-divider"></div>
 
-  <div class="px-lg mb-lg md:px-gutter">
-    <div class="flex gap-xl justify-between items-center max-w-screen-lg md:items-baseline">
-      <h2 class="title text-xl text-primary-accent md:text-2xl">
-        <?= t('packages') ?>
-      </h2>
-
-      <a href="https://github.com/johannschopplich" target="_blank" class="action-link link-default">
-        <span class="sm:hidden"><?= t('generic.more') ?></span>
-        <span class="hidden sm:inline"><?= t('packages.more') ?></span>
-        <span class="i-tabler-arrow-right ml-1" aria-hidden="true"></span>
-      </a>
-    </div>
-  </div>
+  <?php snippet('components/section-head', [
+    'title' => t('packages'),
+    'url' => 'https://github.com/johannschopplich',
+    'label' => t('packages.more'),
+    'isExternal' => true
+  ]) ?>
 
   <div class="border-y border-solid border-contrast-low dark:border-contrast-lower">
     <div class="max-sm:pl-lg sm:px-lg md:px-gutter">
@@ -118,19 +103,12 @@
 
   <div class="section-divider"></div>
 
-  <div class="px-lg mb-3xl md:px-gutter">
-    <div class="flex gap-xl justify-between items-center max-w-screen-lg md:items-baseline">
-      <h2 class="title text-xl text-primary-accent md:text-2xl">
-        <?= t('photography') ?>
-      </h2>
-
-      <a href="<?= $photography->url() ?>" class="action-link link-default">
-        <span class="sm:hidden"><?= t('generic.more') ?></span>
-        <span class="hidden sm:inline"><?= t('photography.more') ?></span>
-        <span class="i-tabler-arrow-right ml-1" aria-hidden="true"></span>
-      </a>
-    </div>
-  </div>
+  <?php snippet('components/section-head', [
+    'title' => t('photography'),
+    'url' => $photography->url(),
+    'label' => t('photography.more'),
+    'marginClass' => 'mb-3xl'
+  ]) ?>
 
   <?php snippet('components/carousel', ['query' => $query], slots: true) ?>
   <div class="shrink-0 min-w-0">

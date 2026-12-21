@@ -122,6 +122,11 @@ export default defineConfig<Theme>({
         'underline decoration-size-$un-decoration-thickness underline-offset-$un-decoration-offset decoration-current',
 
       'section-divider': 'h-$spacing-8xl md:h-[calc(var(--spacing-8xl)*1.25)]',
+      leader:
+        'flex gap-2 items-center after:content-empty after:flex-1 after:h-[1px] after:border-b after:border-dotted after:border-contrast-soft',
+      'tile-grid':
+        'relative grid -mx-xl after:content-empty after:absolute after:inset-x-0 after:bottom-0 after:h-[1px] after:bg-theme-background',
+      tile: 'relative p-xl before:content-empty before:absolute before:inset-x-5 before:bottom-0 before:border-b before:border-solid before:border-contrast-low dark:before:border-contrast-lower after:content-empty after:absolute after:inset-y-5 after:right-0 after:border-r after:border-solid after:border-contrast-low dark:after:border-contrast-lower',
 
       icon: 'size-[1.25em] [&>svg]:size-full',
       'icon-inline': 'inline-block select-none touch-manipulation [&>svg]:h-full [&>svg]:w-auto',
