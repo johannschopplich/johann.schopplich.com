@@ -1,0 +1,38 @@
+title:
+  de: Stimmen
+  en: Voices
+
+icon: 💬
+
+options:
+  changeSlug: false
+  changeStatus: false
+  delete: false
+  preview: false
+
+buttons:
+  - settings
+  - languages
+
+columns:
+  - width: 1/3
+    sections:
+      drafts:
+        type: pages
+        template: voice
+        label:
+          de: Entwürfe
+          en: Drafts
+        status: draft
+        info: '{{ page.text.excerpt(80) }}'
+
+  - width: 2/3
+    sections:
+      listed:
+        type: pages
+        template: voice
+        label:
+          de: Veröffentlichte Stimmen
+          en: Published Voices
+        status: listed
+        info: '{{ page.text.excerpt(80) }}'

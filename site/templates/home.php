@@ -93,6 +93,31 @@
   </div>
 <?php endif ?>
 
+<?php if ($voice = $page->openSourceVoice()->toListedPage()): ?>
+  <div class="section-divider"></div>
+
+  <?php snippet('components/voice', ['voice' => $voice, 'isHeadline' => true]) ?>
+<?php endif ?>
+
+<?php $projects = $page->selectedProjects()->toListedPages() ?>
+<?php if ($projects->isNotEmpty()): ?>
+  <div class="section-divider"></div>
+
+  <?php snippet('components/section-head', [
+    'title' => t('projects.selected'),
+    'url' => page('projects')->url(),
+    'label' => t('project.allWorks')
+  ]) ?>
+
+  <div class="border-y border-solid border-contrast-low dark:border-contrast-lower">
+    <div class="px-lg md:px-gutter">
+      <div class="overflow-hidden max-w-screen-lg">
+        <?php snippet('components/project-grid', ['query' => $projects, 'level' => 3]) ?>
+      </div>
+    </div>
+  </div>
+<?php endif ?>
+
 <?php if ($photography = page('photography')): ?>
   <?php $query = $photography
     ->files()
@@ -120,6 +145,12 @@
     </div>
   </div>
   <?php endsnippet() ?>
+<?php endif ?>
+
+<?php if ($voice = $page->closingVoice()->toListedPage()): ?>
+  <div class="section-divider"></div>
+
+  <?php snippet('components/voice', ['voice' => $voice, 'isHeadline' => true]) ?>
 <?php endif ?>
 
 <div class="pb-8xl"></div>

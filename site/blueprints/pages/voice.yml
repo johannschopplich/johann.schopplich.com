@@ -1,0 +1,78 @@
+title:
+  de: Stimme
+  en: Voice
+
+icon: 💬
+
+options:
+  preview: false
+
+status:
+  draft:
+    label:
+      de: Entwurf
+      en: Draft
+    text:
+      de: Die Stimme erscheint nirgends auf der Website.
+      en: The voice shows nowhere on the website.
+  listed:
+    label:
+      de: Veröffentlicht
+      en: Published
+    text:
+      de: Die Stimme erscheint überall, wo eine Seite sie auswählt.
+      en: The voice shows wherever a page picks it.
+
+buttons:
+  - settings
+  - languages
+  - status
+
+fields:
+  text:
+    label:
+      de: Zitat
+      en: Quote
+    type: text
+    required: true
+    help:
+      de: Ohne Anführungszeichen, die setzt die Website. Der Seitentitel ist der Name der Person.
+      en: Without quotation marks, the website adds them. The page title is the name of the person.
+  highlight:
+    label:
+      de: Hervorhebung
+      en: Highlight
+    type: text
+    width: 1/2
+    help:
+      de: Wörter aus dem Zitat, die in der Akzentfarbe stehen.
+      en: Words from the quote shown in the accent color.
+  language:
+    label:
+      de: Sprache des Zitats
+      en: Quote Language
+    type: select
+    width: 1/2
+    options:
+      de: Deutsch
+      en: English
+    help:
+      de: Nur nötig, wenn das Zitat nicht in der Sprache der Seite steht.
+      en: Only needed if the quote is not in the language of the page.
+  role:
+    label:
+      de: Rolle
+      en: Role
+    type: text
+    width: 1/2
+  source:
+    label:
+      de: Quelle
+      en: Source
+    type: text
+    width: 1/2
+  link:
+    label:
+      de: Link zur Quelle
+      en: Source Link
+    type: url

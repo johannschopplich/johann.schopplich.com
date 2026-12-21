@@ -4,6 +4,13 @@ use Kirby\Cms\Language;
 use Kirby\Http\Response;
 
 return [
+    // Voices show only where a page picks them. The route comes first, so no
+    // content representation answers for them either.
+    [
+        'pattern'  => ['voices', 'voices/(:any)'],
+        'language' => '*',
+        'action'   => fn () => false
+    ],
     // Serve `md` content representations when `Accept: text/markdown` is requested.
     [
         'pattern'  => '(:all)',

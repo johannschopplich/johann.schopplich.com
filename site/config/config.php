@@ -35,7 +35,8 @@ return [
         'quality' => 85,
         'presets' => [
             'default' => ['format' => 'webp', 'quality' => 85],
-            'thumbnail' => ['width' => 1200]
+            'thumbnail' => ['width' => 1200],
+            'tile' => ['width' => 640, 'height' => 400, 'crop' => true]
         ],
         'srcsets' => [
             'default' => [
@@ -49,6 +50,10 @@ return [
                 1920, // Full HD
                 2580, // iPhone 15 Pro Max @3x
                 2880, // MacBook @2x
+            ],
+            'tile' => [
+                '640w' => ['width' => 640, 'height' => 400, 'crop' => true],
+                '1280w' => ['width' => 1280, 'height' => 800, 'crop' => true]
             ]
         ]
     ],
@@ -75,7 +80,9 @@ return [
                 'templates' => [
                     'error',
                     'linktree',
-                    'uploads'
+                    'uploads',
+                    'voices',
+                    'voice'
                 ]
             ]
         ]

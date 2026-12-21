@@ -25,6 +25,7 @@ return [
         'articles.popular' => 'Articles Which Are Important to Me',
         'article.publishedAt' => '',
         'projects.more' => 'More About the Project',
+        'projects.selected' => 'Selected Work',
         'project.allWorks' => 'All Works',
         'photography' => 'Photographs',
         'photography.more' => 'More Photographs',

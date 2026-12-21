@@ -33,4 +33,19 @@ if ($packages !== []) {
   }
 }
 
+if ($voice = $page->openSourceVoice()->toListedPage()) {
+  $parts[] = snippet('llm/voice', ['voice' => $voice], true);
+}
+
+if (($projects = $page->selectedProjects()->toListedPages())->isNotEmpty()) {
+  $parts[] = '## Selected Work';
+  $parts[] = implode("\n", $projects->values(
+    fn ($project) => '- [' . $project->title()->value() . '](' . $project->markdownUrl() . ') – ' . $project->subtitle()->value()
+  ));
+}
+
+if ($voice = $page->closingVoice()->toListedPage()) {
+  $parts[] = snippet('llm/voice', ['voice' => $voice], true);
+}
+
 echo renderMarkdown(...$parts);

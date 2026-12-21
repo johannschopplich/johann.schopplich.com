@@ -217,6 +217,15 @@ App::plugin('johannschopplich/website', [
             return $this->url() . ($this->isHomePage() ? '/' . $this->slug() : '') . '.md';
         }
     ],
+    'fieldMethods' => [
+        // `toPages()` resolves drafts too.
+        'toListedPages' => function (\Kirby\Content\Field $field): \Kirby\Cms\Pages {
+            return $field->toPages()->listed();
+        },
+        'toListedPage' => function (\Kirby\Content\Field $field): \Kirby\Cms\Page|null {
+            return $field->toListedPages()->first();
+        }
+    ],
     'hooks' => [
         // `.md` URLs ignore `Accept`; the route sets `Vary` on negotiated Markdown.
         'page.render:after' => function (string $contentType, Page $page): void {
@@ -262,12 +271,13 @@ if (!function_exists('icon')) {
 if (!function_exists('dateFormatter')) {
     function dateFormatter(
         int $dateType = IntlDateFormatter::LONG,
-        int $timeType = IntlDateFormatter::NONE
+        int $timeType = IntlDateFormatter::NONE,
+        string|null $pattern = null
     ): IntlDateFormatter {
         static $formatters = [];
         $locale = App::instance()->languageCode() ?? 'en';
-        $key = "{$locale}:{$dateType}:{$timeType}";
-        return $formatters[$key] ??= IntlDateFormatter::create($locale, $dateType, $timeType);
+        $key = "{$locale}:{$dateType}:{$timeType}:{$pattern}";
+        return $formatters[$key] ??= IntlDateFormatter::create($locale, $dateType, $timeType, pattern: $pattern);
     }
 }
 

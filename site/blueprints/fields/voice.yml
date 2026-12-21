@@ -1,0 +1,8 @@
+label:
+  de: Stimme
+  en: Voice
+type: pagepicker
+query: kirby.page("voices").children.listed
+multiple: false
+subpages: false
+info: '{{ page.text.excerpt(60) }}'
