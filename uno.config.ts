@@ -116,7 +116,7 @@ export default defineConfig<Theme>({
       title: 'leading-heading font-heading font-600 text-contrast-higher',
       overline: 'text-sm font-500 tracking-[0.125ch] uppercase',
       caption: 'text-xs font-600 tracking-[0.125ch] uppercase',
-      subtext: 'text-sm font-500',
+      subtext: 'text-sm leading-dense font-500',
 
       'text-underline':
         'underline decoration-size-$un-decoration-thickness underline-offset-$un-decoration-offset decoration-current',

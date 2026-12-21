@@ -60,7 +60,7 @@ $complementaryLanguage = $kirby
 
   <div class="px-lg py-3xl md:px-gutter">
     <div class="max-w-screen-lg">
-      <div class="subtext flex flex-col gap-1 md:flex-row md:gap-lg md:justify-between">
+      <div class="subtext flex flex-col gap-2 md:flex-row md:gap-lg md:justify-between">
         <p class="md:mr-auto">
           &copy; <?= date('Y') ?> <?= $site->title() ?>
         </p>
