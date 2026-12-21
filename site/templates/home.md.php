@@ -25,7 +25,7 @@ foreach ($page->sections()->toBlocks() as $block) {
         '- **URL:** ' . $package['url'],
         '- **Monthly downloads:** ' . $package['monthlyDownloads'],
         '',
-        html_entity_decode(strip_tags($package['description']))
+        snippet('llm/html', ['html' => $package['description']], true)
       ]);
     }
   }
