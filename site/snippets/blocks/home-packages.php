@@ -1,6 +1,8 @@
 <?php
 
-/** @var array $packages */
+/** @var \JohannSchopplich\Website\HomePackagesBlock $block */
+
+$packages = $block->packageStats();
 
 if ($packages === []) {
   return;

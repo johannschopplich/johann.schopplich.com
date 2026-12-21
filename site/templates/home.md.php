@@ -3,7 +3,6 @@
 /** @var \Kirby\Cms\App $kirby */
 /** @var \Kirby\Cms\Site $site */
 /** @var \Kirby\Cms\Page $page */
-/** @var array $packages */
 
 $kirby->response()->type('text/markdown');
 
@@ -17,7 +16,7 @@ foreach ($page->sections()->toBlocks() as $block) {
     ));
   }
 
-  if ($block->type() === 'home-packages' && $packages !== []) {
+  if ($block->type() === 'home-packages' && ($packages = $block->packageStats()) !== []) {
     $parts[] = '## Packages';
 
     foreach ($packages as $package) {

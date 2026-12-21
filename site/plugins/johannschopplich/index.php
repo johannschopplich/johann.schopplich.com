@@ -1,6 +1,7 @@
 <?php
 
 use JohannSchopplich\Website\GalleryImageBlock;
+use JohannSchopplich\Website\HomePackagesBlock;
 use JohannSchopplich\Website\ImageBlock;
 use Kirby\Cms\App;
 use Kirby\Cms\Html;
@@ -9,6 +10,7 @@ use Kirby\Http\Remote;
 
 load([
     'JohannSchopplich\\Website\\GalleryImageBlock' => 'classes/GalleryImageBlock.php',
+    'JohannSchopplich\\Website\\HomePackagesBlock' => 'classes/HomePackagesBlock.php',
     'JohannSchopplich\\Website\\ImageBlock' => 'classes/ImageBlock.php',
     'JohannSchopplich\\Website\\RemoteImage' => 'classes/RemoteImage.php'
 ], __DIR__);
@@ -20,6 +22,7 @@ App::plugin('johannschopplich/website', [
     ],
     'blockModels' => [
         'gallery-image' => GalleryImageBlock::class,
+        'home-packages' => HomePackagesBlock::class,
         'image' => ImageBlock::class
     ],
     'siteMethods' => [
