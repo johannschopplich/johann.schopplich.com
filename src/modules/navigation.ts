@@ -8,4 +8,12 @@ export function install() {
   )
 
   observer.observe(header)
+
+  // Sticky content pins itself below the header at `--un-header-height`.
+  new ResizeObserver(([entry]) => {
+    document.documentElement.style.setProperty(
+      '--un-header-height',
+      `${entry!.borderBoxSize[0]!.blockSize}px`,
+    )
+  }).observe(header)
 }

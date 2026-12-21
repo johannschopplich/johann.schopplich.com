@@ -66,47 +66,15 @@
 <div class="pb-8xl border-t border-solid border-contrast-low dark:border-contrast-lower">
   <div class="px-lg pt-5xl md:px-gutter md:pt-8xl">
     <div class="max-w-[72rem]">
-      <section>
-        <h2 class="title mb-3xl text-2xl">
-          <?= t('cv.career') ?>
-        </h2>
+      <?php if (($entries = $page->career()->toStructure())->isNotEmpty()): ?>
+        <section>
+          <h2 class="title mb-3xl text-2xl">
+            <?= t('cv.career') ?>
+          </h2>
 
-        <dl class="grid grid-cols-[auto_1fr_auto] gap-x-lg gap-y-5xl">
-          <?php foreach ($page->career()->toStructure() as $entry): ?>
-            <dt class="overline md:mt-0.5">
-              <?= $entry->period()->escape() ?>
-            </dt>
-
-            <hr class="mt-3 border-dotted border-contrast-medium" aria-hidden="true">
-
-            <dd class="max-w-prose">
-              <div class="group relative">
-                <p class="title text-lg">
-                  <?php if ($entry->url()->isNotEmpty()): ?>
-                    <a href="<?= $entry->url() ?>" class="link-default" target="_blank">
-                      <span class="absolute inset-0" aria-hidden="true"></span>
-                      <?= $entry->company()->escape() ?>
-                    </a>
-                  <?php else: ?>
-                    <?= $entry->company()->escape() ?>
-                  <?php endif ?>
-                </p>
-                <p class="subtext text-primary-accent">
-                  <?= $entry->role()->escape() ?>
-                </p>
-              </div>
-
-              <?php if ($entry->description()->toBlocks()->isNotEmpty()): ?>
-                <div class="prose mt-sm text-sm">
-                  <?php foreach ($entry->description()->toBlocks() as $block): ?>
-                    <?= $block ?>
-                  <?php endforeach ?>
-                </div>
-              <?php endif ?>
-            </dd>
-          <?php endforeach ?>
-        </dl>
-      </section>
+          <?php snippet('components/career-timeline', ['entries' => $entries]) ?>
+        </section>
+      <?php endif ?>
     </div>
   </div>
   <?php endsnippet() ?>

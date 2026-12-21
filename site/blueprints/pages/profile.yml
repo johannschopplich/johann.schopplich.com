@@ -35,23 +35,83 @@ tabs:
                       de: Unternehmen
                       en: Company
                     type: text
+                    width: 1/2
                     required: true
                   role:
                     label:
                       de: Position
                       en: Role
                     type: text
-                    required: true
-                  period:
-                    label:
-                      de: Zeitraum
-                      en: Period
-                    type: text
                     width: 1/2
+                    required: true
+                  from:
+                    label:
+                      de: Von
+                      en: From
+                    type: date
+                    display: MM.YYYY
+                    width: 1/4
+                    required: true
+                  to:
+                    label:
+                      de: Bis
+                      en: To
+                    type: date
+                    display: MM.YYYY
+                    width: 1/4
+                    help:
+                      de: Leer heißt bis heute.
+                      en: Empty means until today.
                   url:
                     label: URL
                     type: url
                     width: 1/2
+                  isEducation:
+                    label:
+                      de: Ausbildung
+                      en: Education
+                    type: toggle
+                    help:
+                      de: Zeichnet den Balken schraffiert.
+                      en: Draws the bar hatched.
+                  summary:
+                    label:
+                      de: Zusammenfassung
+                      en: Summary
+                    type: writer
+                    inline: true
+                    marks:
+                      - italic
+                      - link
+                  facts:
+                    label:
+                      de: Kennzahlen
+                      en: Key Figures
+                    type: structure
+                    max: 4
+                    fields:
+                      value:
+                        label:
+                          de: Wert
+                          en: Value
+                        type: text
+                        width: 1/2
+                        required: true
+                      label:
+                        label:
+                          de: Bezeichnung
+                          en: Label
+                        type: text
+                        width: 1/2
+                        required: true
+                      description:
+                        label:
+                          de: Beschreibung
+                          en: Description
+                        type: writer
+                        inline: true
+                        marks:
+                          - italic
                   description:
                     label:
                       de: Beschreibung
@@ -60,6 +120,8 @@ tabs:
                     fieldsets:
                       - text
                       - list
+                  voice:
+                    extends: fields/voice
 
       - width: 1/3
         sections:

@@ -33,6 +33,7 @@ return [
         'packages.more' => 'Alle Packages',
         'packages.downloads' => 'Downloads / Monat',
         'cv.career' => 'Werdegang',
+        'cv.present' => 'heute',
         'feed.title' => 'Johanns aktuellste Artikel',
         'feed.description' => 'Empfange meine neuesten Beiträge, sobald sie herauskommen.',
         'drauu.stylus' => 'Stift',
