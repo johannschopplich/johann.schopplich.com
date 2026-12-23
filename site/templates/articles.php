@@ -8,13 +8,11 @@
 
 <?php snippet('layouts/default', slots: true) ?>
 <div class="pt-5xl pb-8xl md:pt-8xl">
-  <div class="px-lg md:px-gutter">
+  <div class="px-lg pb-5xl md:px-gutter">
     <h1 class="headline">
       <?= t('articles.all') ?>
     </h1>
   </div>
-
-  <div class="section-divider"></div>
 
   <div class="border-y border-solid border-contrast-low dark:border-contrast-lower">
     <div class="px-lg md:px-gutter">
