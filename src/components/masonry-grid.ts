@@ -4,8 +4,7 @@ let sharedSheet: CSSStyleSheet | HTMLStyleElement | undefined
 
 export class MasonryGrid extends HTMLElement {
   #gap = 16
-  #columns = 0
-  #needsUpdate = false
+  #width = 0
   #itemHeights = new WeakMap<HTMLElement, number>()
   #resizeObserver = new ResizeObserver(() => this.#layout())
 
@@ -54,11 +53,12 @@ export class MasonryGrid extends HTMLElement {
    * shorter items fill gaps.
    *
    * Within each column, items are re-sorted by their original DOM index to
-   * preserve the intended visual ordering.
+   * preserve the intended visual ordering. Columns can differ in item count, so
+   * every item is pinned to its column instead of relying on auto-placement.
    */
   #balanceColumns(items: HTMLElement[], columns: number): void {
     if (columns <= 1 || items.length <= columns) {
-      for (const item of items) item.style.removeProperty('order')
+      for (const item of items) item.style.removeProperty('grid-area')
       return
     }
 
@@ -82,30 +82,24 @@ export class MasonryGrid extends HTMLElement {
       column.sort((a, b) => a - b)
     }
 
-    // Build new order: row by row across columns.
-    const maxRows = Math.max(...columnItems.map((c) => c.length))
-    const newOrder: number[] = []
-
-    for (let row = 0; row < maxRows; row++) {
-      for (const column of columnItems) {
-        const itemIndex = column[row]
-        if (itemIndex !== undefined) {
-          newOrder.push(itemIndex)
-        }
-      }
-    }
-
-    for (let position = 0; position < newOrder.length; position++) {
-      const itemIndex = newOrder[position]
-      if (itemIndex !== undefined) {
-        items[itemIndex]!.style.order = String(position)
+    for (const [columnIndex, column] of columnItems.entries()) {
+      for (const [row, itemIndex] of column.entries()) {
+        items[itemIndex]!.style.gridArea = `${row + 1} / ${columnIndex + 1}`
       }
     }
   }
 
   #layout() {
-    const columns = getComputedStyle(this).gridTemplateColumns.split(' ').length
     const items = [...this.children] as HTMLElement[]
+    const hasWidthChanged = this.#width !== this.clientWidth
+    this.#width = this.clientWidth
+
+    // Pinned items would hold on to columns the new width has no room for.
+    if (hasWidthChanged) {
+      for (const item of items) item.style.removeProperty('grid-area')
+    }
+
+    const columns = getComputedStyle(this).gridTemplateColumns.split(' ').length
 
     let hasHeightChanges = false
 
@@ -119,16 +113,11 @@ export class MasonryGrid extends HTMLElement {
       }
     }
 
-    if (this.#columns === columns && !hasHeightChanges && !this.#needsUpdate) {
+    if (!hasWidthChanged && !hasHeightChanges) {
       return
     }
 
-    const hasColumnsChanged = this.#columns !== columns
-    this.#columns = columns
-
-    if (hasColumnsChanged || hasHeightChanges) {
-      this.#balanceColumns(items, columns)
-    }
+    this.#balanceColumns(items, columns)
 
     // Use nested rAF to ensure margin reset is applied before recalculating.
     requestAnimationFrame(() => {
@@ -136,27 +125,23 @@ export class MasonryGrid extends HTMLElement {
         item.style.removeProperty('margin-top')
       }
 
-      if (this.#columns > 1) {
-        requestAnimationFrame(() => {
-          this.#applyMasonryMargins(items, columns)
-          this.#needsUpdate = false
-        })
-      } else {
-        this.#needsUpdate = false
+      if (columns > 1) {
+        requestAnimationFrame(() => this.#applyMasonryMargins(items))
       }
     })
   }
 
-  #applyMasonryMargins(items: HTMLElement[], columns: number): void {
-    const sortedItems = [...items].sort((a, b) => {
-      const orderA = Number.parseInt(a.style.order || '0', 10)
-      const orderB = Number.parseInt(b.style.order || '0', 10)
-      return orderA - orderB
-    })
+  #applyMasonryMargins(items: HTMLElement[]): void {
+    // A margin changes the height of its row, so the rows are settled from top to bottom.
+    const itemsByRow = items
+      .filter((item) => item.style.gridArea)
+      .sort((a, b) => Number(a.style.gridRowStart) - Number(b.style.gridRowStart))
+    const lastInColumn = new Map<string, HTMLElement>()
 
-    // Skip the first row of items.
-    for (const [index, item] of sortedItems.slice(columns).entries()) {
-      const itemAbove = sortedItems[index]
+    for (const item of itemsByRow) {
+      const column = item.style.gridColumnStart
+      const itemAbove = lastInColumn.get(column)
+      lastInColumn.set(column, item)
       if (!itemAbove) continue
 
       const prevBottom = itemAbove.getBoundingClientRect().bottom
