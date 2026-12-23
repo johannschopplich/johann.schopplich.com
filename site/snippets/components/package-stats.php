@@ -31,7 +31,7 @@ $sparklinePoints = function (array $weeklyDownloads): string {
           <polygon points="0,100 <?= $sparkline ?> 100,100" fill="currentColor" opacity="0.2" />
           <polyline points="<?= $sparkline ?>" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" opacity="0.4" />
         </svg>
-        <p class="title relative text-4xl tabular-nums md:text-5xl"><?= formatCount($package['monthlyDownloads']) ?></p>
+        <p class="title relative text-4xl tabular-nums"><?= formatCount($package['monthlyDownloads']) ?></p>
       </div>
 
       <h3 class="subtext">
