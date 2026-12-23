@@ -1,0 +1,36 @@
+@layer components {
+  /* The text inside keeps the page's left edge. */
+  .frame-box {
+    --_inset: 0.5rem;
+    --_gutter: var(--spacing-lg);
+    position: relative;
+    margin-inline: var(--_inset);
+    padding-inline: calc(var(--_gutter) - var(--_inset) - 1px);
+    border: 1px solid var(--un-color-contrast-low);
+
+    [data-theme='dark'] & {
+      border-color: var(--un-color-contrast-lower);
+    }
+
+    @media (--md) {
+      --_inset: max(0.75rem, calc(var(--un-content-gutter) - var(--spacing-3xl)));
+      --_gutter: var(--un-content-gutter);
+    }
+
+    & > .frame-box-title {
+      position: absolute;
+      inset-inline: calc(var(--_gutter) - var(--_inset) - 0.5rem - 1px);
+      top: 0;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      & > * {
+        margin: 0;
+        padding: 0.25rem 0.5rem;
+        background-color: var(--un-color-background);
+      }
+    }
+  }
+}
