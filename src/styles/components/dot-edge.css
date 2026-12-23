@@ -1,0 +1,42 @@
+@layer components {
+  .dot-edge,
+  .prose :where(figure:not(.is-framed, .is-card)):not(:where(.not-prose, .not-prose *)) {
+    --_edge: 8px;
+    position: relative;
+    isolation: isolate;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: var(--_edge) calc(-1 * var(--_edge)) calc(-1 * var(--_edge)) var(--_edge);
+      background-color: var(--un-color-contrast-soft);
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ccircle cx='2.5' cy='2.5' r='1'/%3E%3Ccircle cx='7.5' cy='7.5' r='1'/%3E%3C/svg%3E");
+      mask-size: 7px 7px;
+      /* The strips to the right and bottom. */
+      clip-path: polygon(
+        calc(100% - var(--_edge)) 0,
+        100% 0,
+        100% 100%,
+        0 100%,
+        0 calc(100% - var(--_edge)),
+        calc(100% - var(--_edge)) calc(100% - var(--_edge))
+      );
+      pointer-events: none;
+    }
+
+    /* Figures that run to the edge of the screen have no room on the right. */
+    &:where(figure)::before {
+      @media (--below-sm) {
+        inset-inline-end: 0;
+        clip-path: inset(calc(100% - var(--_edge)) 0 0);
+      }
+    }
+  }
+
+  figure.dot-edge::before {
+    @media (--below-md) {
+      inset-inline-end: 0;
+      clip-path: inset(calc(100% - var(--_edge)) 0 0);
+    }
+  }
+}

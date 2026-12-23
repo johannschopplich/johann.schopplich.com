@@ -10,7 +10,7 @@
   <div class="flex flex-col gap-5xl md:flex-row md:items-stretch md:px-gutter">
     <?php if ($image = $page->thumbnail()->toFile()): ?>
       <div class="md:shrink-0 md:w-[min(22rem,35%)]">
-        <figure class="relative select-none shadow-[var(--un-frame-shadow-template)_var(--un-color-border)]">
+        <figure class="dot-edge select-none">
           <svg id="drauu-canvas" class="absolute top-0 left-0 z-10 hidden h-full w-full cursor-crosshair touch-pinch-zoom md:block"></svg>
           <img
             srcset="<?= $image->srcset() ?>"
@@ -23,7 +23,7 @@
 
         <div
           x-data="drauuControls"
-          class="drauu-controls hidden items-center gap-1 mt-xs ml-[4px] md:flex">
+          class="drauu-controls hidden items-center gap-1 mt-xs md:flex">
           <button
             @click="setMode('stylus')"
             :class="{ 'is-active': mode === 'stylus' }"

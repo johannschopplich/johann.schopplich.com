@@ -125,7 +125,6 @@
     & :where(figure):not(:where(.not-prose, .not-prose *)) {
       text-align: center;
       margin-inline: 0;
-      box-shadow: var(--un-frame-shadow-template) var(--un-color-border);
       counter-increment: figure;
 
       &:not(:first-child) {
@@ -149,11 +148,6 @@
       }
 
       @media (--sm) {
-        & img {
-          position: relative;
-          z-index: 50;
-        }
-
         &.is-pulled-right {
           width: 45%;
           float: inline-end;
@@ -186,8 +180,8 @@
       line-height: var(--un-line-height-dense);
       font-size: 0.75rem;
       font-weight: 500;
-      padding: 0 3px 0.25rem;
-      margin-top: calc(0.25rem + 3px);
+      padding-bottom: 0.25rem;
+      margin-top: 0.5rem;
       text-align: start;
 
       &::before {
@@ -198,12 +192,11 @@
       }
 
       @media (--below-sm) {
-        margin-inline: calc(1.125rem - 3px);
+        margin-inline: 1.125rem;
       }
     }
 
     & :where(figure.is-framed):not(:where(.not-prose, .not-prose *)) {
-      box-shadow: none;
       border: 1px solid var(--un-color-contrast-low);
       background-color: var(--un-color-contrast-lowest);
       border-radius: 2px;
