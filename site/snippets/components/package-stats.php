@@ -22,7 +22,7 @@ $sparklinePoints = function (array $weeklyDownloads): string {
   <?php foreach ($packages as $package): ?>
     <?php $sparkline = $sparklinePoints($package['weeklyDownloads']) ?>
     <div class="tile">
-      <p class="caption mb-[1px] text-contrast-soft">
+      <p class="caption mb-[1px] text-contrast-medium">
         <?= t('packages.downloads') ?>
       </p>
 

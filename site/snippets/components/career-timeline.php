@@ -39,7 +39,7 @@ $barClass = fn (array $stage) => match (true) {
     aria-hidden="true"
   >
     <?php foreach (range($axisStart, $axisEnd - 1) as $year): ?>
-      <span class="caption flex-1 text-contrast-soft tabular-nums">
+      <span class="caption flex-1 text-contrast-medium tabular-nums">
         <span class="max-md:hidden"><?= $year ?></span>
         <span class="md:hidden"><?= $year % 2 === 0 ? '’' . substr((string) $year, 2) : '' ?></span>
       </span>
@@ -66,7 +66,7 @@ $barClass = fn (array $stage) => match (true) {
                 <?= $entry->company()->escape() ?>
               <?php endif ?>
             </h3>
-            <p class="subtext text-primary-accent">
+            <p class="subtext text-contrast-medium">
               <?= $entry->role()->escape() ?>
             </p>
           </div>
@@ -104,7 +104,7 @@ $barClass = fn (array $stage) => match (true) {
               <div class="tile-grid grid-cols-2 xl:grid-cols-4">
                 <?php foreach ($facts as $fact): ?>
                   <div class="tile">
-                    <p class="caption mb-[1px] text-contrast-soft"><?= $fact->label()->escape() ?></p>
+                    <p class="caption mb-[1px] text-contrast-medium"><?= $fact->label()->escape() ?></p>
                     <p class="title mb-xs text-2xl tabular-nums"><?= $fact->value()->escape() ?></p>
                     <?php if ($fact->description()->isNotEmpty()): ?>
                       <div class="prose text-sm text-contrast-medium">

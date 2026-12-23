@@ -194,7 +194,7 @@
         content: '[ FIG. ' counter(figure) ' ] ';
         font-family: var(--un-font-family-normal);
         font-size: 0.875em;
-        color: var(--un-color-contrast-soft);
+        color: var(--un-color-contrast-medium);
       }
 
       @media (--below-sm) {

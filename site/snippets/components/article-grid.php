@@ -9,7 +9,7 @@ $level ??= 2;
 <div class="tile-grid sm:grid-cols-2">
   <?php foreach ($query as $article): ?>
     <div class="tile">
-      <p class="caption mb-[1px] text-contrast-soft">
+      <p class="caption mb-[1px] text-contrast-medium">
         <time datetime="<?= $article->published()->toDate('Y-m-d') ?>">
           <?= $article->published()->toDate(dateFormatter()) ?>
         </time>

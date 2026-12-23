@@ -21,7 +21,7 @@ if ($page->parent()?->intendedTemplate()?->name() === 'articles') {
   <div class="pl-lg pb-5xl md:pl-gutter">
     <?php if ($page->published()->isNotEmpty()): ?>
       <div class="leader mt-1 after:mr-lg md:after:mr-gutter">
-        <p class="subtext shrink-0 text-contrast-soft max-md:text-sm">
+        <p class="subtext shrink-0 text-contrast-medium max-md:text-sm">
           <?= t('article.publishedAt') ?>
           <time datetime="<?= $page->published()->toDate('Y-m-d') ?>">
             <?= $page->published()->toDate(dateFormatter()) ?>
