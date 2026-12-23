@@ -72,7 +72,7 @@ https://github.com/johannschopplich/johann.schopplich.com
     border-b border-b-transparent border-solid transition-border-color backdrop-blur-[8px]
     [&.is-pinned]:border-contrast-lower dark:[&.is-pinned]:border-contrast-lowest
   ">
-    <div class="px-lg py-xs md:px-gutter">
+    <div class="px-gutter py-xs">
       <?php snippet('partials/navigation') ?>
     </div>
   </header>

@@ -64,7 +64,7 @@
 </div>
 
 <div class="pb-8xl border-t border-solid border-contrast-low dark:border-contrast-lower">
-  <div class="px-lg pt-5xl md:px-gutter md:pt-8xl">
+  <div class="px-gutter pt-5xl md:pt-8xl">
     <?php if (($entries = $page->career()->toStructure())->isNotEmpty()): ?>
       <section>
         <h2 class="section-title mb-3xl">

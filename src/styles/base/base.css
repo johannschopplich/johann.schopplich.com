@@ -27,10 +27,10 @@
     --un-prose-space-y: 1.25rem;
 
     --un-content-width: 72rem;
-    --un-content-gutter: max(4vw, var(--spacing-3xl), calc((100vw - var(--un-content-width)) / 2));
+    --un-content-gutter: var(--spacing-lg);
 
-    /* The room a tile reaches out to each side; it never exceeds the padding around the grid. */
-    --un-tile-gutter: var(--spacing-lg);
+    /* The room a tile reaches out to each side. */
+    --un-tile-gutter: min(var(--spacing-xl), var(--un-content-gutter));
 
     --un-section-gap: var(--spacing-8xl);
 
@@ -40,7 +40,11 @@
 
   @media (--md) {
     :root {
-      --un-tile-gutter: var(--spacing-xl);
+      --un-content-gutter: max(
+        4vw,
+        var(--spacing-3xl),
+        calc((100vw - var(--un-content-width)) / 2)
+      );
       --un-section-gap: calc(var(--spacing-8xl) * 1.25);
     }
   }

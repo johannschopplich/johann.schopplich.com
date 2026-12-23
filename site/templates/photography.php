@@ -7,7 +7,7 @@
 
 <?php snippet('layouts/default', slots: true) ?>
 <div class="pt-5xl pb-8xl md:pt-8xl">
-  <div class="px-lg pb-5xl md:px-gutter">
+  <div class="px-gutter pb-5xl">
     <h1 class="headline">
       <?= t('photography') ?>
     </h1>

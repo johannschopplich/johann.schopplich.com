@@ -6,7 +6,7 @@
 ?>
 
 <?php snippet('layouts/default', slots: true) ?>
-<div class="px-lg pt-5xl md:px-gutter md:pt-8xl">
+<div class="px-gutter pt-5xl md:pt-8xl">
   <div class="prose max-w-screen-md">
     <?php foreach ($page->text()->toBlocks() as $block): ?>
       <?php /** @var \Kirby\Cms\Block $block */ ?>
@@ -27,7 +27,7 @@
   <?php foreach ($children = $page->children()->listed() as $project): ?>
     <?php /** @var \ProjectPage $project */ ?>
     <div>
-      <div class="group relative px-lg pt-xl mb-xl border-t border-solid border-contrast-low dark:border-contrast-lower md:px-gutter">
+      <div class="group relative px-gutter pt-xl mb-xl border-t border-solid border-contrast-low dark:border-contrast-lower">
         <h2 class="title text-2xl">
           <a
             href="<?= $project->url() ?>"

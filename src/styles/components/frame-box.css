@@ -2,8 +2,7 @@
   /* The text inside keeps the page's left edge. */
   .frame-box {
     --_inset: 0.5rem;
-    --_gutter: var(--spacing-lg);
-    --_padding: calc(var(--_gutter) - var(--_inset) - 1px);
+    --_padding: calc(var(--un-content-gutter) - var(--_inset) - 1px);
     --un-tile-gutter: min(var(--spacing-xl), var(--_padding));
     position: relative;
     margin-inline: var(--_inset);
@@ -16,7 +15,6 @@
 
     @media (--md) {
       --_inset: max(0.75rem, calc(var(--un-content-gutter) - var(--spacing-3xl)));
-      --_gutter: var(--un-content-gutter);
     }
 
     & > .frame-box-title {

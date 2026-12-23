@@ -10,7 +10,7 @@ if ($page->parent()?->intendedTemplate()?->name() === 'articles') {
 ?>
 
 <section class="pt-5xl pb-8xl md:pt-8xl">
-  <div class="px-lg md:px-gutter">
+  <div class="px-gutter">
     <div class="max-w-prose">
       <h1 class="headline">
         <?= $page->title()->escape() ?>
@@ -18,9 +18,9 @@ if ($page->parent()?->intendedTemplate()?->name() === 'articles') {
     </div>
   </div>
 
-  <div class="pl-lg pb-5xl md:pl-gutter">
+  <div class="pl-gutter pb-5xl">
     <?php if ($page->published()->isNotEmpty()): ?>
-      <div class="leader mt-1 after:mr-lg md:after:mr-gutter">
+      <div class="leader mt-1 after:mr-gutter">
         <p class="subtext shrink-0 text-contrast-medium max-md:text-sm">
           <?= t('article.publishedAt') ?>
           <time datetime="<?= $page->published()->toDate('Y-m-d') ?>">

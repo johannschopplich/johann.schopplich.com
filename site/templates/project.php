@@ -10,13 +10,13 @@ $details = $page->details()->toStructure();
 
 <?php snippet('layouts/default', slots: true) ?>
 <div class="pt-5xl pb-5xl md:pt-8xl">
-  <div class="px-lg md:px-gutter">
+  <div class="px-gutter">
     <h1 class="headline max-w-prose">
       <?= $page->title()->escape() ?>
     </h1>
   </div>
 
-  <div class="pl-lg pb-5xl md:pl-gutter">
+  <div class="pl-gutter pb-5xl">
     <div class="leader mt-1">
       <p class="subtext text-contrast-medium max-md:text-sm">
         <?= $page->subtitle()->escape() ?>
@@ -33,7 +33,7 @@ $details = $page->details()->toStructure();
 
 <div class="pb-8xl">
   <div class="<?= trim(implode(' ', [
-    'px-lg md:px-gutter',
+    'px-gutter',
     $details->isNotEmpty() ? 'lg:grid lg:grid-cols-[minmax(0,var(--container-prose))_auto] lg:gap-5xl' : ''
   ]), ' ') ?>">
     <?php if ($details->isNotEmpty()): ?>

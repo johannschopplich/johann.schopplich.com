@@ -8,11 +8,11 @@ $highlightClass = '[&_strong]:text-primary-accent [&_strong]:[font-weight:inheri
 ?>
 <?php if ($isHeadline ?? false): ?>
   <figure>
-    <div class="px-lg md:px-gutter">
+    <div class="px-gutter">
       <blockquote class="headline hyphenate <?= $highlightClass ?>"><?= $voice->quote() ?></blockquote>
     </div>
 
-    <figcaption class="leader pl-lg mt-1 md:pl-gutter">
+    <figcaption class="leader pl-gutter mt-1">
       <p class="subtext text-contrast-medium"><?= $voice->citation() ?></p>
     </figcaption>
   </figure>

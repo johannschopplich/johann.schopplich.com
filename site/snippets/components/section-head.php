@@ -5,7 +5,7 @@
 /** @var string $label */
 
 ?>
-<div class="px-lg mb-3xl md:px-gutter">
+<div class="px-gutter mb-3xl">
   <div class="flex gap-xl justify-between items-center md:items-baseline">
     <h2 class="section-title">
       <?= $title ?>
