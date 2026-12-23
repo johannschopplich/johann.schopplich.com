@@ -7,17 +7,15 @@
 
 <?php snippet('layouts/default', slots: true) ?>
 <div class="pt-5xl pb-8xl md:pt-8xl">
-  <div class="px-lg md:px-gutter">
-    <div class="prose max-w-prose">
-      <h1 class="sr-only">
-        <?= $page->title()->escape() ?>
-      </h1>
-    </div>
+  <div class="px-lg pb-5xl md:px-gutter">
+    <h1 class="headline">
+      <?= t('photography') ?>
+    </h1>
   </div>
 
   <?php snippet('components/prose-blocks', [
       'blocks' => $page->text()->toBlocks(),
-      'breakoutClass' => 'mb-8xl'
+      'breakoutClass' => 'mb-8xl last:mb-0'
   ]) ?>
 </div>
 <?php endsnippet() ?>
