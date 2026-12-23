@@ -8,7 +8,7 @@
 
 ?>
 <div class="px-lg <?= $marginClass ?? 'mb-lg' ?> md:px-gutter">
-  <div class="flex gap-xl justify-between items-center max-w-screen-lg md:items-baseline">
+  <div class="flex gap-xl justify-between items-center md:items-baseline">
     <h2 class="title text-xl text-primary-accent md:text-2xl">
       <?= $title ?>
     </h2>

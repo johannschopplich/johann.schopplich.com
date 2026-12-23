@@ -11,7 +11,7 @@
 
 <div class="border-y border-solid border-contrast-low dark:border-contrast-lower">
   <div class="px-lg md:px-gutter">
-    <div class="overflow-hidden max-w-screen-lg">
+    <div class="overflow-hidden">
       <?php snippet('components/article-grid', [
         'query' => $kirby->collection('articles')->paginate(4),
         'level' => 3

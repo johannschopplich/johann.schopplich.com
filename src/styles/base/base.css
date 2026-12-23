@@ -26,7 +26,12 @@
     --un-fluid-max-font-size: 18;
     --un-prose-space-y: 1.25rem;
 
-    --un-content-gutter: max(4vw, var(--spacing-3xl));
+    --un-content-width: 72rem;
+    --un-content-gutter: max(
+      4vw,
+      var(--spacing-3xl),
+      calc((100vw - var(--un-content-width)) / 2)
+    );
 
     --un-decoration-thickness: max(1px, 0.1em);
     --un-decoration-offset: max(2px, 0.15em);

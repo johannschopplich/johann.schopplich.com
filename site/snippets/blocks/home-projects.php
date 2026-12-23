@@ -17,7 +17,7 @@ if ($projects->isEmpty()) {
 
 <div class="border-y border-solid border-contrast-low dark:border-contrast-lower">
   <div class="px-lg md:px-gutter">
-    <div class="overflow-hidden max-w-screen-lg">
+    <div class="overflow-hidden">
       <?php snippet('components/project-grid', ['query' => $projects, 'level' => 3]) ?>
     </div>
   </div>

@@ -25,11 +25,9 @@
   </div>
 
   <div class="px-lg pt-5xl md:px-gutter">
-    <div class="max-w-screen-lg">
-      <h1 class="headline">
-        <?= $page->customTitle()->or($page->title())->escape() ?>
-      </h1>
-    </div>
+    <h1 class="headline">
+      <?= $page->customTitle()->or($page->title())->escape() ?>
+    </h1>
   </div>
 
   <div class="pt-5xl">

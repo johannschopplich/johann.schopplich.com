@@ -7,7 +7,7 @@
 
 <?php snippet('layouts/default', slots: true) ?>
 <div class="pt-5xl pb-5xl md:pt-8xl md:pb-8xl">
-  <div class="flex flex-col gap-5xl max-w-screen-xl md:flex-row md:items-stretch md:px-gutter">
+  <div class="flex flex-col gap-5xl md:flex-row md:items-stretch md:px-gutter">
     <?php if ($image = $page->thumbnail()->toFile()): ?>
       <div class="grow min-w-0 md:min-w-min">
         <figure class="relative select-none shadow-[var(--un-frame-shadow-template)_var(--un-color-border)]">
@@ -65,16 +65,15 @@
 
 <div class="pb-8xl border-t border-solid border-contrast-low dark:border-contrast-lower">
   <div class="px-lg pt-5xl md:px-gutter md:pt-8xl">
-    <div class="max-w-[72rem]">
-      <?php if (($entries = $page->career()->toStructure())->isNotEmpty()): ?>
-        <section>
-          <h2 class="title mb-3xl text-2xl">
-            <?= t('cv.career') ?>
-          </h2>
+    <?php if (($entries = $page->career()->toStructure())->isNotEmpty()): ?>
+      <section>
+        <h2 class="title mb-3xl text-2xl">
+          <?= t('cv.career') ?>
+        </h2>
 
-          <?php snippet('components/career-timeline', ['entries' => $entries]) ?>
-        </section>
-      <?php endif ?>
-    </div>
+        <?php snippet('components/career-timeline', ['entries' => $entries]) ?>
+      </section>
+    <?php endif ?>
   </div>
-  <?php endsnippet() ?>
+</div>
+<?php endsnippet() ?>

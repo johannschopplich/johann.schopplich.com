@@ -3,7 +3,7 @@
 /** @var \Kirby\Cms\Block $block */
 
 ?>
-<div class="relative px-lg pt-5xl max-w-screen-lg md:px-gutter md:pt-8xl">
+<div class="relative px-lg pt-5xl md:px-gutter md:pt-8xl">
   <div class="prose" style="--un-decoration-color: transparent; --un-prose-links: var(--un-color-link);">
     <h1 class="headline" style="--un-decoration-offset: max(2px, 0.1em);">
       <?php
