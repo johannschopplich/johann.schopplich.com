@@ -20,10 +20,10 @@ $complementaryLanguage = $kirby
       <ul>
         <?php foreach ($site->footerLinks()->toStructure() as $item): ?>
           <li class="group border-b border-dotted border-contrast-soft hover:border-solid hover:border-current">
-            <a href="<?= $item->url() ?>" class="grid grid-cols-4 items-center py-sm sm:grid-cols-6 lg:grid-cols-9">
-              <span class="overline col-start-1 col-end-4 text-contrast-medium sm:col-start-1 sm:col-end-3 lg:col-start-1 lg:col-end-4"><?= $item->category()->escape() ?></span>
-              <span class="col-start-1 col-end-4 sm:col-start-3 sm:col-end-5 lg:col-start-4 lg:col-end-7"><?= $item->title()->escape() ?></span>
-              <span class="col-start-4 col-end-4 justify-self-end transition -rotate-45 group-hover:rotate-0 sm:col-start-5 sm:col-end-7 lg:col-start-7 lg:col-end-10">
+            <a href="<?= $item->url() ?>" class="grid grid-cols-[1fr_auto] gap-x-lg items-center py-sm sm:grid-cols-[11rem_1fr_auto]">
+              <span class="overline text-contrast-medium"><?= $item->category()->escape() ?></span>
+              <span class="col-start-1 sm:col-start-2"><?= $item->title()->escape() ?></span>
+              <span class="transition -rotate-45 group-hover:rotate-0">
                 <span class="i-tabler-arrow-right" aria-hidden="true"></span>
               </span>
             </a>
