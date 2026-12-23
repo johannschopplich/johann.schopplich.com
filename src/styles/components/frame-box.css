@@ -3,9 +3,11 @@
   .frame-box {
     --_inset: 0.5rem;
     --_gutter: var(--spacing-lg);
+    --_padding: calc(var(--_gutter) - var(--_inset) - 1px);
+    --un-tile-gutter: min(var(--spacing-xl), var(--_padding));
     position: relative;
     margin-inline: var(--_inset);
-    padding-inline: calc(var(--_gutter) - var(--_inset) - 1px);
+    padding-inline: var(--_padding);
     border: 1px solid var(--un-color-contrast-low);
 
     [data-theme='dark'] & {
@@ -19,7 +21,7 @@
 
     & > .frame-box-title {
       position: absolute;
-      inset-inline: calc(var(--_gutter) - var(--_inset) - 0.5rem - 1px);
+      inset-inline: calc(var(--_padding) - 0.5rem);
       top: 0;
       transform: translateY(-50%);
       display: flex;

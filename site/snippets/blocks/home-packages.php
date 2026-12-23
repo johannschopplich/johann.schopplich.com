@@ -22,7 +22,5 @@ if ($packages === []) {
     </a>
   </div>
 
-  <div class="max-md:overflow-hidden">
-    <?php snippet('components/package-stats', ['packages' => $packages]) ?>
-  </div>
+  <?php snippet('components/package-stats', ['packages' => $packages]) ?>
 </div>

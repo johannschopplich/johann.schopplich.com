@@ -29,6 +29,9 @@
     --un-content-width: 72rem;
     --un-content-gutter: max(4vw, var(--spacing-3xl), calc((100vw - var(--un-content-width)) / 2));
 
+    /* The room a tile reaches out to each side; it never exceeds the padding around the grid. */
+    --un-tile-gutter: var(--spacing-lg);
+
     --un-section-gap: var(--spacing-8xl);
 
     --un-decoration-thickness: max(1px, 0.1em);
@@ -37,6 +40,7 @@
 
   @media (--md) {
     :root {
+      --un-tile-gutter: var(--spacing-xl);
       --un-section-gap: calc(var(--spacing-8xl) * 1.25);
     }
   }
