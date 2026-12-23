@@ -12,6 +12,16 @@ class ProjectPage extends \Kirby\Cms\Page
         );
     }
 
+    /**
+     * The subtitle without its years: “Mobile App (since 2022)” → “Mobile App”.
+     */
+    public function discipline(): \Kirby\Content\Field
+    {
+        return $this->subtitle()->value(
+            fn (string|null $subtitle) => preg_replace('/\s*\([^()]*\d{4}[^()]*\)$/u', '', $subtitle ?? '')
+        );
+    }
+
     public function metadata(): array
     {
         $description = $this->description()->or($this->text()->toExcerpt(140))->value();

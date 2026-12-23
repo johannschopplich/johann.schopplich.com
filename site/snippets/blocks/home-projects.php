@@ -9,14 +9,13 @@ if ($projects->isEmpty()) {
 }
 
 ?>
-<?php snippet('components/section-head', [
-  'title' => t('projects.selected'),
-  'url' => page('projects')->url(),
-  'label' => t('project.allWorks')
-]) ?>
+<div class="frame-box dot-edge pt-3xl pb-xl">
+  <?php snippet('components/section-head', [
+    'title' => t('projects.selected'),
+    'url' => page('projects')->url(),
+    'label' => t('project.allWorks'),
+    'isFramed' => true
+  ]) ?>
 
-<div class="border-y border-solid border-contrast-low dark:border-contrast-lower">
-  <div class="px-gutter">
-    <?php snippet('components/project-grid', ['query' => $projects, 'level' => 3]) ?>
-  </div>
+  <?php snippet('components/project-grid', ['query' => $projects, 'level' => 3]) ?>
 </div>

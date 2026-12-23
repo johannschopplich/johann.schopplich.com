@@ -6,9 +6,9 @@
 $level ??= 2;
 
 ?>
-<div class="tile-grid sm:grid-cols-3">
+<div class="grid gap-3xl sm:grid-cols-3">
   <?php foreach ($query as $project): ?>
-    <div class="tile">
+    <div class="relative">
       <?php if ($image = $project->thumbnail()->toFile()): ?>
         <img
           src="<?= $image->thumb('tile')->url() ?>"
@@ -32,7 +32,7 @@ $level ??= 2;
       </h<?= $level ?>>
 
       <p class="subtext text-contrast-medium">
-        <?= $project->subtitle()->escape() ?>
+        <?= $project->discipline()->escape() ?>
       </p>
     </div>
   <?php endforeach ?>
