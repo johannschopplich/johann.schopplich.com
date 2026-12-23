@@ -4,12 +4,11 @@
 /** @var string $url */
 /** @var string $label */
 /** @var bool|null $isExternal */
-/** @var string|null $marginClass */
 
 ?>
-<div class="px-lg <?= $marginClass ?? 'mb-lg' ?> md:px-gutter">
+<div class="px-lg mb-3xl md:px-gutter">
   <div class="flex gap-xl justify-between items-center md:items-baseline">
-    <h2 class="title text-xl text-primary-accent md:text-2xl">
+    <h2 class="section-title">
       <?= $title ?>
     </h2>
 

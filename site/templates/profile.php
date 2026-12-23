@@ -67,7 +67,7 @@
   <div class="px-lg pt-5xl md:px-gutter md:pt-8xl">
     <?php if (($entries = $page->career()->toStructure())->isNotEmpty()): ?>
       <section>
-        <h2 class="title mb-3xl text-2xl">
+        <h2 class="section-title mb-3xl">
           <?= t('cv.career') ?>
         </h2>
 

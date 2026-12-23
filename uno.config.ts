@@ -85,6 +85,7 @@ export default defineConfig<Theme>({
     },
     spacing: {
       gutter: 'var(--un-content-gutter)',
+      section: 'var(--un-section-gap)',
     },
   },
   rules: [
@@ -114,6 +115,8 @@ export default defineConfig<Theme>({
       headline:
         'text-2xl/[1.15] font-heading font-600 text-contrast-higher md:text-[calc(var(--un-text-4xl)+0.5vw)] md:leading-[1.05]',
       title: 'leading-heading font-heading font-600 text-contrast-higher',
+      'section-title':
+        'text-xl leading-heading font-heading font-600 text-primary-accent md:text-2xl',
       overline: 'text-sm font-500 tracking-[0.125ch] uppercase',
       caption: 'text-xs font-600 tracking-[0.125ch] uppercase',
       subtext: 'text-sm leading-dense font-500',
@@ -121,7 +124,7 @@ export default defineConfig<Theme>({
       'text-underline':
         'underline decoration-size-$un-decoration-thickness underline-offset-$un-decoration-offset decoration-current',
 
-      'section-divider': 'h-$spacing-8xl md:h-[calc(var(--spacing-8xl)*1.25)]',
+      'section-divider': 'h-section',
       leader:
         'flex gap-2 items-center after:content-empty after:flex-1 after:h-[1px] after:border-b after:border-dotted after:border-contrast-soft',
       'tile-grid':

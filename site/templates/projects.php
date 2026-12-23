@@ -23,7 +23,7 @@
 
 <div class="section-divider"></div>
 
-<div class="pb-8xl space-y-5xl md:space-y-8xl">
+<div class="pb-8xl space-y-section">
   <?php foreach ($children = $page->children()->listed() as $project): ?>
     <?php /** @var \ProjectPage $project */ ?>
     <div>

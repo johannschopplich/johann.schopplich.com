@@ -7,7 +7,7 @@ $year = null;
 ?>
 <section class="px-lg pb-8xl md:px-gutter">
   <div class="max-w-prose">
-    <h2 class="title mb-3xl text-2xl">
+    <h2 class="section-title mb-3xl">
       <?= $heading ?>
     </h2>
 
