@@ -9,12 +9,12 @@
 <div class="pt-5xl pb-5xl md:pt-8xl md:pb-8xl">
   <div class="flex flex-col gap-5xl md:flex-row md:items-stretch md:px-gutter">
     <?php if ($image = $page->thumbnail()->toFile()): ?>
-      <div class="grow min-w-0 md:min-w-min">
+      <div class="md:shrink-0 md:w-[min(22rem,35%)]">
         <figure class="relative select-none shadow-[var(--un-frame-shadow-template)_var(--un-color-border)]">
           <svg id="drauu-canvas" class="absolute top-0 left-0 z-10 hidden h-full w-full cursor-crosshair touch-pinch-zoom md:block"></svg>
           <img
             srcset="<?= $image->srcset() ?>"
-            sizes="(min-width: 768px) 320px, 100vw"
+            sizes="(min-width: 768px) 22rem, 100vw"
             width="<?= $image->width() ?>"
             height="<?= $image->height() ?>"
             alt="<?= $image->alt()->escape() ?>"
@@ -54,7 +54,7 @@
       <?php foreach ($page->bio()->toBlocks() as $block): ?>
         <?php /** @var \Kirby\Cms\Block $block */ ?>
         <?php if ($block->type() === 'heading'): ?>
-          <h1 class="headline xl:mb-auto"><?= $block->text() ?></h1>
+          <h1 class="headline xl:pb-xl xl:mb-auto"><?= $block->text() ?></h1>
         <?php else: ?>
           <?= $block ?>
         <?php endif ?>
