@@ -9,7 +9,7 @@
 $isFramed ??= false;
 
 ?>
-<div class="<?= $isFramed ? 'frame-box-title' : 'flex gap-xl justify-between items-center px-gutter mb-3xl md:items-baseline' ?>">
+<div class="<?= $isFramed ? 'frame-box-title' : 'flex gap-xl justify-between items-baseline px-gutter mb-3xl' ?>">
   <h2 class="section-title">
     <?= $title ?>
   </h2>
