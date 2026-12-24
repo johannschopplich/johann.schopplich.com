@@ -21,7 +21,7 @@ $complementaryLanguage = $kirby
           $icon = match (true) {
             str_starts_with($url, 'mailto:') => 'airmail.svg',
             str_contains($url, 'linkedin.com') => 'linkedin.svg',
-            default => 'johann.svg'
+            default => 'signpost.svg'
           };
           ?>
           <li class="group border-b border-dotted border-contrast-soft hover:border-solid hover:border-current">
