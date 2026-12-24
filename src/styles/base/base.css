@@ -113,7 +113,7 @@
   }
 
   svg:not([fill]) {
-    fill: currentcolor;
+    fill: currentColor;
   }
 
   button {
@@ -126,7 +126,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid currentcolor;
+    outline: 2px solid currentColor;
     outline-offset: 2px;
   }
 
@@ -148,7 +148,7 @@
     text-underline-offset: var(--un-decoration-offset);
 
     &:hover {
-      text-decoration-color: currentcolor;
+      text-decoration-color: currentColor;
     }
   }
 }
