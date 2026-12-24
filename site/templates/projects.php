@@ -28,7 +28,7 @@
     <?php /** @var \ProjectPage $project */ ?>
     <div>
       <div class="dot-field px-gutter">
-        <div class="-ml-sm pl-sm pr-xl pt-sm pb-lg w-fit max-w-full bg-theme-background">
+        <div class="-ml-gutter pl-gutter pr-xl pt-sm pb-lg w-fit max-w-[calc(100%+var(--un-content-gutter))] bg-theme-background md:-ml-sm md:pl-sm md:max-w-full">
           <h2 class="title text-2xl">
             <a
               href="<?= $project->url() ?>"
