@@ -36,6 +36,8 @@
 
     --un-decoration-thickness: max(1px, 0.1em);
     --un-decoration-offset: max(2px, 0.15em);
+
+    --un-dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ccircle cx='2.5' cy='2.5' r='1'/%3E%3Ccircle cx='7.5' cy='7.5' r='1'/%3E%3C/svg%3E");
   }
 
   @media (--md) {
