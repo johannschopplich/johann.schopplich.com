@@ -7,6 +7,7 @@ use OzdemirBurak\Iris\Color\Hex;
 /** @var \Kirby\Template\Slot $slot */
 /** @var \Kirby\Cms\Blocks|\Kirby\Cms\Files $query Gallery image blocks, or bare files that take the defaults */
 /** @var string|null $height */
+/** @var string|null $label What the gallery shows, for pages with several */
 
 // A mockup cell takes this as a fixed height, an image without one is only
 // capped by it. Cells stretch to the tallest, so a short image gets matted.
@@ -23,7 +24,7 @@ $cellHeight = match ($height ?? null) {
     tabindex="0"
     role="region"
     aria-roledescription="<?= t('carousel.roledescription') ?>"
-    aria-label="<?= t('carousel.label') ?>"
+    aria-label="<?= t('carousel.label') . (isset($label) ? ': ' . esc($label, 'attr') : '') ?>"
     data-carousel-scroller
   >
     <?php foreach ($query->values() as $index => $item): ?>

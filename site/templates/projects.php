@@ -46,11 +46,13 @@
 
       <?php snippet('components/carousel', [
         'query' => $project->galleryImages(),
-        'height' => $project->galleryHeight()->value()
+        'height' => $project->galleryHeight()->value(),
+        'label' => $project->title()->value()
       ], slots: true) ?>
         <?php slot('footer') ?>
           <a href="<?= $project->url() ?>" class="action-link link-default md:my-0 md:w-full">
             <span><?= t('projects.more') ?></span>
+            <span class="sr-only">: <?= $project->title()->escape() ?></span>
             <span class="i-tabler-arrow-right ml-1" aria-hidden="true"></span>
           </a>
         <?php endslot() ?>
