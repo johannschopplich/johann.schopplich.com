@@ -1,0 +1,13 @@
+@layer components {
+  /* The chosen kind stays, and a year without it goes. */
+  main:has([name='kind'][value='work']:checked)
+    :is([data-kind]:not([data-kind='work']), section:not(:has([data-kind='work']))),
+  main:has([name='kind'][value='articles']:checked)
+    :is([data-kind]:not([data-kind='articles']), section:not(:has([data-kind='articles']))),
+  main:has([name='kind'][value='projects']:checked)
+    :is([data-kind]:not([data-kind='projects']), section:not(:has([data-kind='projects']))),
+  main:has([name='kind'][value='photos']:checked)
+    :is([data-kind]:not([data-kind='photos']), section:not(:has([data-kind='photos']))) {
+    display: none !important;
+  }
+}

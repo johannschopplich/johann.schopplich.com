@@ -1,0 +1,19 @@
+title:
+  de: Chronik
+  en: Chronicle
+
+icon: 🗓️
+
+options:
+  changeStatus: false
+  delete: false
+
+buttons:
+  - open
+  - settings
+  - copilot
+  - languages
+
+sections:
+  meta:
+    extends: sections/meta
