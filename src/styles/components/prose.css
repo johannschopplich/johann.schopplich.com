@@ -72,10 +72,6 @@
         margin-bottom: calc(2 * var(--un-prose-space-y));
       }
 
-      & > p {
-        line-height: inherit;
-      }
-
       &::before,
       &::after {
         content: '';
