@@ -9,7 +9,7 @@ if ($page->parent()?->intendedTemplate()?->name() === 'articles') {
 }
 ?>
 
-<section class="pt-5xl pb-8xl md:pt-8xl">
+<section class="pt-5xl md:pt-8xl">
   <div class="px-gutter">
     <div class="max-w-prose">
       <h1 class="headline max-md:hyphenate">

@@ -19,7 +19,7 @@ foreach ($kirby->collection('articles') as $article) {
 
 <?php snippet('layouts/default', slots: true) ?>
 <div class="pt-5xl pb-8xl md:pt-8xl">
-  <div class="px-gutter pb-8xl">
+  <div class="px-gutter pb-6xl">
     <h1 class="headline" aria-label="<?= t('articles.allBy') ?> Johann">
       <?= t('articles.allBy') ?>
       <?php snippet('components/year-jump', ['years' => array_keys($rowsByYear)]) ?>

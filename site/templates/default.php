@@ -6,6 +6,8 @@
 
 snippet('layouts/default', slots: true);
 
+echo '<div class="pb-8xl">';
 snippet('sections/text-section');
+echo '</div>';
 
 endsnippet();

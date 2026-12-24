@@ -6,7 +6,7 @@
 ?>
 
 <?php snippet('layouts/default', slots: true) ?>
-<div class="pt-5xl pb-5xl md:pt-8xl md:pb-8xl">
+<div class="pt-5xl md:pt-8xl">
   <div class="flex flex-col gap-5xl md:flex-row md:items-stretch md:px-gutter">
     <?php if ($image = $page->thumbnail()->toFile()): ?>
       <div class="md:shrink-0 md:w-[min(22rem,35%)]">
@@ -63,9 +63,11 @@
   </div>
 </div>
 
-<div class="pb-8xl border-t border-solid border-contrast-low dark:border-contrast-lower">
+<div class="section-divider"></div>
+
+<div class="pb-8xl">
   <?php if (($entries = $page->career()->toStructure())->isNotEmpty()): ?>
-    <section class="pt-5xl md:pt-8xl">
+    <section>
       <?php snippet('components/section-head', [
         'title' => t('cv.career'),
         'url' => page('chronicle')?->url(),
