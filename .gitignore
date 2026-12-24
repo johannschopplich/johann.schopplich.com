@@ -26,7 +26,6 @@ site/plugins/*
 !site/plugins/thumb-router
 
 # Build assets
-public/assets/dev
 public/dist
 src/styles/uno.css
 src/generated/tokens.css
