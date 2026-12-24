@@ -4,7 +4,7 @@
 
 ?>
 <blockquote>
-  <p><?= $block->text()->permalinksToUrls() ?></p>
+  <?= $block->text()->permalinksToUrls() ?>
   <?php if ($block->citation()->isNotEmpty()): ?>
     <footer>
       <?= $block->citation()->permalinksToUrls() ?>

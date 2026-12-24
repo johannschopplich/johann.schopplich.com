@@ -53,47 +53,54 @@
     }
 
     & :where(blockquote):not(:where(.not-prose, .not-prose *)) {
+      position: relative;
       border: none;
-      padding: 0;
-      font-family: var(--un-font-family-heading);
-      font-size: var(--un-text-xl);
-      font-style: normal;
-      font-weight: 600;
-      line-height: var(--un-line-height-heading);
-      color: var(--un-color-contrast-higher);
+      font-size: var(--un-text-lg);
+      line-height: var(--un-line-height-dense);
+      font-style: italic;
+      text-align: center;
+      padding: calc(2 * var(--un-prose-space-y)) 2rem;
       quotes: '“' '”';
 
       &:lang(de) {
         quotes: '„' '“';
       }
 
-      &:not(:first-child) {
-        margin-top: calc(2 * var(--un-prose-space-y));
+      &::before,
+      &::after {
+        position: absolute;
+        font-family: var(--un-font-family-normal);
+        font-size: var(--un-text-3xl);
+        font-style: normal;
+        color: var(--un-color-primary-accent);
+        line-height: 1;
       }
 
-      &:not(:last-child) {
-        margin-bottom: calc(2 * var(--un-prose-space-y));
+      &::before {
+        content: open-quote;
+        top: 0;
+        inset-inline-start: 0;
+        transform: translateY(-25%);
       }
 
-      & > p {
-        line-height: inherit;
+      &::after {
+        content: close-quote;
+        bottom: 0;
+        inset-inline-end: 0;
+        transform: translateY(25%);
+      }
 
-        &::before {
-          content: open-quote;
-        }
-
-        &::after {
-          content: close-quote;
-        }
+      @media (--md) {
+        font-size: var(--un-text-xl);
       }
 
       & footer {
-        margin-top: 0.25rem;
-        font-family: var(--un-font-family-normal);
-        font-size: var(--text-sm-fontSize);
+        font-size: 0.75rem;
         font-weight: 500;
+        font-family: var(--un-prose-font-mono);
         line-height: var(--un-line-height-dense);
-        color: var(--un-color-contrast-medium);
+        font-style: normal;
+        margin-top: 0.75rem;
       }
     }
 
