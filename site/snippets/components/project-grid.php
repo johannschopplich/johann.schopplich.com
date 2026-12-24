@@ -22,7 +22,7 @@ $level ??= 2;
         >
       <?php endif ?>
 
-      <h<?= $level ?> class="title text-size-lg md:text-size-xl">
+      <h<?= $level ?> class="card-title">
         <a
           href="<?= $project->url() ?>"
           class="link-default hyphenate">

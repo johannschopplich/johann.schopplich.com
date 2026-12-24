@@ -54,7 +54,7 @@ if ($photos) {
         <span class="absolute inset-0" aria-hidden="true"></span>
       </a>
     <?php else: ?>
-      <h3 class="title mb-1 text-size-lg md:text-size-xl">
+      <h3 class="card-title mb-1">
         <a href="<?= $url ?>" class="link-default hyphenate">
           <span class="absolute inset-0" aria-hidden="true"></span>
           <?= $title ?>

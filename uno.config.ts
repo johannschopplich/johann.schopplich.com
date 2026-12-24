@@ -117,6 +117,7 @@ export default defineConfig<Theme>({
       title: 'leading-heading font-heading font-600 text-contrast-higher',
       'section-title':
         'text-xl leading-heading font-heading font-600 text-primary-accent md:text-2xl',
+      'card-title': 'title text-size-lg md:text-size-xl',
       'bar-link':
         'caption text-contrast-medium [--un-decoration-thickness:2px] [--un-decoration-offset:0.3em] hover:bar-link-current',
       'bar-link-current': 'text-contrast-higher text-underline decoration-primary-accent',

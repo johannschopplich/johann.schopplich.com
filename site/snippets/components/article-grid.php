@@ -15,7 +15,7 @@ $level ??= 2;
         </time>
       </p>
 
-      <h<?= $level ?> class="title mb-1 text-size-lg md:text-size-xl">
+      <h<?= $level ?> class="card-title mb-1">
         <a
           href="<?= $article->url() ?>"
           class="link-default hyphenate">
