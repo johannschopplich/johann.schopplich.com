@@ -113,6 +113,7 @@
     }
 
     & :where(pre):not(:where(.not-prose, .not-prose *)) {
+      border-radius: 0;
       background-color: var(--un-prose-bg-soft);
     }
 
