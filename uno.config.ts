@@ -113,7 +113,7 @@ export default defineConfig<Theme>({
   shortcuts: [
     {
       headline:
-        'text-2xl/[1.15] font-heading font-600 text-contrast-higher md:text-[calc(var(--un-text-4xl)+0.5vw)] md:leading-[1.05]',
+        'text-3xl/[1.15] font-heading font-600 text-contrast-higher md:text-[calc(var(--un-text-4xl)+0.5vw)] md:leading-[1.05]',
       title: 'leading-heading font-heading font-600 text-contrast-higher',
       'section-title':
         'text-xl leading-heading font-heading font-600 text-primary-accent md:text-2xl',
