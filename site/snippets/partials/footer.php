@@ -12,16 +12,24 @@ $complementaryLanguage = $kirby
     <div class="mb-5xl md:mb-8xl">
       <h2 class="title mb-3xl text-2xl">
         <?= t('generic.contact') ?>
-        <span class="icon-inline ml-1 h-[1em] translate-y-[2px]">
-          <?= icon('johann.svg') ?>
-        </span>
       </h2>
 
       <ul>
         <?php foreach ($site->footerLinks()->toStructure() as $item): ?>
+          <?php
+          $url = $item->url()->value() ?? '';
+          $icon = match (true) {
+            str_starts_with($url, 'mailto:') => 'airmail.svg',
+            str_contains($url, 'linkedin.com') => 'linkedin.svg',
+            default => 'johann.svg'
+          };
+          ?>
           <li class="group border-b border-dotted border-contrast-soft hover:border-solid hover:border-current">
             <a href="<?= $item->url() ?>" class="grid grid-cols-[1fr_auto] gap-x-lg items-center py-sm sm:grid-cols-[11rem_1fr_auto]">
-              <span class="overline text-contrast-medium"><?= $item->category()->escape() ?></span>
+              <span class="overline flex gap-sm items-center text-contrast-medium max-sm:mb-1">
+                <span class="grid place-items-center w-[26px] h-6"><?= icon($icon) ?></span>
+                <?= $item->category()->escape() ?>
+              </span>
               <span class="col-start-1 sm:col-start-2"><?= $item->title()->escape() ?></span>
               <span class="transition -rotate-45 group-hover:rotate-0">
                 <span class="i-tabler-arrow-right" aria-hidden="true"></span>
