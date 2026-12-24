@@ -9,13 +9,13 @@ $level ??= 2;
 <div class="tile-grid sm:grid-cols-2">
   <?php foreach ($query as $article): ?>
     <div class="group tile">
-      <p class="caption mb-[1px] text-contrast-medium">
+      <p class="caption mb-1 text-contrast-medium">
         <time datetime="<?= $article->published()->toDate('Y-m-d') ?>">
           <?= $article->published()->toDate(dateFormatter()) ?>
         </time>
       </p>
 
-      <h<?= $level ?> class="title mb-xs text-size-xl">
+      <h<?= $level ?> class="title mb-1 text-size-xl">
         <a
           href="<?= $article->url() ?>"
           class="link-default hyphenate">

@@ -1,11 +1,11 @@
 <?php
 
-/** @var string $title */
+/** @var string|\Kirby\Content\Field $title */
 /** @var string $url */
-/** @var string|null $text */
+/** @var string|\Kirby\Content\Field|null $text */
 /** @var \Kirby\Cms\File|null $image */
-/** @var \Kirby\Cms\Files|null $photos Shown as one line of pictures in place of title and text */
-/** @var string|null $caption */
+/** @var \Kirby\Cms\Files|null $photos */
+/** @var string|\Kirby\Content\Field|null $caption */
 /** @var string|null $kind What the filter of the chronicle shows or hides */
 
 $caption ??= null;
@@ -13,11 +13,11 @@ $photos ??= null;
 $image = ($image ?? null)?->resize(480, 480);
 
 if ($photos) {
-  // At 9rem high, photos of this summed ratio fill the column on a large screen.
-  $ratio = 0;
-  $photos = $photos->filter(function ($photo) use (&$ratio) {
-    $hasRoom = $ratio < 7.5;
-    $ratio += $photo->ratio();
+  // Photos of this summed ratio fill the column on a large screen.
+  $ratioSum = 0;
+  $photos = $photos->filter(function ($photo) use (&$ratioSum) {
+    $hasRoom = $ratioSum < 7.5;
+    $ratioSum += $photo->ratio();
     return $hasRoom;
   });
 }
@@ -26,8 +26,9 @@ if ($photos) {
 <article
   <?= attr(['data-kind' => $kind ?? null]) ?>
   class="
-    relative -mx-gutter px-gutter py-lg hover:bg-contrast-lowest
+    relative -mx-gutter px-gutter py-xl
     before:content-empty before:absolute before:-top-px before:inset-x-$un-content-gutter before:border-t before:border-solid before:border-contrast-low dark:before:border-contrast-lower
+    hover:bg-contrast-lowest
     <?php e($image, 'md:grid md:grid-cols-[minmax(0,1fr)_auto] md:gap-x-2xl md:items-center') ?>
     lg:ml-0 lg:-mr-$un-tile-gutter lg:pl-3xl lg:pr-$un-tile-gutter lg:before:left-$spacing-3xl lg:before:right-$un-tile-gutter
   "

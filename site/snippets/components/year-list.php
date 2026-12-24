@@ -1,6 +1,6 @@
 <?php
 
-/** @var array<int, array<array<string, mixed>>> $rowsByYear `year-row` data keyed by year */
+/** @var array<int, array<array<string, mixed>>> $rowsByYear */
 
 ?>
 <div class="px-gutter">
@@ -13,8 +13,8 @@
         <span class="cross absolute top-0 left-[12rem] z-1 max-lg:hidden" aria-hidden="true"></span>
 
         <?php // Below `lg`, the year covers the line of the row that follows it. ?>
-        <div class="pt-lg max-lg:relative max-lg:z-1 max-lg:bg-theme-background">
-          <h2 class="title pb-lg text-2xl/none tabular-nums md:text-3xl/none lg:sticky lg:top-[calc(var(--un-header-height,3.2rem)_+_var(--spacing-lg))]">
+        <div class="pt-xl max-lg:relative max-lg:z-1 max-lg:bg-theme-background">
+          <h2 class="title pb-lg text-2xl/none tabular-nums md:text-3xl/none lg:sticky lg:top-[calc(var(--un-header-height,3.2rem)_+_var(--spacing-xl))]">
             <?= $year ?>
           </h2>
         </div>
