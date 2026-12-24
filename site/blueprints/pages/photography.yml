@@ -23,6 +23,15 @@ tabs:
     columns:
       - width: 2/3
         sections:
+          text:
+            type: fields
+            fields:
+              text:
+                label: Text
+                type: blocks
+                fieldsets:
+                  - heading
+                  - text
           images: sections/images
 
       - width: 1/3

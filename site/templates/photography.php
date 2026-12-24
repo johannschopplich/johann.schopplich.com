@@ -10,6 +10,17 @@ foreach ($page->photosByYear() as $year => $photos) {
   $anchors[$photos->first()->id()] = $year;
 }
 
+// A heading starts the next column.
+$columns = [];
+
+foreach ($page->text()->toBlocks() as $block) {
+  if (!$columns || $block->type() === 'heading') {
+    $columns[] = [];
+  }
+
+  $columns[array_key_last($columns)][] = $block;
+}
+
 ?>
 
 <?php snippet('layouts/default', slots: true) ?>
@@ -18,6 +29,23 @@ foreach ($page->photosByYear() as $year => $photos) {
     <h1 class="headline">
       <?= t('photography') ?>
     </h1>
+
+    <?php if ($columns): ?>
+      <div class="grid gap-xl mt-3xl md:grid-cols-2 md:gap-3xl lg:grid-cols-3">
+        <?php foreach ($columns as $blocks): ?>
+          <div class="prose text-sm md:max-lg:first:col-span-2">
+            <?php foreach ($blocks as $block): ?>
+              <?php /** @var \Kirby\Cms\Block $block */ ?>
+              <?php if ($block->type() === 'heading'): ?>
+                <h2 class="title not-prose mb-2 text-size-lg"><?= $block->text() ?></h2>
+              <?php else: ?>
+                <?= $block ?>
+              <?php endif ?>
+            <?php endforeach ?>
+          </div>
+        <?php endforeach ?>
+      </div>
+    <?php endif ?>
   </div>
 
   <nav
