@@ -34,7 +34,7 @@ $complementaryLanguage = $kirby
 
     <div class="flex gap-lg justify-between">
       <a
-        href="<?= $page->selfUrl($complementaryLanguage->code()) ?>"
+        href="<?= $page->url($complementaryLanguage->code()) ?>"
         hreflang="<?= $complementaryLanguage->code() ?>"
         class="subtext link-default inline-flex items-center gap-2">
         <span class="icon" aria-hidden="true">
