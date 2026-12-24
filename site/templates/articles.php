@@ -4,10 +4,15 @@
 /** @var \Kirby\Cms\Site $site */
 /** @var \Kirby\Cms\Page $page */
 
-$articlesByYear = [];
+$rowsByYear = [];
 
 foreach ($kirby->collection('articles') as $article) {
-  $articlesByYear[$article->published()->toDate('Y')][] = $article;
+  $rowsByYear[$article->published()->toDate('Y')][] = [
+    'title' => $article->title()->escape(),
+    'url' => $article->url(),
+    'text' => $article->description(),
+    'image' => $article->thumbnail()->toFile()
+  ];
 }
 
 ?>
@@ -17,29 +22,10 @@ foreach ($kirby->collection('articles') as $article) {
   <div class="px-gutter pb-8xl">
     <h1 class="headline" aria-label="<?= t('articles.allBy') ?> Johann">
       <?= t('articles.allBy') ?>
-      <?php snippet('components/year-jump', ['years' => array_keys($articlesByYear)]) ?>
+      <?php snippet('components/year-jump', ['years' => array_keys($rowsByYear)]) ?>
     </h1>
   </div>
 
-  <div class="px-gutter">
-    <?php foreach ($articlesByYear as $year => $articles): ?>
-      <section
-        id="<?= $year ?>"
-        class="scroll-mt-[var(--un-header-height,3.2rem)] border-t border-solid border-contrast-low dark:border-contrast-lower last:border-b lg:grid lg:grid-cols-[12rem_minmax(0,1fr)]"
-      >
-        <div class="pt-lg">
-          <h2 class="title pb-lg text-3xl/none tabular-nums lg:sticky lg:top-[calc(var(--un-header-height,3.2rem)_+_var(--spacing-lg))]">
-            <?= $year ?>
-          </h2>
-        </div>
-
-        <div class="lg:border-l lg:border-solid lg:border-contrast-low lg:dark:border-contrast-lower">
-          <?php foreach ($articles as $article): ?>
-            <?php snippet('components/article-row', ['article' => $article]) ?>
-          <?php endforeach ?>
-        </div>
-      </section>
-    <?php endforeach ?>
-  </div>
+  <?php snippet('components/year-list', ['rowsByYear' => $rowsByYear]) ?>
 </div>
 <?php endsnippet() ?>
