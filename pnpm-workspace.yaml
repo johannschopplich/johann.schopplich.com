@@ -1,17 +1,16 @@
-allowBuilds:
-  esbuild: true
+minimumReleaseAgeExcludePrune: true
 
 minimumReleaseAgeExclude:
   - unlazy@3.1.0
-minimumReleaseAgeExcludePrune: true
-
-shellEmulator: true
 trustPolicy: no-downgrade
 
+shellEmulator: true
 overrides:
-  function-bind: npm:@socketregistry/function-bind@^1.0.7
-  hasown: npm:@socketregistry/hasown@^1.0.7
-  indent-string: npm:@socketregistry/indent-string@^1.0.14
-  is-core-module: npm:@socketregistry/is-core-module@^1.0.11
+  function-bind: npm:@socketregistry/function-bind@^1.0.8
+  hasown: npm:@socketregistry/hasown@^1.0.8
+  indent-string: npm:@socketregistry/indent-string@^1.0.15
+  is-core-module: npm:@socketregistry/is-core-module@^1.0.12
   path-parse: npm:@socketregistry/path-parse@^1.0.8
-  shell-quote: npm:shell-quote@^1.9.0
+  shell-quote: npm:shell-quote@^1.12.0
+allowBuilds:
+  esbuild: true
