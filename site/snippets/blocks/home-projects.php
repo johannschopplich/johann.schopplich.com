@@ -9,7 +9,7 @@ if ($projects->isEmpty()) {
 }
 
 ?>
-<div class="frame-box dot-edge pt-3xl pb-xl">
+<div class="frame-box cross dot-edge pt-3xl pb-xl">
   <?php snippet('components/section-head', [
     'title' => t('projects.selected'),
     'url' => page('projects')->url(),

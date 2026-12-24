@@ -220,7 +220,12 @@
 
     & :where(.note):not(:where(.not-prose, .not-prose *)) {
       background-color: var(--un-prose-bg-soft);
+      border: 1px solid var(--un-color-contrast-low);
       padding: 1.25rem 1rem;
+
+      [data-theme='dark'] & {
+        border-color: var(--un-color-contrast-lower);
+      }
 
       @media (--sm) {
         padding-inline: 1.25rem;

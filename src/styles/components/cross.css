@@ -1,0 +1,21 @@
+@layer components {
+  .cross {
+    position: relative;
+
+    &::after {
+      --_cross-thickness: 1.5px;
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 11px;
+      height: 11px;
+      background:
+        linear-gradient(var(--un-color-primary), var(--un-color-primary)) center /
+          var(--_cross-thickness) 100% no-repeat,
+        linear-gradient(var(--un-color-primary), var(--un-color-primary)) center / 100%
+          var(--_cross-thickness) no-repeat;
+      transform: translate(-50%, -50%);
+    }
+  }
+}
