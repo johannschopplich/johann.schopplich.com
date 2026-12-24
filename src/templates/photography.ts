@@ -15,7 +15,7 @@ export default function () {
   // On a reload or back/forward navigation, the browser restores the scroll position.
   let jumpedYear = navigation?.type === 'navigate' ? getHashYear() : undefined
 
-  // Going back or opening a year in a new tab leaves the hash on another year.
+  // Going back or opening a year in a new tab leaves `jumpedYear` wrong.
   const getTargetYear = () => (jumpedYear === getHashYear() ? jumpedYear : undefined)
 
   const scrollToTarget = () => {
