@@ -7,3 +7,7 @@ sortBy: filename desc
 empty:
   de: Noch keine Bilder
   en: No images yet
+layout: cards
+size: small
+image:
+  cover: true

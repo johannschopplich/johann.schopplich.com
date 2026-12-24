@@ -149,6 +149,8 @@ export class MasonryGrid extends HTMLElement {
 
       item.style.marginTop = `${prevBottom + this.#gap - currentTop}px`
     }
+
+    this.dispatchEvent(new Event('masonry:settled'))
   }
 }
 

@@ -5,6 +5,9 @@ use Kirby\Http\Url;
 /** @var \Kirby\Cms\Page $page */
 /** @var \Kirby\Cms\Files $query */
 /** @var string|null $width */
+/** @var array<string, string|int>|null $anchors The `id` of a figure, keyed by the ID of its file */
+
+$anchors ??= [];
 
 // Disable blurry images for feeds.
 $isFeed = preg_match('/feeds\/(?:rss|json)$/', Url::current());
@@ -15,7 +18,11 @@ $isFeed = preg_match('/feeds\/(?:rss|json)$/', Url::current());
   'style' => $width ? '--masonry-column-max-width: ' . $width : null,
 ]) ?>>
   <?php foreach ($query as $image): ?>
-    <figure>
+    <?php $anchor = $anchors[$image->id()] ?? null ?>
+    <figure <?= attr([
+      'id' => $anchor,
+      'class' => $anchor ? 'scroll-mt-[calc(var(--un-header-height,3.2rem)_+_3.5rem)]' : null
+    ]) ?>>
       <img
         <?= attr($isFeed ? ['src' => $image->resize(1024)->url()] : ['data-thumbhash' => $image->thumbhash()]) ?>
         loading="lazy"

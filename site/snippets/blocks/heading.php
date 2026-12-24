@@ -11,7 +11,7 @@ $id = Str::slug(Str::unhtml($block->text()));
 $model = $block->parent();
 $text = $block->text()->permalinksToUrls();
 
-$anchorsInTemplates = ['article', 'project', 'photography'];
+$anchorsInTemplates = ['article', 'project'];
 // A link inside the heading would nest in the anchor, which HTML forbids.
 $hasLink = str_contains($text->value(), '<a ');
 if (!$hasLink && in_array($model?->intendedTemplate()?->name(), $anchorsInTemplates, true)) {

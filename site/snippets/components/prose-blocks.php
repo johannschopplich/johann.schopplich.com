@@ -2,10 +2,8 @@
 
 /** @var \Kirby\Cms\Blocks $blocks */
 /** @var string|null $lang */
-/** @var string|null $breakoutClass */
 
 $lang ??= null;
-$breakoutClass ??= '';
 $breakoutTypes = ['gallery'];
 
 $sections = [];
@@ -30,7 +28,7 @@ if ($proseBlocks) {
 
 <?php foreach ($sections as $section): ?>
   <?php if ($section['type'] === 'breakout'): ?>
-    <div <?= attr(['class' => trim('mt-$un-prose-space-y ' . $breakoutClass)]) ?>>
+    <div class="mt-$un-prose-space-y">
       <?= $section['block'] ?>
     </div>
   <?php else: ?>

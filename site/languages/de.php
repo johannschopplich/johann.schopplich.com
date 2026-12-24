@@ -28,6 +28,7 @@ return [
         'project.allWorks' => 'Alle Arbeiten',
         'photography' => 'Lichtbilder',
         'photography.more' => 'Mehr Fotografien',
+        'photography.years' => 'Jahre',
         'packages' => 'Open Source',
         'packages.more' => 'Alle Packages',
         'packages.downloads' => 'Downloads / Monat',
