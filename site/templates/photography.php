@@ -22,18 +22,13 @@ foreach ($page->photosByYear() as $year => $photos) {
 
   <nav
     class="sticky top-[calc(var(--un-header-height,3.2rem)_-_1px)] z-10 flex justify-between px-gutter bg-theme-background border-y border-solid border-contrast-low dark:border-contrast-lower"
-    style="--un-decoration-thickness: 2px; --un-decoration-offset: 0.3em;"
     aria-label="<?= t('photography.years') ?>"
     data-year-bar
   >
     <?php foreach ($anchors as $year): ?>
       <a
         href="#<?= $year ?>"
-        class="
-          caption py-xs text-contrast-medium tabular-nums tracking-normal
-          hover:text-contrast-higher hover:text-underline hover:decoration-primary-accent
-          aria-[current]:text-contrast-higher aria-[current]:text-underline aria-[current]:decoration-primary-accent
-        "
+        class="bar-link py-xs tabular-nums tracking-normal aria-[current]:bar-link-current"
         aria-label="<?= $year ?>"
       ><span class="max-md:hidden"><?= substr((string) $year, 0, 2) ?></span><span class="md:hidden">’</span><?= substr((string) $year, 2) ?></a>
     <?php endforeach ?>

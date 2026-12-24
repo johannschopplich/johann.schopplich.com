@@ -21,16 +21,12 @@ $kinds = [
       <?= $page->title()->escape() ?>
     </h1>
 
-    <fieldset
-      class="flex flex-wrap gap-x-lg gap-y-1"
-      style="--un-decoration-thickness: 2px; --un-decoration-offset: 0.3em;"
-    >
+    <fieldset class="flex flex-wrap gap-x-lg gap-y-1">
       <legend class="sr-only"><?= t('chronicle.show') ?></legend>
       <?php foreach ($kinds as $kind => $label): ?>
         <label class="
-          caption relative text-contrast-medium cursor-pointer
-          hover:text-contrast-higher
-          has-[:checked]:text-contrast-higher has-[:checked]:text-underline has-[:checked]:decoration-primary-accent
+          bar-link relative cursor-pointer
+          has-[:checked]:bar-link-current
           has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-solid
         ">
           <input type="radio" name="kind" value="<?= $kind ?>" class="sr-only" autocomplete="off" <?php e($kind === 'all', 'checked') ?>>

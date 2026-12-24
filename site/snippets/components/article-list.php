@@ -28,7 +28,7 @@ $year = null;
         'class' => 'flex items-start gap-xs mb-xs ' . (!$isActive ? ' link-default' : ''),
         'aria-current' => $isActive ? 'page' : null
       ]) ?>>
-        <span class="w-max <?php e($isActive, 'text-underline') ?>">
+        <span class="w-max <?php e($isActive, 'text-underline decoration-primary-accent') ?>">
           <?= $post->title()->escape() ?>
         </span>
         <?php if ($post->categories()->isNotEmpty()): ?>
