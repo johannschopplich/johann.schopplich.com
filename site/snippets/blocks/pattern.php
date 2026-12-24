@@ -23,7 +23,7 @@ $isFeed = preg_match('/feeds\/(?:rss|json)$/', Url::current());
   <?php if ($isFeed): ?>
     <img src="<?= $image->resize(1024)->url() ?>" alt="">
   <?php else: ?>
-    <div class="h-64" style="background-image: url(<?= $image->resize(1024)->url() ?>); background-size: <?= $size ?>%;"></div>
+    <div class="dot-edge h-64" style="background-image: url(<?= $image->resize(1024)->url() ?>); background-size: <?= $size ?>%;"></div>
   <?php endif ?>
 
   <?php if ($caption->isNotEmpty()): ?>

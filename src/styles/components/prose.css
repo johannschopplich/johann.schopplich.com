@@ -196,13 +196,6 @@
       }
     }
 
-    & :where(figure.is-framed):not(:where(.not-prose, .not-prose *)) {
-      border: 1px solid var(--un-color-contrast-low);
-      background-color: var(--un-color-contrast-lowest);
-      border-radius: 2px;
-      padding: 0.5rem;
-    }
-
     & :where(details):not(:where(.not-prose, .not-prose *)) {
       padding: 0.5rem 1rem;
       margin-inline-start: -1rem;

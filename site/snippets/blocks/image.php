@@ -43,13 +43,15 @@ if ($image) {
 
 ?>
 <figure <?= attr(['class' => $props ?? null]) ?>>
-  <?php if ($link->isNotEmpty()): ?>
-    <a href="<?= $link->toUrl() ?>">
+  <div class="dot-edge">
+    <?php if ($link->isNotEmpty()): ?>
+      <a href="<?= $link->toUrl() ?>">
+        <?= $img ?>
+      </a>
+    <?php else: ?>
       <?= $img ?>
-    </a>
-  <?php else: ?>
-    <?= $img ?>
-  <?php endif ?>
+    <?php endif ?>
+  </div>
 
   <?php if ($caption->isNotEmpty()): ?>
     <figcaption>

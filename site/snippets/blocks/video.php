@@ -43,15 +43,17 @@ $isFeed = preg_match('/feeds\/(?:rss|json)$/', Url::current());
       ]) ?>>
     </a>
   <?php else: ?>
-    <lite-youtube <?= attr([
-      'videoid' => $id,
-      'title' => $block->title()->value(),
-      'playlabel' => $block->title()->or(t('video.play'))->value(),
-      'style' => implode(';', array_filter([
-        $bgImage ? "background-image: url({$bgImage})" : null,
-        'aspect-ratio: ' . $block->ratio()->or('16/9')->value()
-      ]))
-    ]) ?>></lite-youtube>
+    <div class="dot-edge">
+      <lite-youtube <?= attr([
+        'videoid' => $id,
+        'title' => $block->title()->value(),
+        'playlabel' => $block->title()->or(t('video.play'))->value(),
+        'style' => implode(';', array_filter([
+          $bgImage ? "background-image: url({$bgImage})" : null,
+          'aspect-ratio: ' . $block->ratio()->or('16/9')->value()
+        ]))
+      ]) ?>></lite-youtube>
+    </div>
   <?php endif ?>
   <?php if ($block->caption()->isNotEmpty()): ?>
     <figcaption><?= $block->caption()->permalinksToUrls() ?></figcaption>

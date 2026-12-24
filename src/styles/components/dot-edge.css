@@ -1,6 +1,5 @@
 @layer components {
-  .dot-edge,
-  .prose :where(figure:not(.is-framed, .is-card)):not(:where(.not-prose, .not-prose *)) {
+  .dot-edge {
     --_edge: 8px;
     position: relative;
     isolation: isolate;
@@ -24,8 +23,8 @@
       pointer-events: none;
     }
 
-    /* Figures that run to the edge of the screen have no room on the right. */
-    &:where(figure)::before {
+    /* Pictures that run to the edge of the screen have no room on the right. */
+    .prose figure > &::before {
       @media (--below-sm) {
         inset-inline-end: 0;
         clip-path: inset(calc(100% - var(--_edge)) 0 0);
