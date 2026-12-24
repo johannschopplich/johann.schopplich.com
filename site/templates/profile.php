@@ -64,16 +64,18 @@
 </div>
 
 <div class="pb-8xl border-t border-solid border-contrast-low dark:border-contrast-lower">
-  <div class="px-gutter pt-5xl md:pt-8xl">
-    <?php if (($entries = $page->career()->toStructure())->isNotEmpty()): ?>
-      <section>
-        <h2 class="section-title mb-3xl">
-          <?= t('cv.career') ?>
-        </h2>
+  <?php if (($entries = $page->career()->toStructure())->isNotEmpty()): ?>
+    <section class="pt-5xl md:pt-8xl">
+      <?php snippet('components/section-head', [
+        'title' => t('cv.career'),
+        'url' => page('chronicle')?->url(),
+        'label' => page('chronicle')?->title()->escape()
+      ]) ?>
 
+      <div class="px-gutter">
         <?php snippet('components/career-timeline', ['entries' => $entries]) ?>
-      </section>
-    <?php endif ?>
-  </div>
+      </div>
+    </section>
+  <?php endif ?>
 </div>
 <?php endsnippet() ?>
