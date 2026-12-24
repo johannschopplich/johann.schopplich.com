@@ -6,23 +6,29 @@ export default function () {
   const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-year-bar] a')]
   if (!grid || links.length === 0) return
 
+  // Newest first.
   const years = links.map((link) => link.hash.slice(1))
+  const getHashYear = () => years.find((year) => year === location.hash.slice(1))
   const [navigation] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[]
 
   // The year jumped to stays current until the next scroll by hand, since the last years fit on one screen.
-  // On a reload or in the history, the browser restores the scroll position instead.
-  let targetYear =
-    navigation?.type === 'navigate'
-      ? years.find((year) => year === location.hash.slice(1))
-      : undefined
+  // On a reload or back/forward navigation, the browser restores the scroll position.
+  let jumpedYear = navigation?.type === 'navigate' ? getHashYear() : undefined
+
+  // Going back or opening a year in a new tab leaves the hash on another year.
+  const getTargetYear = () => (jumpedYear === getHashYear() ? jumpedYear : undefined)
+
+  const scrollToTarget = () => {
+    const targetYear = getTargetYear()
+    if (targetYear) document.getElementById(targetYear)!.scrollIntoView()
+  }
 
   const markCurrentYear = () => {
     const line = innerHeight * READING_LINE
-    const [startedYear] = years
-      .map((year) => ({ year, top: document.getElementById(year)!.getBoundingClientRect().top }))
-      .filter(({ top }) => top < line)
-      .sort((a, b) => b.top - a.top)
-    const currentYear = targetYear ?? startedYear?.year ?? years[0]
+    const startedYear = years.findLast(
+      (year) => document.getElementById(year)!.getBoundingClientRect().top < line,
+    )
+    const currentYear = getTargetYear() ?? startedYear ?? years[0]
 
     for (const [index, link] of links.entries()) {
       if (years[index] === currentYear) link.setAttribute('aria-current', 'true')
@@ -30,23 +36,24 @@ export default function () {
     }
   }
 
-  const scrollToTarget = () => {
-    if (targetYear) document.getElementById(targetYear)!.scrollIntoView()
-    markCurrentYear()
-  }
-
   for (const [index, link] of links.entries()) {
     link.addEventListener('click', () => {
-      targetYear = years[index]
+      jumpedYear = years[index]
       markCurrentYear()
     })
   }
 
   for (const type of ['wheel', 'touchmove', 'pointerdown', 'keydown'] as const) {
-    addEventListener(type, () => (targetYear = undefined), { passive: true })
+    addEventListener(type, () => (jumpedYear = undefined), { passive: true })
   }
 
   addEventListener('scroll', () => requestAnimationFrame(markCurrentYear), { passive: true })
-  grid.addEventListener('masonry:settled', scrollToTarget)
+  addEventListener('hashchange', markCurrentYear)
+  grid.addEventListener('masonry:settled', () => {
+    scrollToTarget()
+    markCurrentYear()
+  })
+
   scrollToTarget()
+  markCurrentYear()
 }

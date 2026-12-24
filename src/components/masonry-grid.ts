@@ -126,7 +126,12 @@ export class MasonryGrid extends HTMLElement {
       }
 
       if (columns > 1) {
-        requestAnimationFrame(() => this.#applyMasonryMargins(items))
+        requestAnimationFrame(() => {
+          this.#applyMasonryMargins(items)
+          this.dispatchEvent(new Event('masonry:settled'))
+        })
+      } else {
+        this.dispatchEvent(new Event('masonry:settled'))
       }
     })
   }
@@ -149,8 +154,6 @@ export class MasonryGrid extends HTMLElement {
 
       item.style.marginTop = `${prevBottom + this.#gap - currentTop}px`
     }
-
-    this.dispatchEvent(new Event('masonry:settled'))
   }
 }
 
