@@ -21,6 +21,14 @@ $html = preg_replace_callback(
   $html
 );
 
+// Move a quote out of its `figure`, with the source as its last line, since
+// `remove_nodes` drops every `figure`.
+$html = preg_replace(
+  '/<figure>\s*(<blockquote>.*?)<\/blockquote>\s*(?:<figcaption>(.*?)<\/figcaption>\s*)?<\/figure>/s',
+  '$1<footer>$2</footer></blockquote>',
+  $html
+);
+
 $markdown = $converter->convert($html);
 
 // Clean up excessive newlines.

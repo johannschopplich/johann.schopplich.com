@@ -52,7 +52,10 @@
       margin-top: calc(3 * var(--un-prose-space-y, 1rem));
     }
 
-    & :where(blockquote):not(:where(.not-prose, .not-prose *)) {
+    &
+      :where(blockquote:not(figure > *), figure:has(> blockquote)):not(
+        :where(.not-prose, .not-prose *)
+      ) {
       /* Pixel quotation marks shaped like “ and ”. */
       --_mark-66: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 4' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h1v1H1zM4 0h1v1H4zM0 1h1v1H0zM3 1h1v1H3zM0 2h2v2H0zM3 2h2v2H3z'/%3E%3C/svg%3E");
       --_mark-99: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 4' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v2H0zM3 0h2v2H3zM1 2h1v1H1zM4 2h1v1H4zM0 3h1v1H0zM3 3h1v1H3z'/%3E%3C/svg%3E");
@@ -103,7 +106,7 @@
         mask-image: var(--_mark-66);
       }
 
-      & footer {
+      & figcaption {
         margin-top: 0.75rem;
         font-size: var(--text-sm-fontSize);
         font-style: normal;
@@ -131,7 +134,7 @@
       padding-inline-start: 1rem;
     }
 
-    & :where(figure):not(:where(.not-prose, .not-prose *)) {
+    & :where(figure:not(:has(> blockquote))):not(:where(.not-prose, .not-prose *)) {
       text-align: center;
       margin-inline: 0;
       counter-increment: figure;
@@ -185,7 +188,7 @@
       }
     }
 
-    & :where(figcaption):not(:where(.not-prose, .not-prose *)) {
+    & :where(figcaption:not(blockquote + *)):not(:where(.not-prose, .not-prose *)) {
       line-height: var(--un-line-height-dense);
       font-size: 0.75rem;
       font-weight: 500;
