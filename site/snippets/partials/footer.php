@@ -10,7 +10,7 @@ $complementaryLanguage = $kirby
 <footer class="sticky top-100vh">
   <div class="frame-box cross dot-edge pt-5xl pb-3xl bg-contrast-lowest md:pt-8xl">
     <div class="mb-5xl md:mb-8xl">
-      <h2 class="title mb-3xl text-2xl">
+      <h2 class="title mb-3xl text-xl md:text-2xl">
         <?= t('generic.contact') ?>
       </h2>
 
