@@ -35,17 +35,19 @@ if ($caption->isEmpty() && $image) {
 $isFeed = preg_match('/feeds\/(?:rss|json)$/', Url::current());
 
 if ($isFeed): ?>
-  <blockquote cite="<?= $url ?>">
-    <?= $text ?>
-    <?php if ($image): ?>
-      <img src="<?= $image->resize(1024)->url() ?>" alt="<?= $image->alt()->escape() ?>">
-    <?php endif ?>
-    <footer>
+  <figure>
+    <blockquote cite="<?= $url ?>">
+      <?= $text ?>
+      <?php if ($image): ?>
+        <img src="<?= $image->resize(1024)->url() ?>" alt="<?= $image->alt()->escape() ?>">
+      <?php endif ?>
+    </blockquote>
+    <figcaption>
       <a href="<?= $url ?>">
         <?= $author ?><?php if ($published->isNotEmpty()): ?>, <?= $published->toDate(dateFormatter()) ?><?php endif ?>
       </a>
-    </footer>
-  </blockquote>
+    </figcaption>
+  </figure>
 <?php return; endif ?>
 
 <figure class="is-card text-start">
