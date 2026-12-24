@@ -21,7 +21,7 @@ $query = $photography
 
 <?php snippet('components/carousel', ['query' => $query], slots: true) ?>
 <div class="shrink-0 min-w-0">
-  <div class="relative flex items-center justify-center h-$cell-h aspect-[4/5] bg-contrast-lowest outline outline-1 -outline-offset-2 outline-transparent hover:outline-current">
+  <div class="relative flex items-center justify-center h-$cell-h aspect-[4/5] bg-contrast-lowest">
     <a href="<?= $photography->url() ?>" class="action-link link-default">
       <span class="absolute inset-0" aria-hidden="true"></span>
       <?= t('photography.more') ?><span class="i-tabler-arrow-right ml-1" aria-hidden="true"></span>

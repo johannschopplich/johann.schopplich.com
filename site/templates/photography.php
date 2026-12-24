@@ -21,7 +21,7 @@ foreach ($page->photosByYear() as $year => $photos) {
   </div>
 
   <nav
-    class="sticky top-[calc(var(--un-header-height,3.2rem)_-_1px)] z-10 flex justify-between px-gutter bg-theme-background border-y border-solid border-contrast-low dark:border-contrast-lower"
+    class="sticky top-[calc(var(--un-header-height,3.2rem)_-_2px)] z-10 flex justify-between px-gutter bg-theme-background border-y border-solid border-contrast-low dark:border-contrast-lower"
     aria-label="<?= t('photography.years') ?>"
     data-year-bar
   >

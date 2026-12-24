@@ -69,7 +69,7 @@
 
     --un-color-background: var(--un-color-background-light);
     --un-color-text: var(--un-color-contrast-higher);
-    --un-color-border: currentcolor;
+    --un-color-border: var(--un-color-contrast-low);
     --un-color-primary-accent: var(--un-color-primary-500);
     --un-color-link: var(--un-color-text);
   }

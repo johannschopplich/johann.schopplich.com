@@ -108,7 +108,7 @@ $cellHeight = match ($height ?? null) {
   <?php if (($footer = $slots->footer()) || $query->count() > 1): ?>
     <div class="flex items-center px-gutter mt-lg <?php e($footer, 'justify-between', 'md:hidden') ?>">
       <?php if ($query->count() > 1): ?>
-        <span class="text-xs font-medium tabular-nums tracking-[0.05em] text-contrast-medium md:hidden" aria-hidden="true">
+        <span class="caption tabular-nums text-contrast-medium md:hidden" aria-hidden="true">
           <span data-carousel-current>1</span> / <?= $query->count() ?>
         </span>
       <?php endif ?>

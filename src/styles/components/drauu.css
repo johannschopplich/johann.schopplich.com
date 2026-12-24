@@ -6,11 +6,7 @@
       padding-top: 0.25em;
 
       &.is-active {
-        border: 1px solid;
-
-        [data-theme='dark'] & {
-          border-color: var(--un-color-contrast-lower);
-        }
+        border: 1px solid var(--un-color-border);
       }
 
       &:hover,

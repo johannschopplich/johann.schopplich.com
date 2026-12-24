@@ -7,11 +7,7 @@
     position: relative;
     margin-inline: var(--_inset);
     padding-inline: var(--_padding);
-    border: 1px solid var(--un-color-contrast-low);
-
-    [data-theme='dark'] & {
-      border-color: var(--un-color-contrast-lower);
-    }
+    border: 1px solid var(--un-color-border);
 
     @media (--md) {
       --_inset: max(0.75rem, calc(var(--un-content-gutter) - var(--spacing-3xl)));

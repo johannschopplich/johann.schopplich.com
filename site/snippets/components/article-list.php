@@ -32,7 +32,7 @@ $year = null;
           <?= $post->title()->escape() ?>
         </span>
         <?php if ($post->categories()->isNotEmpty()): ?>
-          <hr class="self-center grow border-dotted border-contrast-medium dark:border-contrast-low">
+          <hr class="self-center grow border-dotted border-contrast-soft">
           <span class="flex shrink-0 flex-wrap gap-1">
             <?php foreach ($post->categories()->split() as $category): ?>
               <span class="tag"><?= $category ?></span>
