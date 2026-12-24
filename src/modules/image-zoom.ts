@@ -1,7 +1,7 @@
 import { prefersReducedMotion } from '../components/_shared'
 import { isBelow } from '../utils'
 
-// Leaves out the end of a scroll that ran while the image opened.
+// Slack for the end of a scroll that ran while the image opened.
 const SCROLL_THRESHOLD = 40
 
 export function install() {
@@ -9,12 +9,11 @@ export function install() {
   if (isBelow('md') || images.length === 0) return
 
   const { labelZoom = '', labelClose = '' } =
-    images[0]!.closest<HTMLElement>('[data-label-zoom]')?.dataset ?? {}
+    images[0]!.closest<HTMLElement>('[data-label-zoom]')!.dataset
 
   const dialog = document.createElement('dialog')
   dialog.className = 'image-zoom'
-  // On the close button, Safari would draw a focus ring after a tap.
-  dialog.autofocus = true
+  dialog.tabIndex = -1
 
   const zoomedImage = document.createElement('img')
 
@@ -37,13 +36,13 @@ export function install() {
     })
   }
 
-  /** The transform that lays the zoomed image, centered in the dialog, over the one on the page. */
   function getPageTransform(image: HTMLImageElement) {
-    const from = image.getBoundingClientRect()
-    const to = dialog.getBoundingClientRect()
-    const x = from.left + from.width / 2 - (to.left + to.width / 2)
-    const y = from.top + from.height / 2 - (to.top + to.height / 2)
-    return `translate(${x}px, ${y}px) scale(${from.width / zoomedImage.offsetWidth})`
+    const imageRect = image.getBoundingClientRect()
+    // The dialog centers the zoomed image.
+    const dialogRect = dialog.getBoundingClientRect()
+    const x = imageRect.left + imageRect.width / 2 - (dialogRect.left + dialogRect.width / 2)
+    const y = imageRect.top + imageRect.height / 2 - (dialogRect.top + dialogRect.height / 2)
+    return `translate(${x}px, ${y}px) scale(${imageRect.width / zoomedImage.offsetWidth})`
   }
 
   async function open(image: HTMLImageElement) {
@@ -60,6 +59,8 @@ export function install() {
     await zoomedImage.decode().catch(() => {})
 
     dialog.showModal()
+    // On the close button, Safari would draw a focus ring after a tap.
+    dialog.focus()
     image.style.opacity = '0'
     await animate({ transform: [getPageTransform(image), 'none'] }).finished.catch(() => {})
     if (activeImage !== image || 'closing' in dialog.dataset) return
@@ -77,6 +78,8 @@ export function install() {
     await Promise.allSettled(
       dialog.getAnimations({ subtree: true }).map((animation) => animation.finished),
     )
+    // Safari and Firefox paint a frame before the `close` event.
+    if (activeImage) activeImage.style.opacity = ''
     dialog.close()
   }
 
@@ -90,7 +93,7 @@ export function install() {
   function closeOnScroll() {
     if (!activeImage || 'closing' in dialog.dataset) return
     if (Math.abs(scrollY - openedScrollY) < SCROLL_THRESHOLD) return
-    // The place on the page moves on, so the zoomed image fades out instead.
+    // The page keeps scrolling, so the zoomed image fades out instead.
     activeImage.style.opacity = ''
     close({ opacity: [1, 0] })
   }

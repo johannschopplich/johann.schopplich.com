@@ -21,10 +21,6 @@
       place-items: center;
     }
 
-    &:focus-visible {
-      outline: none;
-    }
-
     &::backdrop {
       background: oklch(0% 0 0 / 50%);
       backdrop-filter: blur(8px);
