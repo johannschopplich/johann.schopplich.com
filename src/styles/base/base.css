@@ -116,6 +116,10 @@
     fill: currentcolor;
   }
 
+  button {
+    touch-action: manipulation;
+  }
+
   ::selection {
     color: black;
     background: var(--un-color-primary-200);
