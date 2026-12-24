@@ -53,54 +53,66 @@
     }
 
     & :where(blockquote):not(:where(.not-prose, .not-prose *)) {
+      /* Pixel quotation marks shaped like “ and ”. */
+      --_mark-66: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 4' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h1v1H1zM4 0h1v1H4zM0 1h1v1H0zM3 1h1v1H3zM0 2h2v2H0zM3 2h2v2H3z'/%3E%3C/svg%3E");
+      --_mark-99: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 4' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v2H0zM3 0h2v2H3zM1 2h1v1H1zM4 2h1v1H4zM0 3h1v1H0zM3 3h1v1H3z'/%3E%3C/svg%3E");
       position: relative;
       border: none;
       font-size: var(--un-text-lg);
       line-height: var(--un-line-height-dense);
-      font-style: italic;
       text-align: center;
-      padding: calc(2 * var(--un-prose-space-y)) 2rem;
-      quotes: '“' '”';
+      text-wrap: balance;
+      padding: calc(1.5 * var(--un-prose-space-y)) 2.25rem;
 
-      &:lang(de) {
-        quotes: '„' '“';
+      &:not(:first-child) {
+        margin-top: calc(2 * var(--un-prose-space-y));
+      }
+
+      &:not(:last-child) {
+        margin-bottom: calc(2 * var(--un-prose-space-y));
+      }
+
+      & > p {
+        line-height: inherit;
       }
 
       &::before,
       &::after {
+        content: '';
         position: absolute;
-        font-family: var(--un-font-family-normal);
-        font-size: var(--un-text-3xl);
-        font-style: normal;
-        color: var(--un-color-primary-accent);
-        line-height: 1;
+        width: 20px;
+        height: 16px;
+        background-color: var(--un-color-primary-accent);
+        forced-color-adjust: none;
+        print-color-adjust: exact;
       }
 
       &::before {
-        content: open-quote;
         top: 0;
         inset-inline-start: 0;
-        transform: translateY(-25%);
+        mask-image: var(--_mark-66);
       }
 
       &::after {
-        content: close-quote;
         bottom: 0;
         inset-inline-end: 0;
-        transform: translateY(25%);
+        mask-image: var(--_mark-99);
       }
 
-      @media (--md) {
-        font-size: var(--un-text-xl);
+      &:lang(de)::before {
+        mask-image: var(--_mark-99);
+      }
+
+      &:lang(de)::after {
+        mask-image: var(--_mark-66);
       }
 
       & footer {
-        font-size: 0.75rem;
-        font-weight: 500;
-        font-family: var(--un-prose-font-mono);
-        line-height: var(--un-line-height-dense);
-        font-style: normal;
         margin-top: 0.75rem;
+        font-size: var(--text-sm-fontSize);
+        font-style: normal;
+        font-weight: 500;
+        color: var(--un-color-contrast-medium);
       }
     }
 
