@@ -1,47 +1,70 @@
 @layer components {
+  .image-zoom-trigger {
+    display: block;
+    width: 100%;
+    cursor: zoom-in;
+  }
+
   .image-zoom {
-    position: fixed;
-    inset: 0;
-    z-index: 50;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    container-type: size;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
     padding: 2rem;
+    overflow: hidden;
     cursor: zoom-out;
-    background: oklch(0% 0 0 / 50%);
-    backdrop-filter: blur(0);
-    opacity: 0;
-    pointer-events: none;
-    transition:
-      opacity 0.3s,
-      backdrop-filter 0.3s;
+    background: none;
 
-    @starting-style {
-      opacity: 0;
-      backdrop-filter: blur(0);
+    &[open] {
+      display: grid;
+      place-items: center;
     }
 
-    &[data-state='open'] {
-      opacity: 1;
+    &:focus-visible {
+      outline: none;
+    }
+
+    &::backdrop {
+      background: oklch(0% 0 0 / 50%);
       backdrop-filter: blur(8px);
-      pointer-events: auto;
     }
 
-    &[data-state='closing'] {
+    &::backdrop,
+    & button {
+      transition: opacity 0.3s;
+
+      @starting-style {
+        opacity: 0;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
+    }
+
+    &[data-closing]::backdrop,
+    &[data-closing] button {
       opacity: 0;
-      backdrop-filter: blur(0);
-      pointer-events: none;
     }
-  }
 
-  .image-zoom > img {
-    max-height: 100%;
-    max-width: 100%;
-  }
+    & img {
+      width: min(100cqw, var(--_width) * 1px, 100cqh * var(--_width) / var(--_height));
+      height: auto;
+      aspect-ratio: var(--_width) / var(--_height);
+    }
 
-  @media (prefers-reduced-motion: reduce) {
-    .image-zoom {
-      transition: none;
+    & button {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+      display: grid;
+      place-items: center;
+      width: 2.75rem;
+      height: 2.75rem;
+      color: white;
+      cursor: pointer;
+      background: oklch(0% 0 0 / 50%);
     }
   }
 }

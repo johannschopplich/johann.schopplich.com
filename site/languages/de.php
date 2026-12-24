@@ -52,6 +52,8 @@ return [
         'carousel.label' => 'Bildergalerie',
         'carousel.roledescription' => 'Karussell',
         'carousel.slide' => 'Folie',
+        'zoom.open' => 'Vergrößern',
+        'zoom.close' => 'Schließen',
         'video.play' => 'Video abspielen',
         'tweet.retweets' => 'Retweets',
         'tweet.likes' => 'Likes',

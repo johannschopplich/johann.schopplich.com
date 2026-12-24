@@ -1,164 +1,125 @@
 import { prefersReducedMotion } from '../components/_shared'
 import { isBelow } from '../utils'
 
+// Leaves out the end of a scroll that ran while the image opened.
+const SCROLL_THRESHOLD = 40
+
 export function install() {
   const images = document.querySelectorAll<HTMLImageElement>('[data-zoomable]')
   if (isBelow('md') || images.length === 0) return
 
-  const overlay = document.createElement('div')
-  overlay.className = 'image-zoom'
-  overlay.role = 'dialog'
-  overlay.ariaModal = 'true'
-  overlay.tabIndex = -1
-  overlay.hidden = true
-  overlay.dataset.state = 'closed'
+  const { labelZoom = '', labelClose = '' } =
+    images[0]!.closest<HTMLElement>('[data-label-zoom]')?.dataset ?? {}
 
-  const zoomedImg = document.createElement('img')
-  overlay.append(zoomedImg)
-  document.body.append(overlay)
+  const dialog = document.createElement('dialog')
+  dialog.className = 'image-zoom'
+  // On the close button, Safari would draw a focus ring after a tap.
+  dialog.autofocus = true
 
-  let activeImage: HTMLImageElement | null = null
+  const zoomedImage = document.createElement('img')
 
-  function waitForOverlayFadeOut() {
-    if (prefersReducedMotion.matches) return Promise.resolve()
+  const closeButton = document.createElement('button')
+  closeButton.type = 'button'
+  closeButton.ariaLabel = labelClose
+  closeButton.innerHTML = '<span class="i-tabler-x" aria-hidden="true"></span>'
 
-    return new Promise<void>((resolve) => {
-      let isSettled = false
+  dialog.append(zoomedImage, closeButton)
+  document.body.append(dialog)
 
-      function settle() {
-        if (isSettled) return
-        isSettled = true
-        overlay.removeEventListener('transitionend', onTransitionEnd)
-        resolve()
-      }
+  let activeImage: HTMLImageElement | undefined
+  let openedScrollY = 0
 
-      function onTransitionEnd(event: TransitionEvent) {
-        if (event.target === overlay && event.propertyName === 'opacity') {
-          settle()
-        }
-      }
-
-      overlay.addEventListener('transitionend', onTransitionEnd)
-      setTimeout(settle, 400)
+  function animate(keyframes: PropertyIndexedKeyframes) {
+    return zoomedImage.animate(keyframes, {
+      duration: prefersReducedMotion.matches ? 0 : 300,
+      easing: 'ease',
+      fill: 'forwards',
     })
   }
 
-  /** Runs `update` inside a view transition when supported. */
-  function transition(update: () => void) {
-    if (!document.startViewTransition) {
-      update()
-      return Promise.resolve()
-    }
-    return document.startViewTransition(update).finished
+  /** The transform that lays the zoomed image, centered in the dialog, over the one on the page. */
+  function getPageTransform(image: HTMLImageElement) {
+    const from = image.getBoundingClientRect()
+    const to = dialog.getBoundingClientRect()
+    const x = from.left + from.width / 2 - (to.left + to.width / 2)
+    const y = from.top + from.height / 2 - (to.top + to.height / 2)
+    return `translate(${x}px, ${y}px) scale(${from.width / zoomedImage.offsetWidth})`
   }
 
-  async function openZoom(image: HTMLImageElement) {
+  async function open(image: HTMLImageElement) {
+    if (activeImage) return
     activeImage = image
-    overlay.ariaLabel = image.alt || 'Zoomed image'
 
-    // Start with cached source to avoid flicker.
-    zoomedImg.removeAttribute('srcset')
-    zoomedImg.removeAttribute('sizes')
-    zoomedImg.src = image.currentSrc || image.src
-    zoomedImg.alt = image.alt
+    dialog.ariaLabel = image.alt || labelZoom
+    dialog.style.setProperty('--_width', image.getAttribute('width'))
+    dialog.style.setProperty('--_height', image.getAttribute('height'))
 
-    // Pre-compute fitted size for a stable view-transition snapshot.
-    const rem = Number.parseFloat(getComputedStyle(document.documentElement).fontSize)
-    const padding = 4 * rem // 2rem per side × 2 sides
-    const vw = document.documentElement.clientWidth - padding
-    const vh = document.documentElement.clientHeight - padding
-    const nw = Number(image.getAttribute('width')) || image.naturalWidth
-    const nh = Number(image.getAttribute('height')) || image.naturalHeight
-    const scale = Math.min(vw / nw, vh / nh, 1)
-    const fittedWidth = Math.round(nw * scale)
-    const fittedHeight = Math.round(nh * scale)
-    zoomedImg.style.width = `${fittedWidth}px`
-    zoomedImg.style.height = `${fittedHeight}px`
+    // The source on the page is cached, so the zoomed image can take its place at once.
+    zoomedImage.src = image.currentSrc || image.src
+    zoomedImage.alt = image.alt
+    await zoomedImage.decode().catch(() => {})
 
-    image.style.viewTransitionName = 'zoom-image'
+    dialog.showModal()
+    image.style.opacity = '0'
+    await animate({ transform: [getPageTransform(image), 'none'] }).finished.catch(() => {})
+    if (activeImage !== image || 'closing' in dialog.dataset) return
 
-    await transition(() => {
-      overlay.hidden = false
-      overlay.dataset.state = 'open'
-      // Hand transition name to zoomed image.
-      image.style.viewTransitionName = ''
-      zoomedImg.style.viewTransitionName = 'zoom-image'
-    })
+    zoomedImage.sizes = `${zoomedImage.offsetWidth}px`
+    zoomedImage.srcset = image.dataset.srcset || image.srcset
 
-    // Guard against concurrent close (e.g. Escape pressed during transition).
-    if (!activeImage) return
-
-    overlay.focus()
-    // Upgrade to full-resolution srcset.
-    const srcset = image.dataset.srcset || image.srcset
-    if (srcset) {
-      zoomedImg.srcset = srcset
-      zoomedImg.sizes = `${fittedWidth}px`
-    }
-
-    window.addEventListener('scroll', onScroll, { once: true, passive: true })
+    openedScrollY = scrollY
+    window.addEventListener('scroll', closeOnScroll, { passive: true })
   }
 
-  async function closeZoom(animate = true) {
-    if (!activeImage) return
-
-    const image = activeImage
-    activeImage = null
-    window.removeEventListener('scroll', onScroll)
-
-    // Downgrade to cached source for clean transition.
-    zoomedImg.removeAttribute('srcset')
-    zoomedImg.removeAttribute('sizes')
-
-    // Start overlay fade immediately, run morph in parallel.
-    overlay.dataset.state = 'closing'
-
-    if (animate) {
-      const animation = transition(() => {
-        zoomedImg.style.viewTransitionName = ''
-        zoomedImg.style.opacity = '0'
-        image.style.viewTransitionName = 'zoom-image'
-        zoomedImg.style.width = ''
-        zoomedImg.style.height = ''
-      }).then(() => {
-        image.style.viewTransitionName = ''
-      })
-
-      await Promise.all([animation, waitForOverlayFadeOut()])
-    } else {
-      zoomedImg.style.viewTransitionName = ''
-      await waitForOverlayFadeOut()
-    }
-
-    overlay.hidden = true
-    overlay.dataset.state = 'closed'
-    zoomedImg.style.opacity = ''
-    zoomedImg.style.width = ''
-    zoomedImg.style.height = ''
-
-    image.style.viewTransitionName = ''
-    image.focus({ preventScroll: true })
+  async function close(keyframes: PropertyIndexedKeyframes) {
+    dialog.dataset.closing = ''
+    animate(keyframes)
+    await Promise.allSettled(
+      dialog.getAnimations({ subtree: true }).map((animation) => animation.finished),
+    )
+    dialog.close()
   }
 
-  function onScroll() {
-    closeZoom(false)
+  function closeToPage() {
+    if (!activeImage || 'closing' in dialog.dataset) return
+    // Closing can interrupt the opening animation.
+    const { transform } = getComputedStyle(zoomedImage)
+    close({ transform: [transform, getPageTransform(activeImage)] })
   }
+
+  function closeOnScroll() {
+    if (!activeImage || 'closing' in dialog.dataset) return
+    if (Math.abs(scrollY - openedScrollY) < SCROLL_THRESHOLD) return
+    // The place on the page moves on, so the zoomed image fades out instead.
+    activeImage.style.opacity = ''
+    close({ opacity: [1, 0] })
+  }
+
+  dialog.addEventListener('click', closeToPage)
+  dialog.addEventListener('cancel', (event) => {
+    event.preventDefault()
+    closeToPage()
+  })
+
+  // Runs for every way to close, also when the browser skips `cancel`.
+  dialog.addEventListener('close', () => {
+    window.removeEventListener('scroll', closeOnScroll)
+    if (activeImage) activeImage.style.opacity = ''
+    activeImage = undefined
+    delete dialog.dataset.closing
+    for (const animation of zoomedImage.getAnimations()) animation.cancel()
+    zoomedImage.removeAttribute('srcset')
+    zoomedImage.removeAttribute('sizes')
+  })
 
   for (const image of images) {
-    image.tabIndex = 0
-    image.classList.add('cursor-zoom-in')
-    image.addEventListener('click', () => openZoom(image))
-    image.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault()
-        openZoom(image)
-      }
-    })
+    const trigger = document.createElement('button')
+    trigger.type = 'button'
+    trigger.className = 'image-zoom-trigger'
+    trigger.ariaHasPopup = 'dialog'
+    trigger.ariaLabel = [labelZoom, image.alt].filter(Boolean).join(': ')
+    trigger.addEventListener('click', () => open(image))
+    image.replaceWith(trigger)
+    trigger.append(image)
   }
-
-  overlay.addEventListener('click', () => closeZoom())
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && activeImage) closeZoom()
-  })
 }

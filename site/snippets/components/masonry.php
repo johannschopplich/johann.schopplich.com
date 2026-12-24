@@ -16,6 +16,8 @@ $isFeed = preg_match('/feeds\/(?:rss|json)$/', Url::current());
 <masonry-grid <?= attr([
   'class' => 'grid grid-cols-[repeat(auto-fit,minmax(min(var(--masonry-column-max-width,25rem),100%),1fr))] gap-5xl sm:gap-lg justify-center children:self-start',
   'style' => $width ? '--masonry-column-max-width: ' . $width : null,
+  'data-label-zoom' => t('zoom.open'),
+  'data-label-close' => t('zoom.close'),
 ]) ?>>
   <?php foreach ($query as $image): ?>
     <?php $anchor = $anchors[$image->id()] ?? null ?>
