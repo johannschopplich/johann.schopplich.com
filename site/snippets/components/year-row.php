@@ -13,9 +13,9 @@ $photos ??= null;
 $image = ($image ?? null)?->resize(480, 480);
 
 if ($photos) {
-  // Photos of this summed ratio fill the column on a large screen.
   $ratioSum = 0;
   $photos = $photos->filter(function ($photo) use (&$ratioSum) {
+    // At this sum, the photos fill the column on a large screen.
     $hasRoom = $ratioSum < 7.5;
     $ratioSum += $photo->ratio();
     return $hasRoom;

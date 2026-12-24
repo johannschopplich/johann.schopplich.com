@@ -5,7 +5,7 @@ use Kirby\Http\Url;
 /** @var \Kirby\Cms\Page $page */
 /** @var \Kirby\Cms\Files $query */
 /** @var string|null $width */
-/** @var array<string, string|int>|null $anchors The `id` of a figure, keyed by the ID of its file */
+/** @var array<string, string|int>|null $anchors */
 
 $anchors ??= [];
 

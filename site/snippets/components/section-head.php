@@ -2,7 +2,7 @@
 
 /** @var string $title */
 /** @var string|null $url */
-/** @var string|null $label */
+/** @var string|\Kirby\Content\Field|null $label */
 /** @var bool|null $isFramed Sets the head into the top border of a `frame-box` */
 /** @var bool|null $isExternal */
 
