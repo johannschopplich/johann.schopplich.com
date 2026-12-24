@@ -28,7 +28,6 @@ return [
         'project.allWorks' => 'All Works',
         'photography' => 'Photographs',
         'photography.more' => 'More Photographs',
-        'photography.years' => 'Years',
         'packages' => 'Open Source',
         'packages.more' => 'All Packages',
         'packages.downloads' => 'Downloads / month',

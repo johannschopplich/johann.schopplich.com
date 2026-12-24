@@ -13,7 +13,7 @@ export class MasonryGrid extends HTMLElement {
   display: grid;
   grid-template-columns: repeat(
     auto-fit,
-    minmax(min(var(--masonry-column-max-width, 25rem), 100%), 1fr)
+    minmax(min(var(--masonry-column-max-width), 100%), 1fr)
   );
   justify-content: center;
 }
@@ -126,12 +126,7 @@ export class MasonryGrid extends HTMLElement {
       }
 
       if (columns > 1) {
-        requestAnimationFrame(() => {
-          this.#applyMasonryMargins(items)
-          this.dispatchEvent(new Event('masonry:settled'))
-        })
-      } else {
-        this.dispatchEvent(new Event('masonry:settled'))
+        requestAnimationFrame(() => this.#applyMasonryMargins(items))
       }
     })
   }

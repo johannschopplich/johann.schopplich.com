@@ -30,7 +30,6 @@ tabs:
                 label: Text
                 type: blocks
                 fieldsets:
-                  - heading
                   - text
           images: sections/images
 
