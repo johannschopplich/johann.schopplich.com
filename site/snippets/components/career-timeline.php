@@ -56,7 +56,7 @@ $barClass = fn (array $stage) => match (true) {
       ?>
       <li class="py-xl border-b border-solid border-theme-border">
         <div class="lg:grid lg:grid-cols-[var(--label-w)_1fr] lg:items-start">
-          <div class="group relative pr-lg max-lg:mb-xs">
+          <div class="relative pr-lg max-lg:mb-xs">
             <h3 class="title text-lg">
               <?php if ($entry->url()->isNotEmpty()): ?>
                 <a href="<?= $entry->url() ?>" class="link-default" target="_blank">

@@ -17,5 +17,5 @@ if ($projects->isEmpty()) {
     'isFramed' => true
   ]) ?>
 
-  <?php snippet('components/project-grid', ['query' => $projects, 'level' => 3]) ?>
+  <?php snippet('components/project-grid', ['query' => $projects]) ?>
 </div>

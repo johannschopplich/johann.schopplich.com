@@ -27,7 +27,7 @@ $kinds = [
         <label class="
           bar-link relative cursor-pointer
           has-[:checked]:bar-link-current
-          has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-solid
+          has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2
         ">
           <input type="radio" name="kind" value="<?= $kind ?>" class="sr-only" autocomplete="off" <?php e($kind === 'all', 'checked') ?>>
           <?= $label ?>

@@ -46,7 +46,6 @@
 
     & img {
       width: min(100cqw, var(--_width) * 1px, 100cqh * var(--_width) / var(--_height));
-      height: auto;
       aspect-ratio: var(--_width) / var(--_height);
     }
 

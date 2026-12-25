@@ -1,9 +1,6 @@
 <?php
 
 /** @var \Kirby\Cms\Pages $query */
-/** @var int|null $level */
-
-$level ??= 2;
 
 ?>
 <div class="grid gap-3xl sm:grid-cols-3">
@@ -22,14 +19,14 @@ $level ??= 2;
         >
       <?php endif ?>
 
-      <h<?= $level ?> class="card-title">
+      <h3 class="card-title">
         <a
           href="<?= $project->url() ?>"
           class="link-default hyphenate">
           <span class="absolute inset-0" aria-hidden="true"></span>
           <?= $project->title()->escape() ?>
         </a>
-      </h<?= $level ?>>
+      </h3>
 
       <p class="subtext text-contrast-medium">
         <?= $project->discipline()->escape() ?>

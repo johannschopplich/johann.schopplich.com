@@ -63,7 +63,7 @@ foreach ($rowRatios as $breakpoint => $rowRatio) {
         data-zoomable
         width="<?= $photo->width() ?>"
         height="<?= $photo->height() ?>"
-        class="w-full h-auto"
+        class="w-full"
         style="aspect-ratio: <?= $photo->width() ?>/<?= $photo->height() ?>"
         alt="<?= $photo->alt()->or('')->escape() ?>"
       >

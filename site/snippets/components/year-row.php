@@ -47,7 +47,7 @@ if ($photos) {
             height="<?= $photo->height() ?>"
             alt=""
             loading="lazy"
-            class="flex-[var(--ratio)_1_0] min-w-0 max-w-[calc(9rem*var(--ratio))] h-auto max-md:nth-[n+5]:hidden"
+            class="flex-[var(--ratio)_1_0] min-w-0 max-w-[calc(9rem*var(--ratio))] max-md:nth-[n+5]:hidden"
             style="--ratio: <?= round($photo->ratio(), 3) ?>; aspect-ratio: <?= $photo->width() ?>/<?= $photo->height() ?>;"
           >
         <?php endforeach ?>
