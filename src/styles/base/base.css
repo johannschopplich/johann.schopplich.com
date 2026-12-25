@@ -8,7 +8,7 @@
         (var(--un-fluid-max-width) - var(--un-fluid-min-width))
     );
 
-    --un-font-family-normal: 'Iosevka Aile', monospace;
+    --un-font-family-normal: 'Iosevka Aile', Verdana, sans-serif;
     --un-font-family-heading: 'Cooper Hewitt', ui-sans-serif, system-ui, sans-serif;
     --un-font-family-mono: 'Iosevka Mono', monospace;
     --un-line-height-normal: 1.6;
