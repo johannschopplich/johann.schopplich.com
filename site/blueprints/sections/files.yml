@@ -1,6 +1,0 @@
-type: files
-label:
-  de: Dateien
-  en: Files
-query: page.files.filterBy("template", "not in", ["image"])
-sortBy: filename desc
