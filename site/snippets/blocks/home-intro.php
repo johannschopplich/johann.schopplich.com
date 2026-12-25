@@ -24,10 +24,10 @@ $text = preg_replace_callback(
       ?>
       <span class="whitespace-nowrap">
         <scramble-text from="random"><?= $lastWord ?></scramble-text>
+        <?php /* The figure's last two columns are room for its waving hand. */ ?>
         <a
           href="<?= page('about')->url() ?>"
-          class="icon-inline h-[0.825em]"
-          data-sticker="svg"
+          class="icon-inline [--figure-h:round(0.825em,4.5px)] mr-[calc(var(--figure-h)_*_-2_/_9)] h-$figure-h"
         >
           <?= icon('johann.svg') ?>
           <span class="sr-only"><?= page('about')->title()->escape() ?></span>

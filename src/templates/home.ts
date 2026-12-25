@@ -1,18 +1,18 @@
 import type { ScrambleText } from '../components/scramble-text'
 import { prefersReducedMotion } from '../components/_shared'
 
-const TADA_KEYFRAMES: Keyframe[] = [
-  { transform: 'scaleX(1)', offset: 0 },
-  { transform: 'scale3d(0.9, 0.9, 0.9) rotate(-3deg)', offset: 0.1 },
-  { transform: 'scale3d(0.9, 0.9, 0.9) rotate(-3deg)', offset: 0.2 },
-  { transform: 'scale3d(1.1, 1.1, 1.1) rotate(3deg)', offset: 0.3 },
-  { transform: 'scale3d(1.1, 1.1, 1.1) rotate(-3deg)', offset: 0.4 },
-  { transform: 'scale3d(1.1, 1.1, 1.1) rotate(3deg)', offset: 0.5 },
-  { transform: 'scale3d(1.1, 1.1, 1.1) rotate(-3deg)', offset: 0.6 },
-  { transform: 'scale3d(1.1, 1.1, 1.1) rotate(3deg)', offset: 0.7 },
-  { transform: 'scale3d(1.1, 1.1, 1.1) rotate(-3deg)', offset: 0.8 },
-  { transform: 'scale3d(1.1, 1.1, 1.1) rotate(3deg)', offset: 0.9 },
-  { transform: 'scaleX(1)', offset: 1 },
+/**
+ * The frames of `johann.svg` sit side by side: at rest, turned to the reader,
+ * then smiling with the hand up, out, and down.
+ */
+const WAVE_FRAMES: [frame: number, durationMs: number][] = [
+  [1, 140],
+  [2, 160],
+  [3, 150],
+  [2, 160],
+  [3, 150],
+  [2, 160],
+  [4, 160],
 ]
 
 const INTRO_DELAY_MS = 750
@@ -30,7 +30,19 @@ export default async function () {
 
   await Promise.all([...nodes].map((el, i) => sleep(i * STAGGER_MS).then(() => el.play())))
 
-  document
-    .querySelector<HTMLElement>('[data-sticker="svg"]')
-    ?.animate(TADA_KEYFRAMES, { duration: 800 })
+  const figure = document.querySelector<SVGGElement>('h1.headline a svg g')
+  if (figure) wave(figure)
+}
+
+function wave(figure: SVGGElement) {
+  const duration = WAVE_FRAMES.reduce((sum, [, durationMs]) => sum + durationMs, 0)
+  let elapsed = 0
+
+  const keyframes = WAVE_FRAMES.map(([frame, durationMs]): Keyframe => {
+    const offset = elapsed / duration
+    elapsed += durationMs
+    return { transform: `translateX(${-frame * 100}%)`, offset, easing: 'step-end' }
+  })
+
+  figure.animate([...keyframes, { transform: 'none' }], { duration })
 }
