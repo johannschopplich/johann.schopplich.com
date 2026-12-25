@@ -49,7 +49,7 @@ if ($isFeed): ?>
 <?php return; endif ?>
 
 <figure class="is-card text-start">
-  <div class="hyphenate p-lg border-1 border-solid border-contrast-low dark:border-contrast-lower rounded-2xl [&>*:not(:last-child)]:mb-xs sm:p-xl">
+  <div class="hyphenate p-lg border-1 border-solid border-theme-border rounded-2xl [&>*:not(:last-child)]:mb-xs sm:p-xl">
     <div class="flex gap-xs items-center">
       <?php if ($avatar): ?>
         <img
@@ -92,7 +92,7 @@ if ($isFeed): ?>
         alt="<?= $image->alt()->escape() ?>"
         loading="lazy"
         style="aspect-ratio: <?= $image->width() ?>/<?= $image->height() ?>"
-        class="w-full border-1 border-solid border-contrast-low dark:border-contrast-lower rounded-2xl"
+        class="w-full border-1 border-solid border-theme-border rounded-2xl"
       >
     <?php endif ?>
 
@@ -105,7 +105,7 @@ if ($isFeed): ?>
     <?php endif ?>
 
     <?php if ($retweets !== null || $likes !== null): ?>
-      <div class="flex gap-lg pt-xs text-[0.875em] text-contrast-medium border-t-1 border-solid border-contrast-low dark:border-contrast-lower">
+      <div class="flex gap-lg pt-xs text-[0.875em] text-contrast-medium border-t-1 border-solid border-theme-border">
         <?php if ($retweets !== null): ?>
           <span><span class="font-600 text-contrast-higher"><?= formatCount($retweets) ?></span> <?= t('tweet.retweets') ?></span>
         <?php endif ?>

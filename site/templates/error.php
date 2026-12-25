@@ -11,7 +11,7 @@
 
 <div class="pt-5xl pb-8xl md:pt-8xl">
 
-  <div class="border-b border-solid border-contrast-low dark:border-contrast-lower">
+  <div class="border-b border-solid border-theme-border">
     <div class="px-gutter pb-5xl">
       <div class="max-w-screen-md">
         <pixel-text text="404" class="block aspect-[40/18] font-heading">

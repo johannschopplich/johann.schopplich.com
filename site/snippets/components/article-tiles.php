@@ -14,7 +14,7 @@ if ($query->isEmpty()) {
   'label' => t('articles.more')
 ]) ?>
 
-<div class="border-y border-solid border-contrast-low dark:border-contrast-lower">
+<div class="border-y border-solid border-theme-border">
   <div class="px-gutter">
     <div class="tile-grid sm:grid-cols-2 <?php e($query->count() === 3, 'lg:grid-cols-3') ?>">
       <?php foreach ($query as $article): ?>

@@ -24,7 +24,7 @@ $complementaryLanguage = $kirby
             default => 'signpost.svg'
           };
           ?>
-          <li class="group border-b border-solid border-contrast-low dark:border-contrast-lower hover:border-current dark:hover:border-current">
+          <li class="group border-b border-solid border-theme-border hover:border-current">
             <a href="<?= $url ?>" class="grid grid-cols-[1fr_auto] gap-x-lg items-center py-sm sm:grid-cols-[11rem_1fr_auto]">
               <span class="overline flex gap-sm items-center text-contrast-medium max-sm:mb-1">
                 <span class="grid place-items-center w-[26px] h-6"><?= icon($icon) ?></span>

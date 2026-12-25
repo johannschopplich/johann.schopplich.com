@@ -35,7 +35,7 @@ $barClass = fn (array $stage) => match (true) {
 ?>
 <div class="[--label-w:0px] lg:[--label-w:17rem]">
   <div
-    class="sticky top-[calc(var(--un-header-height,3.2rem)_-_1px)] z-10 flex py-xs pl-$label-w bg-theme-background border-b border-solid border-contrast-low dark:border-contrast-lower"
+    class="sticky top-[calc(var(--un-header-height,3.2rem)_-_1px)] z-10 flex py-xs pl-$label-w bg-theme-background border-b border-solid border-theme-border"
     aria-hidden="true"
   >
     <?php foreach (range($axisStart, $axisEnd - 1) as $year): ?>
@@ -53,7 +53,7 @@ $barClass = fn (array $stage) => match (true) {
       // A bar in the right half of the axis has no room for its period to the right of its start.
       $isPeriodFlipped = $stage['start'] > $axisStart + $span / 2;
       ?>
-      <li class="py-xl border-b border-solid border-contrast-low dark:border-contrast-lower">
+      <li class="py-xl border-b border-solid border-theme-border">
         <div class="lg:grid lg:grid-cols-[var(--label-w)_1fr] lg:items-start">
           <div class="group relative pr-lg max-lg:mb-xs">
             <h3 class="title text-lg">
@@ -100,7 +100,7 @@ $barClass = fn (array $stage) => match (true) {
           <?php endif ?>
 
           <?php if (($facts = $entry->facts()->toStructure())->isNotEmpty()): ?>
-            <div class="overflow-hidden mt-lg border-y border-solid border-contrast-low dark:border-contrast-lower">
+            <div class="overflow-hidden mt-lg border-y border-solid border-theme-border">
               <div class="tile-grid grid-cols-2 xl:grid-cols-4">
                 <?php foreach ($facts as $fact): ?>
                   <div class="tile">

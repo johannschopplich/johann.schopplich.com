@@ -25,5 +25,4 @@ scripts/sync-content.sh --upload   # dry run; --apply rsyncs storage/content (no
   very end of the string: `max-*` first, then ascending `sm:` → `md:` → `lg:` →
   `xl:`; within one breakpoint loosely follow the base group order, with
   breakpoint+state combos at the end of that run. `dark:` variants stay next
-  to their base class (`border-contrast-low dark:border-contrast-lower`).
-  Loose ordering within groups.
+  to their base class. Loose ordering within groups.

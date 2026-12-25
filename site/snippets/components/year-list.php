@@ -4,11 +4,11 @@
 
 ?>
 <div class="px-gutter">
-  <div class="border-b border-solid border-contrast-low dark:border-contrast-lower">
+  <div class="border-b border-solid border-theme-border">
     <?php foreach ($rowsByYear as $year => $rows): ?>
       <section
         id="<?= $year ?>"
-        class="relative scroll-mt-[var(--un-header-height,3.2rem)] border-t border-solid border-contrast-low dark:border-contrast-lower lg:grid lg:grid-cols-[12rem_minmax(0,1fr)]"
+        class="relative scroll-mt-[var(--un-header-height,3.2rem)] border-t border-solid border-theme-border lg:grid lg:grid-cols-[12rem_minmax(0,1fr)]"
       >
         <?php // Below `lg`, the year covers the line of the row that follows it. ?>
         <div class="pt-xl max-lg:relative max-lg:z-1 max-lg:bg-theme-background">
@@ -17,7 +17,7 @@
           </h2>
         </div>
 
-        <div class="relative lg:border-l lg:border-solid lg:border-contrast-low lg:dark:border-contrast-lower">
+        <div class="relative lg:border-l lg:border-solid lg:border-theme-border">
           <span class="cross absolute top-0 left-0 z-1 max-lg:hidden" aria-hidden="true"></span>
 
           <?php foreach ($rows as $row): ?>
