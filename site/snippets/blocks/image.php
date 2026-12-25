@@ -9,7 +9,7 @@ $alt     = $block->alt();
 $caption = $block->caption()->permalinksToUrls();
 $link    = $block->link();
 $props   = $block->properties();
-$isFeed  = isFeed();
+$isPlain = isPlainOutput();
 $image   = $block->source();
 
 if ($image) {
@@ -23,7 +23,7 @@ if ($image) {
     'img',
     '',
     [
-      ...($isFeed ? ['src' => $image->resize(1024)->url()] : ['data-thumbhash' => $image->thumbhash()]),
+      ...($isPlain ? ['src' => $image->resize(1024)->url()] : ['data-thumbhash' => $image->thumbhash()]),
       'loading' => 'lazy',
       'data-srcset' => $image->srcset(),
       'data-sizes' => 'auto',

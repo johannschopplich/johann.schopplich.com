@@ -13,12 +13,12 @@ if ($caption->isEmpty()) {
   $caption = $image->caption()->permalinksToUrls();
 }
 
-// Feed readers strip background images – show the pattern as a plain image there.
-$isFeed = isFeed();
+// Feed readers strip background images, and Markdown has none.
+$isPlain = isPlainOutput();
 
 ?>
 <figure class="is-outset">
-  <?php if ($isFeed): ?>
+  <?php if ($isPlain): ?>
     <img src="<?= $image->resize(1024)->url() ?>" alt="">
   <?php else: ?>
     <div class="dot-edge h-64" style="background-image: url(<?= $image->resize(1024)->url() ?>); background-size: <?= $size ?>%;"></div>

@@ -3,8 +3,7 @@
 /** @var \Kirby\Cms\Page $page */
 /** @var \Kirby\Cms\Files $query */
 
-// Disable blurry images for feeds.
-$isFeed = isFeed();
+$isPlain = isPlainOutput();
 
 ?>
 <masonry-grid <?= attr([
@@ -15,7 +14,7 @@ $isFeed = isFeed();
   <?php foreach ($query as $image): ?>
     <figure>
       <img
-        <?= attr($isFeed ? ['src' => $image->resize(1024)->url()] : ['data-thumbhash' => $image->thumbhash()]) ?>
+        <?= attr($isPlain ? ['src' => $image->resize(1024)->url()] : ['data-thumbhash' => $image->thumbhash()]) ?>
         loading="lazy"
         data-srcset="<?= $image->srcset() ?>"
         data-sizes="auto"

@@ -30,9 +30,9 @@ if ($caption->isEmpty() && $image) {
   $caption = $image->caption()->permalinksToUrls();
 }
 
-$isFeed = isFeed();
+$isPlain = isPlainOutput();
 
-if ($isFeed): ?>
+if ($isPlain): ?>
   <figure>
     <blockquote cite="<?= $url ?>">
       <?= $text ?>

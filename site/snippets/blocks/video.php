@@ -28,12 +28,12 @@ $posterUrl = $image?->thumb([
   'quality' => 70
 ])->url();
 
-// Feed readers don't know the `<lite-youtube>` element – link a thumbnail instead.
-$isFeed = isFeed();
+// Feed readers and Markdown don't know the `<lite-youtube>` element.
+$isPlain = isPlainOutput();
 
 ?>
 <figure <?= attr(['class' => $block->properties()]) ?>>
-  <?php if ($isFeed): ?>
+  <?php if ($isPlain): ?>
     <a href="https://www.youtube.com/watch?v=<?= $id ?>">
       <img <?= attr([
         'src' => $posterUrl ?? "https://img.youtube.com/vi/{$id}/hqdefault.jpg",

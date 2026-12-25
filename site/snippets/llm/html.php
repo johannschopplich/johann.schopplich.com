@@ -10,7 +10,7 @@ $converter = new HtmlConverter([
   'strip_placeholder_links' => true,
   'use_autolinks' => false,
   'hard_break' => true,
-  'remove_nodes' => 'script style figure',
+  'remove_nodes' => 'script style',
 ]);
 
 // Replace each `<br>` inside a heading with a space, since a line break would end
@@ -21,13 +21,17 @@ $html = preg_replace_callback(
   $html
 );
 
-// Move a quote out of its `figure`, with the source as its last line, since
-// `remove_nodes` drops every `figure`.
+// Move the source of a quote into the quote, as its last line.
 $html = preg_replace(
-  '/<figure>\s*(<blockquote>.*?)<\/blockquote>\s*(?:<figcaption>(.*?)<\/figcaption>\s*)?<\/figure>/s',
-  '$1<footer>$2</footer></blockquote>',
+  '/<figure>\s*(<blockquote[^>]*>.*?)<\/blockquote>\s*(?:<figcaption>(.*?)<\/figcaption>\s*)?<\/figure>/s',
+  '$1<p>$2</p></blockquote>',
   $html
 );
+
+// Set images and captions apart as blocks of their own: the converter ends a block after a
+// `div`, so the caption moves out of its image's `div`. Drop the indentation around them.
+$html = preg_replace(['/<figcaption\b[^>]*>/', '/<\/figcaption>/'], ['</div><div>', ''], $html);
+$html = preg_replace('/\s*<(\/?)(?:div|figure)\b[^>]*>\s*/', '<$1div>', $html);
 
 $markdown = $converter->convert($html);
 

@@ -315,10 +315,13 @@ if (!function_exists('formatCount')) {
     }
 }
 
-if (!function_exists('isFeed')) {
-    function isFeed(): bool
+if (!function_exists('isPlainOutput')) {
+    function isPlainOutput(): bool
     {
-        return in_array(App::instance()->path(), ['feeds/rss', 'feeds/json'], true);
+        $kirby = App::instance();
+
+        return in_array($kirby->path(), ['feeds/rss', 'feeds/json'], true)
+            || $kirby->response()->type() === 'text/markdown';
     }
 }
 
