@@ -7,7 +7,7 @@ return [
     // Voices show only where a page picks them. The route comes first, so no
     // content representation answers for them either.
     [
-        'pattern'  => ['voices', 'voices/(:any)'],
+        'pattern'  => ['voices', 'voices\.(:any)', 'voices/(:any)'],
         'language' => '*',
         'action'   => fn () => false
     ],
