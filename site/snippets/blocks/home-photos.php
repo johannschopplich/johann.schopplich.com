@@ -14,9 +14,9 @@ $query = $photography
 
 ?>
 <?php snippet('components/section-head', [
-  'title' => t('photography'),
+  'title' => $photography->title()->escape(),
   'url' => $photography->url(),
-  'label' => t('photography.more')
+  'label' => t('photography.all')
 ]) ?>
 
 <?php snippet('components/carousel', ['query' => $query], slots: true) ?>
@@ -24,7 +24,7 @@ $query = $photography
   <div class="relative flex items-center justify-center h-$cell-h aspect-[4/5] bg-contrast-lowest">
     <a href="<?= $photography->url() ?>" class="action-link link-default">
       <span class="absolute inset-0" aria-hidden="true"></span>
-      <?= t('photography.more') ?><span class="i-tabler-arrow-right ml-1" aria-hidden="true"></span>
+      <?= t('photography.all') ?><span class="i-tabler-arrow-right ml-1" aria-hidden="true"></span>
     </a>
   </div>
 </div>

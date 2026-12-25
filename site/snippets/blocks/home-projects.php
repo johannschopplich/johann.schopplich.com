@@ -11,9 +11,9 @@ if ($projects->isEmpty()) {
 ?>
 <div class="frame-box cross dot-edge pt-3xl pb-xl max-md:after:hidden">
   <?php snippet('components/section-head', [
-    'title' => t('projects.selected'),
+    'title' => page('projects')->title()->escape(),
     'url' => page('projects')->url(),
-    'label' => t('project.allWorks'),
+    'label' => t('projects.all'),
     'isFramed' => true
   ]) ?>
 

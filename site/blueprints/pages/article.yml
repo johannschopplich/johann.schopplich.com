@@ -1,6 +1,6 @@
 title:
   de: Artikel
-  en: Post
+  en: Article
 
 num: '{{ page.published.toDate("Ymd") }}'
 

@@ -8,7 +8,7 @@
 <?php snippet('layouts/default', slots: true) ?>
 <div class="px-gutter pt-5xl md:pt-8xl">
   <h1 class="headline">
-    <?= t('photography') ?>
+    <?= $page->title()->escape() ?>
   </h1>
 
   <?php if ($page->text()->isNotEmpty()): ?>

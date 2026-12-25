@@ -64,7 +64,7 @@ $details = $page->details()->toStructure();
   <div class="pt-lg border-t border-solid border-theme-border">
     <a href="<?= $page->parent()->url() ?>" class="action-link link-default">
       <span class="i-tabler-arrow-left mr-1" aria-hidden="true"></span>
-      <span><?= t('project.allWorks') ?></span>
+      <span><?= t('projects.all') ?></span>
     </a>
   </div>
 </div>

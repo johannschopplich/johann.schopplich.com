@@ -31,7 +31,7 @@ foreach ($page->sections()->toBlocks() as $block) {
   }
 
   if ($block->type() === 'home-projects' && ($projects = $block->projects()->toListedPages())->isNotEmpty()) {
-    $parts[] = '## ' . t('projects.selected');
+    $parts[] = '## ' . page('projects')->title()->value();
     $parts[] = implode("\n", $projects->values(
       fn ($project) => '- [' . $project->title()->value() . '](' . $project->markdownUrl() . ') – ' . $project->subtitle()->value()
     ));

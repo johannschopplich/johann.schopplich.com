@@ -7,7 +7,7 @@
 $kinds = [
   'all' => t('chronicle.all'),
   'work' => t('chronicle.work'),
-  'articles' => t('chronicle.articles'),
+  'articles' => page('blog')->title()->escape(),
   'projects' => page('projects')->title()->escape(),
   'photos' => page('photography')->title()->escape()
 ];

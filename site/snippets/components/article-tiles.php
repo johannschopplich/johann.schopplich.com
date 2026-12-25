@@ -1,6 +1,6 @@
 <?php
 
-/** @var string $title */
+/** @var string|\Kirby\Content\Field $title */
 /** @var \Kirby\Cms\Pages $query */
 
 if ($query->isEmpty()) {
@@ -11,7 +11,7 @@ if ($query->isEmpty()) {
 <?php snippet('components/section-head', [
   'title' => $title,
   'url' => page('blog')->url(),
-  'label' => t('articles.more')
+  'label' => t('articles.all')
 ]) ?>
 
 <div class="border-y border-solid border-theme-border">
