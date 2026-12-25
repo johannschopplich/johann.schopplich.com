@@ -70,7 +70,7 @@ foreach ($rowRatios as $breakpoint => $rowRatio) {
 
       <?php if ($photo->caption()->isNotEmpty()): ?>
         <figcaption class="prose px-2 py-2 text-xs/dense font-500 text-center">
-          <?= $photo->caption() ?>
+          <?= $photo->caption()->permalinksToUrls() ?>
         </figcaption>
       <?php endif ?>
     </figure>

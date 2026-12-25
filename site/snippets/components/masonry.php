@@ -28,7 +28,7 @@ $isFeed = isFeed();
 
       <?php if ($image->caption()->isNotEmpty()): ?>
         <figcaption class="prose py-2 text-xs/dense font-500 text-center">
-          <?= $image->caption() ?>
+          <?= $image->caption()->permalinksToUrls() ?>
         </figcaption>
       <?php endif ?>
     </figure>
