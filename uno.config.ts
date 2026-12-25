@@ -138,6 +138,8 @@ export default defineConfig<Theme>({
 
       icon: 'size-[1.25em] [&>svg]:size-full',
       'icon-inline': 'inline-block select-none touch-manipulation [&>svg]:h-full [&>svg]:w-auto',
+      // Ten pixel rows high: steps of 5px keep each row on whole device pixels at 2x.
+      'brand-icon': 'inline-block mr-[0.4em] h-[round(1.2em,5px)] w-auto align-[-0.2em]',
       'action-link':
         'inline-flex items-center -m-2 p-2 text-xs/[1.05] font-heading font-500 uppercase tracking-[0.125ch]',
     },

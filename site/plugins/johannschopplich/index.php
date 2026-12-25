@@ -243,7 +243,7 @@ if (!function_exists('icon')) {
         $iconDir ??= App::instance()->root('index') . '/assets/icons/';
         $path = $iconDir . basename($symbol);
 
-        $svg = $svgCache[$path] ??= Html::svg($path);
+        $svg = $svgCache[$path] ??= trim(Html::svg($path) ?: '');
 
         if (!$svg) {
             return null;
@@ -260,6 +260,24 @@ if (!function_exists('icon')) {
             '<svg$1 ' . $attributes . '>',
             $svg
         );
+    }
+}
+
+if (!function_exists('brandIcon')) {
+    function brandIcon(string $url, string|null $class = null): string|null
+    {
+        $host = preg_replace('/^www\./', '', parse_url($url, PHP_URL_HOST) ?: '');
+        $symbol = match ($host) {
+            'finanzfluss.de' => 'finanzfluss.svg',
+            'inter-medien.com' => 'inter-medien.svg',
+            'katapult-magazin.de' => 'katapult.svg',
+            'kirby.tools' => 'kirby-tools.svg',
+            'leanera.net' => 'leanera.svg',
+            'uni-greifswald.de' => 'uni-greifswald.svg',
+            default => null
+        };
+
+        return $symbol ? icon($symbol, $class) : null;
     }
 }
 

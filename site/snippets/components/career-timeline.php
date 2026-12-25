@@ -60,7 +60,7 @@ $barClass = fn (array $stage) => match (true) {
               <?php if ($entry->url()->isNotEmpty()): ?>
                 <a href="<?= $entry->url() ?>" class="link-default" target="_blank">
                   <span class="absolute inset-0" aria-hidden="true"></span>
-                  <?= $entry->company()->escape() ?>
+                  <?= brandIcon($entry->url()->value(), 'brand-icon') . $entry->company()->escape() ?>
                 </a>
               <?php else: ?>
                 <?= $entry->company()->escape() ?>
