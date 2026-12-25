@@ -11,17 +11,8 @@
 
 <div class="pt-5xl pb-8xl md:pt-8xl">
 
-  <div class="border-b border-solid border-theme-border">
-    <div class="px-gutter pb-5xl">
-      <div class="max-w-screen-md">
-        <pixel-text text="404" class="block aspect-[40/18] font-heading">
-          <noscript>
-            <style>pixel-text { aspect-ratio: auto }</style>
-            <span class="headline">404</span>
-          </noscript>
-        </pixel-text>
-      </div>
-    </div>
+  <div class="overflow-x-clip px-gutter border-b border-solid border-theme-border">
+    <?= icon('page-on-legs.svg', 'runaway block -ml-[24px] w-auto h-[88px] md:-ml-[30px] md:h-[110px]') ?>
   </div>
 
   <div class="px-gutter pt-5xl">

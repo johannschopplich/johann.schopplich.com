@@ -1,0 +1,66 @@
+@layer components {
+  /*
+   * The frames of `page-on-legs.svg` sit side by side: standing,
+   * stepping back, crouching, then the run.
+   */
+  .runaway {
+    @media (prefers-reduced-motion: no-preference) {
+      animation:
+        runaway-step-back 0.55s 0.9s step-end,
+        runaway-run-off 1.25s 1.45s ease-in forwards;
+
+      & g {
+        animation:
+          runaway-wind-up 0.55s 0.9s step-end,
+          runaway-run 0.2s 1.45s steps(4) 7;
+      }
+    }
+  }
+
+  /* One pixel of the drawing is an eleventh of its width. */
+  @keyframes runaway-step-back {
+    0% {
+      translate: calc(-100% / 11);
+    }
+
+    18%,
+    100% {
+      translate: calc(-200% / 11);
+    }
+  }
+
+  @keyframes runaway-run-off {
+    from {
+      translate: calc(-200% / 11);
+    }
+
+    to {
+      translate: 100vw;
+    }
+  }
+
+  @keyframes runaway-wind-up {
+    0% {
+      transform: translateX(-100%);
+    }
+
+    18% {
+      transform: none;
+    }
+
+    36%,
+    100% {
+      transform: translateX(-200%);
+    }
+  }
+
+  @keyframes runaway-run {
+    from {
+      transform: translateX(-300%);
+    }
+
+    to {
+      transform: translateX(-700%);
+    }
+  }
+}
