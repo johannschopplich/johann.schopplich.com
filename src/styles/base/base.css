@@ -109,6 +109,11 @@
     overflow-x: hidden;
     overflow-y: scroll;
     scroll-padding-top: var(--un-header-height, 3.2rem);
+
+    /* Focus inside the sticky header would otherwise scroll the page. */
+    &:has(body > header :focus) {
+      scroll-padding-top: 0;
+    }
   }
 
   body {
