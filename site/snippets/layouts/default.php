@@ -38,6 +38,9 @@ https://github.com/johannschopplich/johann.schopplich.com
 
   <link rel="alternate" type="application/rss+xml" title="<?= $site->title()->escape() ?>" href="<?= url('feeds/rss') ?>">
   <link rel="alternate" type="application/json" title="<?= $site->title()->escape() ?>" href="<?= url('feeds/json') ?>">
+  <?php if ($page->hasMarkdownRepresentation()): ?>
+    <link rel="alternate" type="text/markdown" href="<?= $page->markdownUrl() ?>">
+  <?php endif ?>
 
   <?= vite()->css('styles/main.css') ?>
   <?= vite()->js('main.ts') ?>
