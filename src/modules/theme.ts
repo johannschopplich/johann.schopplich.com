@@ -33,5 +33,12 @@ function getNextTheme(currentTheme?: string) {
 function applyTheme(theme: (typeof themes)[number]) {
   document.documentElement.dataset.theme = theme
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', themeColor[theme])
-  localStorage.setItem('color-scheme', theme)
+
+  const systemTheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+
+  if (theme === systemTheme) {
+    localStorage.removeItem('color-scheme')
+  } else {
+    localStorage.setItem('color-scheme', theme)
+  }
 }
