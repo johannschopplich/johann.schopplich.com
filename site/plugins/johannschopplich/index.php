@@ -7,7 +7,6 @@ use Kirby\Cms\App;
 use Kirby\Cms\Html;
 use Kirby\Cms\Page;
 use Kirby\Http\Remote;
-use Kirby\Http\Url;
 
 load([
     'JohannSchopplich\\Website\\GalleryImageBlock' => 'classes/GalleryImageBlock.php',
@@ -295,7 +294,7 @@ if (!function_exists('formatCount')) {
 if (!function_exists('isFeed')) {
     function isFeed(): bool
     {
-        return preg_match('/feeds\/(?:rss|json)$/', Url::current()) === 1;
+        return in_array(App::instance()->path(), ['feeds/rss', 'feeds/json'], true);
     }
 }
 
