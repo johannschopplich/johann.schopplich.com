@@ -6,7 +6,7 @@ $text = preg_replace_callback(
   '~<a href="https://(?:www\.)?(finanzfluss\.de|kirby\.tools)(?=[/"?#])[^>]*>~',
   fn ($match) => $match[0] . trim(icon(
     $match[1] === 'kirby.tools' ? 'kirby-tools.svg' : 'finanzfluss.svg',
-    'inline-block mr-[0.4em] align-[-0.25em]'
+    'inline-block mr-[0.4em] align-[-0.2em]'
   )),
   $block->text()->permalinksToUrls()->value() ?? ''
 );
