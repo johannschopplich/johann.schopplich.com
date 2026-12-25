@@ -54,14 +54,6 @@ export default function () {
       }
     },
 
-    undo() {
-      this.drauu?.undo()
-    },
-
-    redo() {
-      this.drauu?.redo()
-    },
-
     clear() {
       this.drauu?.clear()
     },
