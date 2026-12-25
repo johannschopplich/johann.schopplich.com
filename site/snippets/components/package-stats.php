@@ -21,15 +21,15 @@ $sparklinePoints = function (array $weeklyDownloads): string {
 <div class="tile-grid sm:grid-cols-3">
   <?php foreach ($packages as $package): ?>
     <?php $sparkline = $sparklinePoints($package['weeklyDownloads']) ?>
-    <div class="tile">
+    <div class="group tile">
       <p class="caption mb-[1px] text-contrast-medium">
         <?= t('packages.downloads') ?>
       </p>
 
       <div class="relative mb-lg">
         <svg class="absolute inset-0 w-full h-full text-primary-accent" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <polygon points="0,100 <?= $sparkline ?> 100,100" fill="currentColor" opacity="0.2" />
-          <polyline points="<?= $sparkline ?>" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" opacity="0.4" />
+          <polygon points="0,100 <?= $sparkline ?> 100,100" class="opacity-20 transition-opacity group-hover:opacity-35" fill="currentColor" />
+          <polyline points="<?= $sparkline ?>" class="opacity-40 transition-opacity group-hover:opacity-100" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" />
         </svg>
         <p class="title relative text-4xl tabular-nums"><?= formatCount($package['monthlyDownloads']) ?></p>
       </div>
