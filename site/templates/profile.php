@@ -17,6 +17,7 @@
             sizes="(min-width: 768px) 22rem, 100vw"
             width="<?= $image->width() ?>"
             height="<?= $image->height() ?>"
+            fetchpriority="high"
             alt="<?= $image->alt()->escape() ?>"
           >
         </figure>
