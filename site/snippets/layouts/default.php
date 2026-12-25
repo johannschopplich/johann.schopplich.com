@@ -47,7 +47,7 @@ https://github.com/johannschopplich/johann.schopplich.com
     'assets/fonts/IosevkaAile.css',
     'assets/fonts/IosevkaMono.css'
   ]) ?>
-  <link rel="preload" href="/assets/fonts/woff2/CooperHewitt-Heavy.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/woff2/CooperHewitt-Semibold.woff2" as="font" type="font/woff2" crossorigin>
 
   <script>
     <?= vite()->isDev()
