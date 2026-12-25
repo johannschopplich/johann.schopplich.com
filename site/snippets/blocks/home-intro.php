@@ -15,15 +15,10 @@ $text = preg_replace_callback(
       <?php
       $words = explode(' ', $block->heading());
       $lastWord = array_pop($words);
-      $rest = implode(' ', $words);
-      $leadLines = $rest === '' ? [] : explode('<br>', $rest);
-      foreach ($leadLines as $i => $line) {
-        if ($i > 0) echo '<br>';
-        if ($line !== '') echo '<scramble-text from="left">' . $line . '</scramble-text>';
-      }
       ?>
+      <?= implode(' ', $words) ?>
       <span class="whitespace-nowrap">
-        <scramble-text from="random"><?= $lastWord ?></scramble-text>
+        <?= $lastWord ?>
         <?php /* The figure's last two columns are room for its waving hand. */ ?>
         <a
           href="<?= page('about')->url() ?>"

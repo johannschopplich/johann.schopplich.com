@@ -1,4 +1,3 @@
-import type { ScrambleText } from '../components/scramble-text'
 import { prefersReducedMotion } from '../components/_shared'
 
 /**
@@ -16,22 +15,12 @@ const WAVE_FRAMES: [frame: number, durationMs: number][] = [
 ]
 
 const INTRO_DELAY_MS = 750
-const STAGGER_MS = 200
 
-const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
-
-export default async function () {
+export default function () {
   if (prefersReducedMotion.matches) return
 
-  const nodes = document.querySelectorAll<ScrambleText>('h1.headline scramble-text')
-  if (nodes.length === 0) return
-
-  await sleep(INTRO_DELAY_MS)
-
-  await Promise.all([...nodes].map((el, i) => sleep(i * STAGGER_MS).then(() => el.play())))
-
   const figure = document.querySelector<SVGGElement>('h1.headline a svg g')
-  if (figure) wave(figure)
+  if (figure) setTimeout(wave, INTRO_DELAY_MS, figure)
 }
 
 function wave(figure: SVGGElement) {

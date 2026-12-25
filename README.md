@@ -23,7 +23,7 @@ It's also where my Kirby + Vite setup was worked out in the first place – the 
 - [kirby-helpers](https://github.com/johannschopplich/kirby-helpers) – meta, redirects, robots.txt and sitemap
 - [Kirby Copilot](https://kirby.tools/copilot) – Panel writing aid
 
-There is no frontend bundle to speak of: [`src/main.ts`](./src/main.ts) installs small modules (theme, navigation, image zoom, lazy loading) and lazy-loads per-template scripts keyed on `document.body.dataset.template`. The interactive bits are web components – scramble-text, masonry-grid and friends – plus a pinch of Alpine.js.
+There is no frontend bundle to speak of: [`src/main.ts`](./src/main.ts) installs small modules (theme, navigation, image zoom, lazy loading) and lazy-loads per-template scripts keyed on `document.body.dataset.template`. The interactive bits are web components – masonry-grid and lite-youtube – plus a pinch of Alpine.js.
 
 ## Notable Details
 
