@@ -137,7 +137,6 @@ export default defineConfig<Theme>({
 
       icon: 'size-[1.25em] [&>svg]:size-full',
       'icon-inline': 'inline-block select-none touch-manipulation [&>svg]:h-full [&>svg]:w-auto',
-      tag: 'px-2 py-1 text-xs/[1.05] font-heading font-500 whitespace-nowrap border-1 border-solid border-theme-base rounded-full dark:border-contrast-low',
       'action-link':
         'inline-flex items-center -m-2 p-2 text-xs/[1.05] font-heading font-500 uppercase tracking-[0.125ch]',
     },
