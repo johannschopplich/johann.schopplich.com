@@ -8,6 +8,7 @@ webfontFormats = ['WOFF2']
 
 [buildPlans.IosevkaAile.subset.exclude]
 ranges = [
+  [880, 1023],      # Greek and Coptic.
   [1024, 1423],     # Cyrillic, Cyrillic Supplement, Armenian.
   [3584, 3711],     # Thai.
   [4256, 4351],     # Georgian.
@@ -18,13 +19,15 @@ ranges = [
   [8704, 9471],     # Mathematical Operators through Enclosed Alphanumerics.
   [9472, 9599],     # Box Drawing.
   [9632, 11263],    # Geometric Shapes through Miscellaneous Symbols and Arrows.
+  [11360, 11391],   # Latin Extended-C.
   [11744, 11775],   # Cyrillic Extended-A.
   [11776, 11903],   # Supplemental Punctuation.
   [12800, 13055],   # Enclosed CJK Letters and Months.
   [19904, 19967],   # Yijing Hexagram Symbols.
   [42560, 42655],   # Cyrillic Extended-B.
-  [42752, 42783],   # Modifier Tone Letters.
+  [42752, 43007],   # Modifier Tone Letters, Latin Extended-D.
   [43264, 43311],   # Kayah Li.
+  [43824, 43887],   # Latin Extended-E.
   [57344, 63743],   # Private Use Area.
   [65536, 1114111], # Supplementary planes.
 ]
