@@ -12,7 +12,7 @@ $details = implode(
     function ($detail) {
       $parts = [];
       if ($detail->text()->isNotEmpty()) {
-        $parts[] = $detail->text()->permalinksToUrls()->value();
+        $parts[] = snippet('llm/html', ['html' => $detail->text()->permalinksToUrls()->value()], true);
       }
       if ($file = $detail->file()->toFile()) {
         $parts[] = '[' . $file->filename() . '](' . $file->url() . ')';
