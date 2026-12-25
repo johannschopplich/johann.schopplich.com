@@ -7,6 +7,7 @@ use Kirby\Cms\App;
 use Kirby\Cms\Html;
 use Kirby\Cms\Page;
 use Kirby\Http\Remote;
+use Kirby\Toolkit\Str;
 
 load([
     'JohannSchopplich\\Website\\GalleryImageBlock' => 'classes/GalleryImageBlock.php',
@@ -222,11 +223,16 @@ App::plugin('johannschopplich/website', [
         }
     ],
     'hooks' => [
-        // `.md` URLs ignore `Accept`; the route sets `Vary` on negotiated Markdown.
-        'page.render:after' => function (string $contentType, Page $page): void {
-            if ($contentType === 'html' && $page->hasMarkdownRepresentation()) {
-                varyOnAccept();
+        // Kirby sets `Vary: Accept` only on negotiated Markdown. The HTML needs it too, and so
+        // does a `.md` URL, whose cached response Kirby reuses when it negotiates.
+        'page.render:after' => function (Page $page): void {
+            if (!$page->hasMarkdownRepresentation()) {
+                return;
             }
+
+            $response = $page->kirby()->response();
+            $vary = Str::split($response->header('Vary'));
+            $response->header('Vary', implode(', ', array_unique([...$vary, 'Accept'])));
         }
     ]
 ]);
@@ -329,20 +335,6 @@ if (!function_exists('afterResponse')) {
             }
             $task();
         });
-    }
-}
-
-if (!function_exists('varyOnAccept')) {
-    /**
-     * Adds `Accept` to the response's `Vary`, so caches keep a URL's HTML and Markdown
-     * apart. Call it after rendering: it freezes the `Vary` Kirby has derived from
-     * cookie and auth usage by then.
-     */
-    function varyOnAccept(): void
-    {
-        $response = App::instance()->response();
-        $vary = $response->header('Vary');
-        $response->header('Vary', $vary ? "{$vary}, Accept" : 'Accept');
     }
 }
 

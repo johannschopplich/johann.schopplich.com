@@ -1,39 +1,13 @@
 <?php
 
-use Kirby\Cms\Language;
 use Kirby\Http\Response;
 
 return [
-    // Voices show only where a page picks them. The route comes first, so no
-    // content representation answers for them either.
+    // Voices show only where a page picks them.
     [
         'pattern'  => ['voices', 'voices\.(:any)', 'voices/(:any)'],
         'language' => '*',
         'action'   => fn () => false
-    ],
-    // Serve `md` content representations when `Accept: text/markdown` is requested.
-    [
-        'pattern'  => '(:all)',
-        'language' => '*',
-        'method'   => 'GET|HEAD',
-        'action'   => function (Language $language, string $path = '') {
-            $accept = kirby()->request()->header('Accept');
-
-            if (!$accept || !str_contains($accept, 'text/markdown')) {
-                $this->next();
-            }
-
-            $page = $path === '' ? site()->homePage() : page($path);
-
-            if (!$page?->hasMarkdownRepresentation()) {
-                $this->next();
-            }
-
-            $markdown = $page->render(contentType: 'md');
-            varyOnAccept();
-
-            return $markdown;
-        }
     ],
     [
         'pattern' => 'feeds/(:alpha)',
