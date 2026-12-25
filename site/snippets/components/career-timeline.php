@@ -47,14 +47,14 @@ $barClass = fn (array $stage) => match (true) {
   </div>
 
   <?php /* Keeps focused links clear of the sticky years. */ ?>
-  <ol class="[&_a]:scroll-mt-12">
+  <ol class="space-y-8xl [&_a]:scroll-mt-12">
     <?php foreach ($stages as $stage): ?>
       <?php
       $entry = $stage['entry'];
       // A bar in the right half of the axis has no room for its period to the right of its start.
       $isPeriodFlipped = $stage['start'] > $axisStart + $span / 2;
       ?>
-      <li class="py-xl border-b border-solid border-theme-border">
+      <li class="pt-xl not-first:border-t not-first:border-solid not-first:border-theme-border">
         <div class="lg:grid lg:grid-cols-[var(--label-w)_1fr] lg:items-start">
           <div class="relative pr-lg max-lg:mb-xs">
             <h3 class="title text-lg">
@@ -74,7 +74,7 @@ $barClass = fn (array $stage) => match (true) {
 
           <div class="lg:mt-1.5">
             <div class="relative h-[0.875rem]" aria-hidden="true">
-              <?php // On `lg`, the year lines reach up to the top edge of the row. ?>
+              <?php // On `lg`, the year lines reach up to the line that opens the entry: the axis for the first one. ?>
               <div class="absolute inset-x-0 -top-1.5 -bottom-1.5 lg:top-[calc(-1_*_var(--spacing-xl)_-_0.375rem)]" style="<?= $yearLines ?>"></div>
               <div
                 class="absolute inset-y-0 <?= $barClass($stage) ?>"
