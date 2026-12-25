@@ -42,7 +42,7 @@ return [
         'feed.title' => 'Johanns aktuellste Artikel',
         'feed.description' => 'Empfange meine neuesten Beiträge, sobald sie herauskommen.',
         'drauu.stylus' => 'Stift',
-        'drauu.draw' => 'Frei Hand',
+        'drauu.draw' => 'Freihand',
         'drauu.line' => 'Linie',
         'drauu.size' => 'Strichstärke',
         'drauu.clear' => 'Löschen',
