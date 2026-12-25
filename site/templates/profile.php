@@ -29,17 +29,17 @@
             @click="setMode('stylus')"
             :aria-pressed="mode === 'stylus'"
             aria-label="<?= t('drauu.stylus') ?>"
-            title="<?= t('drauu.stylus') ?>">✍️</button>
+            title="<?= t('drauu.stylus') ?>"><?= icon('fountain-pen.svg') ?></button>
           <button
             @click="setMode('draw')"
             :aria-pressed="mode === 'draw'"
             aria-label="<?= t('drauu.draw') ?>"
-            title="<?= t('drauu.draw') ?>">✏️</button>
+            title="<?= t('drauu.draw') ?>"><?= icon('pencil.svg') ?></button>
           <button
             @click="setMode('line')"
             :aria-pressed="mode === 'line'"
             aria-label="<?= t('drauu.line') ?>"
-            title="<?= t('drauu.line') ?>">⁄</button>
+            title="<?= t('drauu.line') ?>"><?= icon('line.svg') ?></button>
           <select
             x-model.number="brushSize"
             @change="updateBrushSize()"
@@ -48,8 +48,8 @@
               <option value="<?= $number ?>" <?php e($number === 3, ' selected') ?>><?= $number ?></option>
             <?php endforeach ?>
           </select>
-          <button @click="clear()" class="ml-auto" aria-label="<?= t('drauu.clear') ?>" title="<?= t('drauu.clear') ?>">🗑</button>
-          <button @click="download()" aria-label="<?= t('drauu.download') ?>" title="<?= t('drauu.download') ?>">📥</button>
+          <button @click="clear()" class="ml-auto" aria-label="<?= t('drauu.clear') ?>" title="<?= t('drauu.clear') ?>"><?= icon('trash.svg') ?></button>
+          <button @click="download()" aria-label="<?= t('drauu.download') ?>" title="<?= t('drauu.download') ?>"><?= icon('download.svg') ?></button>
         </div>
       </div>
     <?php endif ?>

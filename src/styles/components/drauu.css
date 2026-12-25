@@ -1,9 +1,10 @@
 @layer components {
   .drauu-controls {
     & button {
+      display: grid;
+      place-items: center;
       width: 2rem;
       height: 2rem;
-      padding-top: 0.25em;
 
       &[aria-pressed='true'] {
         border: 1px solid var(--un-color-border);
