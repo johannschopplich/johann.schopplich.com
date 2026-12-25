@@ -7,6 +7,7 @@ use Kirby\Cms\App;
 use Kirby\Cms\Html;
 use Kirby\Cms\Page;
 use Kirby\Http\Remote;
+use Kirby\Http\Url;
 
 load([
     'JohannSchopplich\\Website\\GalleryImageBlock' => 'classes/GalleryImageBlock.php',
@@ -288,6 +289,13 @@ if (!function_exists('formatCount')) {
             '{0, number, :: compact-short .#}',
             [$count]
         ) ?: (string)$count;
+    }
+}
+
+if (!function_exists('isFeed')) {
+    function isFeed(): bool
+    {
+        return preg_match('/feeds\/(?:rss|json)$/', Url::current()) === 1;
     }
 }
 

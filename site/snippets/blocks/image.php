@@ -1,7 +1,6 @@
 <?php
 
 use Kirby\Cms\File;
-use Kirby\Http\Url;
 use Kirby\Toolkit\Html;
 
 /** @var \JohannSchopplich\Website\ImageBlock $block */
@@ -10,7 +9,7 @@ $alt     = $block->alt();
 $caption = $block->caption()->permalinksToUrls();
 $link    = $block->link();
 $props   = $block->properties();
-$isFeed  = preg_match('/feeds\/(?:rss|json)$/', Url::current());
+$isFeed  = isFeed();
 $image   = $block->source();
 
 if ($image) {

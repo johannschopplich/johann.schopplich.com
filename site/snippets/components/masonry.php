@@ -1,12 +1,10 @@
 <?php
 
-use Kirby\Http\Url;
-
 /** @var \Kirby\Cms\Page $page */
 /** @var \Kirby\Cms\Files $query */
 
 // Disable blurry images for feeds.
-$isFeed = preg_match('/feeds\/(?:rss|json)$/', Url::current());
+$isFeed = isFeed();
 
 ?>
 <masonry-grid <?= attr([

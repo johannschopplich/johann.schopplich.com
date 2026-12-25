@@ -1,7 +1,5 @@
 <?php
 
-use Kirby\Http\Url;
-
 /** @var \Kirby\Cms\Block $block */
 
 if (!($image = $block->image()->toFile())) {
@@ -16,7 +14,7 @@ if ($caption->isEmpty()) {
 }
 
 // Feed readers strip background images – show the pattern as a plain image there.
-$isFeed = preg_match('/feeds\/(?:rss|json)$/', Url::current());
+$isFeed = isFeed();
 
 ?>
 <figure class="is-outset">

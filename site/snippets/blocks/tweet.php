@@ -1,7 +1,5 @@
 <?php
 
-use Kirby\Http\Url;
-
 /** @var \Kirby\Cms\Block $block */
 
 $ownName = 'Johann Schopplich';
@@ -32,7 +30,7 @@ if ($caption->isEmpty() && $image) {
   $caption = $image->caption()->permalinksToUrls();
 }
 
-$isFeed = preg_match('/feeds\/(?:rss|json)$/', Url::current());
+$isFeed = isFeed();
 
 if ($isFeed): ?>
   <figure>
