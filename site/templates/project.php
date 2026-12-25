@@ -10,20 +10,15 @@ $details = $page->details()->toStructure();
 
 <?php snippet('layouts/default', slots: true) ?>
 <div class="pt-5xl pb-5xl md:pt-8xl">
-  <div class="px-gutter">
+  <div class="px-gutter pb-5xl">
     <h1 class="headline max-w-prose">
       <?= $page->title()->escape() ?>
     </h1>
-  </div>
 
-  <div class="pl-gutter pb-5xl">
-    <div class="leader mt-1">
-      <p class="subtext text-contrast-medium max-md:text-sm">
-        <?= $page->subtitle()->escape() ?>
-      </p>
-    </div>
+    <p class="subtext leader mt-1 text-contrast-medium">
+      <?= $page->subtitle()->escape() ?>
+    </p>
   </div>
-
 
   <?php snippet('components/carousel', [
     'query' => $page->galleryImages(),
@@ -31,13 +26,10 @@ $details = $page->details()->toStructure();
   ]) ?>
 </div>
 
-<div class="pb-8xl">
-  <div class="<?= trim(implode(' ', [
-    'px-gutter',
-    $details->isNotEmpty() ? 'lg:grid lg:grid-cols-[minmax(0,var(--container-prose))_auto] lg:gap-5xl' : ''
-  ]), ' ') ?>">
-    <?php if ($details->isNotEmpty()): ?>
-      <aside class="cross dot-edge py-5 px-4 mb-5xl bg-contrast-lowest border border-solid border-contrast-low dark:border-contrast-lower sm:px-5 lg:sticky lg:top-16 lg:self-start lg:order-2 lg:mb-0 lg:max-w-sm">
+<div class="px-gutter pb-8xl">
+  <?php if ($details->isNotEmpty()): ?>
+    <div class="border-t border-solid border-contrast-low dark:border-contrast-lower lg:grid lg:grid-cols-[minmax(0,calc(var(--container-prose)_+_var(--spacing-3xl)))_minmax(15rem,1fr)]">
+      <aside class="py-xl max-lg:border-b max-lg:border-solid max-lg:border-contrast-low max-lg:dark:border-contrast-lower lg:sticky lg:top-[var(--un-header-height,3.2rem)] lg:self-start lg:order-2 lg:pl-3xl">
         <dl class="flex flex-col gap-3 m-0">
           <?php foreach ($details as $detail): ?>
             <div>
@@ -54,24 +46,26 @@ $details = $page->details()->toStructure();
           <?php endforeach ?>
         </dl>
       </aside>
-    <?php endif ?>
 
-    <div class="max-w-prose">
-      <?php if ($page->text()->isNotEmpty()): ?>
-        <div class="prose <?php e($details->isNotEmpty(), 'is-contained') ?> mb-5xl">
+      <div class="relative pt-xl pb-5xl lg:pr-3xl lg:border-r lg:border-solid lg:border-contrast-low lg:dark:border-contrast-lower">
+        <span class="cross absolute top-0 -right-px max-lg:hidden" aria-hidden="true"></span>
+
+        <div class="prose is-contained max-lg:max-w-prose">
           <?= $page->text()->toBlocks() ?>
-        </div>
-      <?php endif ?>
-
-      <div class="pt-lg border-t border-solid border-contrast-low dark:border-contrast-lower">
-        <div class="-ml-1">
-          <a href="<?= $page->parent()->url() ?>" class="action-link link-default">
-            <span class="i-tabler-arrow-left mr-1" aria-hidden="true"></span>
-            <span><?= t('project.allWorks') ?></span>
-          </a>
         </div>
       </div>
     </div>
+  <?php elseif ($page->text()->isNotEmpty()): ?>
+    <div class="prose max-w-prose pb-5xl">
+      <?= $page->text()->toBlocks() ?>
+    </div>
+  <?php endif ?>
+
+  <div class="pt-lg border-t border-solid border-contrast-low dark:border-contrast-lower">
+    <a href="<?= $page->parent()->url() ?>" class="action-link link-default">
+      <span class="i-tabler-arrow-left mr-1" aria-hidden="true"></span>
+      <span><?= t('project.allWorks') ?></span>
+    </a>
   </div>
 </div>
 <?php endsnippet() ?>
