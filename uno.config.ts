@@ -139,7 +139,9 @@ export default defineConfig<Theme>({
       icon: 'size-[1.25em] [&>svg]:size-full',
       'icon-inline': 'inline-block select-none touch-manipulation [&>svg]:h-full [&>svg]:w-auto',
       // Ten pixel rows high: steps of 5px keep each row on whole device pixels at 2x.
-      'brand-icon': 'inline-block mr-[0.4em] h-[round(1.1em,5px)] w-auto align-[-0.2em]',
+      // Centered on the capitals: 0.75em, as `1cap` reads a wrong height from Cooper Hewitt.
+      'brand-icon':
+        '[--icon-h:round(1.1em,5px)] inline-block mr-[0.4em] h-$icon-h w-auto align-[calc((0.75em_-_var(--icon-h))_/_2)]',
       'action-link':
         'inline-flex items-center -m-2 p-2 text-xs/[1.05] font-heading font-500 uppercase tracking-[0.125ch]',
     },
