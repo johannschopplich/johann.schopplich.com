@@ -104,6 +104,7 @@
     background-color: var(--un-color-background, white);
     overflow-x: hidden;
     overflow-y: scroll;
+    scroll-padding-top: var(--un-header-height, 3.2rem);
   }
 
   body {

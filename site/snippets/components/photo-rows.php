@@ -51,12 +51,8 @@ foreach ($rowRatios as $breakpoint => $rowRatio) {
   <?php foreach ($photos as $index => $photo): ?>
     <figure <?= attr([
       'id' => $anchors[$index] ?? null,
-      'class' => match (true) {
-        // A jump to the first year shows the chapter's heading, too.
-        $index === 0 => 'scroll-mt-[calc(var(--un-header-height,3.2rem)_+_4rem)]',
-        isset($anchors[$index]) => 'scroll-mt-[var(--un-header-height,3.2rem)]',
-        default => null
-      },
+      // A jump to the first year shows the chapter's heading, too.
+      'class' => $index === 0 ? 'scroll-mt-16' : null,
       'style' => $styles[$index]
     ]) ?>>
       <img

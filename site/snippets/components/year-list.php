@@ -8,7 +8,7 @@
     <?php foreach ($rowsByYear as $year => $rows): ?>
       <section
         id="<?= $year ?>"
-        class="relative scroll-mt-[var(--un-header-height,3.2rem)] border-t border-solid border-theme-border lg:grid lg:grid-cols-[12rem_minmax(0,1fr)]"
+        class="relative border-t border-solid border-theme-border lg:grid lg:grid-cols-[12rem_minmax(0,1fr)]"
       >
         <?php // Below `lg`, the year covers the line of the row that follows it. ?>
         <div class="pt-xl max-lg:relative max-lg:z-1 max-lg:bg-theme-background">

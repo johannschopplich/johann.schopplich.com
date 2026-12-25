@@ -46,7 +46,8 @@ $barClass = fn (array $stage) => match (true) {
     <?php endforeach ?>
   </div>
 
-  <ol>
+  <?php /* Keeps focused links clear of the sticky years. */ ?>
+  <ol class="[&_a]:scroll-mt-12">
     <?php foreach ($stages as $stage): ?>
       <?php
       $entry = $stage['entry'];

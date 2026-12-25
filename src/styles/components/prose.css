@@ -36,7 +36,7 @@
     & :where(h1, h2, h3, h4, h5, h6):not(:where(.not-prose, .not-prose *)) {
       font-family: var(--un-font-family-heading);
       line-height: var(--un-line-height-heading);
-      scroll-margin-top: calc(var(--un-header-height, 3.2rem) + var(--spacing-lg));
+      scroll-margin-top: var(--spacing-lg);
 
       & a:not([href^='http']) {
         color: inherit;
