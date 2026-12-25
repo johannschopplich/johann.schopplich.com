@@ -58,7 +58,7 @@
       <?php foreach ($page->bio()->toBlocks() as $block): ?>
         <?php /** @var \Kirby\Cms\Block $block */ ?>
         <?php if ($block->type() === 'heading'): ?>
-          <h1 class="headline xl:pb-xl xl:mb-auto"><?= $block->text() ?></h1>
+          <h1 class="headline xl:pb-xl xl:mb-auto"><?= $block->text()->permalinksToUrls() ?></h1>
         <?php else: ?>
           <?= $block ?>
         <?php endif ?>
