@@ -1,7 +1,6 @@
 import { setup as setupLiteYouTubeEmbed } from '../components/lite-youtube-embed'
 import { setup as setupMasonryGrid } from '../components/masonry-grid'
 import { setup as setupScrambleText } from '../components/scramble-text'
-import { setup as setupSparklyText } from '../components/sparkly-text'
 
 export function install() {
   setupLiteYouTubeEmbed()
@@ -11,5 +10,4 @@ export function install() {
     cursorFontFamily: 'Cooper Hewitt',
     defaultIgnore: '.,!?:;',
   })
-  setupSparklyText()
 }
