@@ -1,5 +1,5 @@
 import { prefersReducedMotion } from '../components/_shared'
-import { isBelow } from '../utils'
+import { isBelow } from '../utils/breakpoints'
 
 // Slack for the end of a scroll that ran while the image opened.
 const SCROLL_THRESHOLD = 40
