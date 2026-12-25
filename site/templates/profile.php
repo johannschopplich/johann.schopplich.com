@@ -27,15 +27,18 @@
           class="drauu-controls hidden items-center gap-1 mt-xs md:flex">
           <button
             @click="setMode('stylus')"
-            :class="{ 'is-active': mode === 'stylus' }"
+            :aria-pressed="mode === 'stylus'"
+            aria-label="<?= t('drauu.stylus') ?>"
             title="<?= t('drauu.stylus') ?>">✍️</button>
           <button
             @click="setMode('draw')"
-            :class="{ 'is-active': mode === 'draw' }"
+            :aria-pressed="mode === 'draw'"
+            aria-label="<?= t('drauu.draw') ?>"
             title="<?= t('drauu.draw') ?>">✏️</button>
           <button
             @click="setMode('line')"
-            :class="{ 'is-active': mode === 'line' }"
+            :aria-pressed="mode === 'line'"
+            aria-label="<?= t('drauu.line') ?>"
             title="<?= t('drauu.line') ?>">⁄</button>
           <select
             x-model.number="brushSize"
@@ -45,8 +48,8 @@
               <option value="<?= $number ?>" <?php e($number === 3, ' selected') ?>><?= $number ?></option>
             <?php endforeach ?>
           </select>
-          <button @click="clear()" class="ml-auto" title="<?= t('drauu.clear') ?>">🗑</button>
-          <button @click="download()" title="Download">📥</button>
+          <button @click="clear()" class="ml-auto" aria-label="<?= t('drauu.clear') ?>" title="<?= t('drauu.clear') ?>">🗑</button>
+          <button @click="download()" aria-label="<?= t('drauu.download') ?>" title="<?= t('drauu.download') ?>">📥</button>
         </div>
       </div>
     <?php endif ?>

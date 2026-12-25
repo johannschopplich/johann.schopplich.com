@@ -46,6 +46,7 @@ return [
         'drauu.line' => 'Line',
         'drauu.size' => 'Stroke Width',
         'drauu.clear' => 'Clear',
+        'drauu.download' => 'Download',
         'carousel.label' => 'Image gallery',
         'carousel.roledescription' => 'carousel',
         'carousel.slide' => 'slide',

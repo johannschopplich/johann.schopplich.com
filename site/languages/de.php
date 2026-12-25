@@ -46,6 +46,7 @@ return [
         'drauu.line' => 'Linie',
         'drauu.size' => 'Strichstärke',
         'drauu.clear' => 'Löschen',
+        'drauu.download' => 'Herunterladen',
         'carousel.label' => 'Bildergalerie',
         'carousel.roledescription' => 'Karussell',
         'carousel.slide' => 'Folie',

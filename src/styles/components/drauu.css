@@ -5,7 +5,7 @@
       height: 2rem;
       padding-top: 0.25em;
 
-      &.is-active {
+      &[aria-pressed='true'] {
         border: 1px solid var(--un-color-border);
       }
 
