@@ -10,24 +10,22 @@ if ($page->parent()?->intendedTemplate()?->name() === 'articles') {
 ?>
 
 <section class="pt-5xl md:pt-8xl">
-  <div class="px-gutter">
+  <div class="px-gutter pb-5xl">
     <div class="max-w-prose">
       <h1 class="headline max-md:hyphenate">
         <?= $page->title()->escape() ?>
       </h1>
     </div>
-  </div>
 
-  <div class="pl-gutter pb-5xl">
     <?php if ($page->published()->isNotEmpty()): ?>
-      <div class="leader mt-1 after:mr-gutter">
-        <p class="subtext shrink-0 text-contrast-medium max-md:text-sm">
+      <p class="subtext leader mt-1 text-contrast-medium">
+        <span>
           <?= t('article.publishedAt') ?>
           <time datetime="<?= $page->published()->toDate('Y-m-d') ?>">
             <?= $page->published()->toDate(dateFormatter()) ?>
           </time>
-        </p>
-      </div>
+        </span>
+      </p>
     <?php endif ?>
   </div>
 
