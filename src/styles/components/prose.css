@@ -10,6 +10,10 @@
     display: flow-root;
     counter-reset: figure;
 
+    & :where(a):not(:where(.not-prose, .not-prose *)):hover {
+      color: var(--un-color-link);
+    }
+
     & :where(h1):not(:where(.not-prose, .not-prose *)) {
       font-size: var(--un-text-3xl);
       @media (--md) {
