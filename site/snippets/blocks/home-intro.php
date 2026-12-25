@@ -2,6 +2,15 @@
 
 /** @var \Kirby\Cms\Block $block */
 
+$text = preg_replace_callback(
+  '~<a href="https://(?:www\.)?(finanzfluss\.de|kirby\.tools)(?=[/"?#])[^>]*>~',
+  fn ($match) => $match[0] . trim(icon(
+    $match[1] === 'kirby.tools' ? 'kirby-tools.svg' : 'finanzfluss.svg',
+    'inline-block mr-[0.4em] align-[-0.25em]'
+  )),
+  $block->text()->permalinksToUrls()->value() ?? ''
+);
+
 ?>
 <div class="relative px-gutter pt-5xl md:pt-8xl">
   <div class="prose" style="--un-decoration-color: transparent; --un-prose-links: var(--un-color-link);">
@@ -30,8 +39,8 @@
     </h1>
 
     <?php if ($block->text()->isNotEmpty()): ?>
-      <div class="max-w-prose text-contrast-medium">
-        <?= $block->text()->permalinksToUrls() ?>
+      <div class="max-w-prose text-pretty text-contrast-medium [&_a:has(svg)]:whitespace-nowrap">
+        <?= $text ?>
       </div>
     <?php endif ?>
 
