@@ -23,11 +23,9 @@
 <div class="pb-8xl space-y-section">
   <?php foreach ($page->chapters() as $title => $photosByYear): ?>
     <section>
-      <div class="dot-field px-gutter">
-        <h2 class="title -ml-gutter pl-gutter pr-xl pt-sm pb-lg w-fit text-2xl tabular-nums bg-theme-background md:-ml-sm md:pl-sm">
-          <?= $title ?>
-        </h2>
-      </div>
+      <h2 class="title leader px-gutter pb-lg text-2xl tabular-nums">
+        <?= $title ?>
+      </h2>
 
       <?php snippet('components/photo-rows', ['photosByYear' => $photosByYear]) ?>
     </section>

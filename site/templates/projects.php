@@ -27,21 +27,19 @@
   <?php foreach ($children = $page->children()->listed() as $project): ?>
     <?php /** @var \ProjectPage $project */ ?>
     <div>
-      <div class="dot-field px-gutter">
-        <div class="-ml-gutter pl-gutter pr-xl pt-sm pb-lg w-fit max-w-[calc(100%+var(--un-content-gutter))] bg-theme-background md:-ml-sm md:pl-sm md:max-w-full">
-          <h2 class="title text-2xl">
-            <a
-              href="<?= $project->url() ?>"
-              class="link-default">
-              <span class="absolute inset-0" aria-hidden="true"></span>
-              <?= $project->title()->escape() ?>
-            </a>
-          </h2>
+      <div class="relative px-gutter pb-lg">
+        <h2 class="title text-2xl">
+          <a
+            href="<?= $project->url() ?>"
+            class="link-default">
+            <span class="absolute inset-0" aria-hidden="true"></span>
+            <?= $project->title()->escape() ?>
+          </a>
+        </h2>
 
-          <p class="subtext text-contrast-medium">
-            <?= $project->subtitle()->escape() ?>
-          </p>
-        </div>
+        <p class="subtext leader text-contrast-medium">
+          <?= $project->subtitle()->escape() ?>
+        </p>
       </div>
 
       <?php snippet('components/carousel', [
