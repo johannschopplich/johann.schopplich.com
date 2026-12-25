@@ -12,7 +12,7 @@ $details = implode(
     function ($detail) {
       $parts = [];
       if ($detail->text()->isNotEmpty()) {
-        $parts[] = $detail->text()->value();
+        $parts[] = $detail->text()->permalinksToUrls()->value();
       }
       if ($file = $detail->file()->toFile()) {
         $parts[] = '[' . $file->filename() . '](' . $file->url() . ')';

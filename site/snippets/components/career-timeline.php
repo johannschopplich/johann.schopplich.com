@@ -96,7 +96,7 @@ $barClass = fn (array $stage) => match (true) {
         <div class="mt-lg pl-$label-w">
           <?php if ($entry->summary()->isNotEmpty()): ?>
             <div class="prose max-w-prose text-sm">
-              <p><?= $entry->summary() ?></p>
+              <p><?= $entry->summary()->permalinksToUrls() ?></p>
             </div>
           <?php endif ?>
 

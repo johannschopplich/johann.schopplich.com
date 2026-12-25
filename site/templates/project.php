@@ -36,7 +36,7 @@ $details = $page->details()->toStructure();
               <dt class="caption text-contrast-medium"><?= $detail->label()->escape() ?></dt>
               <dd class="prose text-sm">
                 <?php if ($detail->text()->isNotEmpty()): ?>
-                  <?= $detail->text() ?>
+                  <?= $detail->text()->permalinksToUrls() ?>
                 <?php endif ?>
                 <?php if ($file = $detail->file()->toFile()): ?>
                   <a href="<?= $file->url() ?>" target="_blank" rel="noopener"><?= $file->filename() ?></a>
