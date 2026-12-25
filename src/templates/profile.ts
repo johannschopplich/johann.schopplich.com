@@ -4,8 +4,6 @@ import { downloadFile, isBelow, useAlpine } from '../utils'
 const DRAW_COLOR = '#fff'
 const EXPORT_COLOR = '#000'
 
-type KeyboardAction = (drauu: Drauu) => void
-
 const KEYBOARD_MODES: Record<string, DrawingMode> = {
   KeyL: 'line',
   KeyD: 'draw',
@@ -14,11 +12,7 @@ const KEYBOARD_MODES: Record<string, DrawingMode> = {
   KeyE: 'ellipse',
 }
 
-const KEYBOARD_ACTIONS: Record<string, KeyboardAction> = {
-  KeyC: (drauu) => drauu.clear(),
-  Equal: (drauu) => (drauu.brush.size += 0.5),
-  Minus: (drauu) => (drauu.brush.size -= 0.5),
-}
+const BRUSH_SIZE_STEPS: Record<string, number> = { Equal: 1, Minus: -1 }
 
 export default function () {
   if (isBelow('md')) return
@@ -111,7 +105,13 @@ export default function () {
         const mode = KEYBOARD_MODES[event.code]
         if (mode) this.setMode(mode)
 
-        KEYBOARD_ACTIONS[event.code]?.(this.drauu as Drauu)
+        const step = BRUSH_SIZE_STEPS[event.code]
+        if (step) {
+          this.brushSize = Math.min(Math.max(this.brushSize + step, 1), 9)
+          this.updateBrushSize()
+        }
+
+        if (event.code === 'KeyC') this.clear()
       })
     },
   }))
