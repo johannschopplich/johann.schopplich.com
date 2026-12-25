@@ -6,12 +6,15 @@ const EXPORT_COLOR = '#000'
 
 type KeyboardAction = (drauu: Drauu) => void
 
+const KEYBOARD_MODES: Record<string, DrawingMode> = {
+  KeyL: 'line',
+  KeyD: 'draw',
+  KeyS: 'stylus',
+  KeyR: 'rectangle',
+  KeyE: 'ellipse',
+}
+
 const KEYBOARD_ACTIONS: Record<string, KeyboardAction> = {
-  KeyL: (drauu) => (drauu.mode = 'line'),
-  KeyD: (drauu) => (drauu.mode = 'draw'),
-  KeyS: (drauu) => (drauu.mode = 'stylus'),
-  KeyR: (drauu) => (drauu.mode = 'rectangle'),
-  KeyE: (drauu) => (drauu.mode = 'ellipse'),
   KeyC: (drauu) => drauu.clear(),
   Equal: (drauu) => (drauu.brush.size += 0.5),
   Minus: (drauu) => (drauu.brush.size -= 0.5),
@@ -86,8 +89,13 @@ export default function () {
     },
 
     registerKeyboardShortcuts() {
+      const drawingArea = this.$root.parentElement!
+
       window.addEventListener('keydown', (event) => {
         if (!this.drauu) return
+
+        // Elsewhere on the page, the keys belong to the browser and to assistive tools.
+        if (!drawingArea.matches(':hover, :focus-within')) return
 
         if (event.code === 'KeyZ' && (event.ctrlKey || event.metaKey)) {
           if (event.shiftKey) {
@@ -99,6 +107,9 @@ export default function () {
         }
 
         if (event.shiftKey || event.ctrlKey || event.metaKey || event.altKey) return
+
+        const mode = KEYBOARD_MODES[event.code]
+        if (mode) this.setMode(mode)
 
         KEYBOARD_ACTIONS[event.code]?.(this.drauu as Drauu)
       })
