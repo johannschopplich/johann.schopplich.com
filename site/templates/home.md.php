@@ -17,7 +17,7 @@ foreach ($page->sections()->toBlocks() as $block) {
   }
 
   if ($block->type() === 'home-packages' && ($packages = $block->packageStats()) !== []) {
-    $parts[] = '## Packages';
+    $parts[] = '## ' . t('packages');
 
     foreach ($packages as $package) {
       $parts[] = implode("\n", [
@@ -31,7 +31,7 @@ foreach ($page->sections()->toBlocks() as $block) {
   }
 
   if ($block->type() === 'home-projects' && ($projects = $block->projects()->toListedPages())->isNotEmpty()) {
-    $parts[] = '## Selected Work';
+    $parts[] = '## ' . t('projects.selected');
     $parts[] = implode("\n", $projects->values(
       fn ($project) => '- [' . $project->title()->value() . '](' . $project->markdownUrl() . ') – ' . $project->subtitle()->value()
     ));

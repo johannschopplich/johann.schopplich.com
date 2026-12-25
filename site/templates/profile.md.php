@@ -12,7 +12,7 @@ $parts = [
   snippet('llm/frontmatter', [], true),
   '# ' . $page->title()->value(),
   snippet('llm/blocks', ['blocks' => $page->bio()->toBlocks()], true),
-  '## Career',
+  '## ' . t('cv.career'),
 ];
 
 foreach ($page->career()->toStructure() as $entry) {

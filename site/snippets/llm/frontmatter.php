@@ -6,7 +6,7 @@ use Kirby\Data\Json;
 /** @var array|null $fields Additional key-value pairs to merge */
 
 $frontmatter = [
-  'title' => $page->title()->value(),
+  'title' => $page->customTitle()->or($page->title())->value(),
   'url' => $page->url(),
   ...($page->description()->isNotEmpty() ? ['description' => $page->description()->value()] : []),
   ...($fields ?? [])
