@@ -10,7 +10,7 @@
         id="<?= $year ?>"
         class="relative scroll-mt-[var(--un-header-height,3.2rem)] border-t border-solid border-contrast-low dark:border-contrast-lower lg:grid lg:grid-cols-[12rem_minmax(0,1fr)]"
       >
-        <span class="cross absolute top-0 left-[12rem] z-1 max-lg:hidden" aria-hidden="true"></span>
+        <span class="cross absolute top-0 left-[calc(12rem_+_1px)] z-1 max-lg:hidden" aria-hidden="true"></span>
 
         <?php // Below `lg`, the year covers the line of the row that follows it. ?>
         <div class="pt-xl max-lg:relative max-lg:z-1 max-lg:bg-theme-background">

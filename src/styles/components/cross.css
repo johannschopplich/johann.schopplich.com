@@ -1,21 +1,20 @@
 @layer components {
+  /* As thin as the 1px border it sits on, so it stays centered. */
   .cross {
     position: relative;
 
     &::after {
-      --_cross-thickness: 1.5px;
       content: '';
       position: absolute;
-      top: 0;
-      left: 0;
+      top: -6px;
+      left: -6px;
       width: 11px;
       height: 11px;
       background:
+        linear-gradient(var(--un-color-primary-accent), var(--un-color-primary-accent)) center / 1px
+          100% no-repeat,
         linear-gradient(var(--un-color-primary-accent), var(--un-color-primary-accent)) center /
-          var(--_cross-thickness) 100% no-repeat,
-        linear-gradient(var(--un-color-primary-accent), var(--un-color-primary-accent)) center /
-          100% var(--_cross-thickness) no-repeat;
-      transform: translate(-50%, -50%);
+          100% 1px no-repeat;
     }
   }
 }
