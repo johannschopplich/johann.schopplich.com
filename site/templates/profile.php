@@ -75,7 +75,8 @@
       <?php snippet('components/section-head', [
         'title' => t('cv.career'),
         'url' => page('chronicle')?->url(),
-        'label' => page('chronicle')?->title()->escape()
+        'label' => page('chronicle')?->title()->escape(),
+        'class' => 'mb-3xl'
       ]) ?>
 
       <div class="px-gutter">

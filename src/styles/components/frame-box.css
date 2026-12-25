@@ -3,7 +3,6 @@
   .frame-box {
     --_inset: 0.5rem;
     --_padding: calc(var(--un-content-gutter) - var(--_inset) - 1px);
-    --un-tile-gutter: min(var(--spacing-xl), var(--_padding));
     position: relative;
     margin-inline: var(--_inset);
     padding-inline: var(--_padding);
@@ -11,21 +10,6 @@
 
     @media (--md) {
       --_inset: max(0.75rem, calc(var(--un-content-gutter) - var(--spacing-3xl)));
-    }
-
-    & > .frame-box-title {
-      position: absolute;
-      inset-inline: calc(var(--_padding) - 0.5rem);
-      top: 0;
-      transform: translateY(-50%);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-
-      & > * {
-        padding: 0.25rem 0.5rem;
-        background-color: var(--un-color-background);
-      }
     }
   }
 }

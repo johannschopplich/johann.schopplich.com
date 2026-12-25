@@ -16,7 +16,8 @@ $query = $photography
 <?php snippet('components/section-head', [
   'title' => $photography->title()->escape(),
   'url' => $photography->url(),
-  'label' => t('photography.all')
+  'label' => t('photography.all'),
+  'class' => 'mb-lg'
 ]) ?>
 
 <?php snippet('components/carousel', ['query' => $query], slots: true) ?>

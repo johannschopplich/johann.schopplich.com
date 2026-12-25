@@ -1,16 +1,14 @@
 <?php
 
-/** @var string $title */
+/** @var string|\Kirby\Content\Field $title */
 /** @var string|null $url */
 /** @var string|\Kirby\Content\Field|null $label */
-/** @var bool|null $isFramed Sets the head into the top border of a `frame-box` */
 /** @var bool|null $isExternal */
-
-$isFramed ??= false;
+/** @var string|null $class */
 
 ?>
-<div class="<?= $isFramed ? 'frame-box-title' : 'flex gap-xl justify-between items-baseline px-gutter mb-3xl' ?>">
-  <h2 class="section-title">
+<div class="flex gap-3 items-center px-gutter <?= $class ?? '' ?>">
+  <h2 class="section-title leader flex-1">
     <?= $title ?>
   </h2>
 
@@ -18,7 +16,7 @@ $isFramed ??= false;
     <a <?= attr([
       'href' => $url,
       'target' => ($isExternal ?? false) ? '_blank' : null,
-      'class' => 'action-link link-default' . ($isFramed ? ' m-0 px-2 py-1' : '')
+      'class' => 'action-link link-default'
     ]) ?>>
       <span class="sm:hidden"><?= t('generic.more') ?><span class="sr-only">: <?= $label ?></span></span>
       <span class="hidden sm:inline"><?= $label ?></span>
