@@ -27,7 +27,7 @@ $isFeed = isFeed();
       >
 
       <?php if ($image->caption()->isNotEmpty()): ?>
-        <figcaption class="content prose py-2 text-xs/dense font-500 text-center">
+        <figcaption class="prose py-2 text-xs/dense font-500 text-center">
           <?= $image->caption() ?>
         </figcaption>
       <?php endif ?>
