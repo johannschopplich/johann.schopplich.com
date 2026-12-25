@@ -45,12 +45,7 @@ export class MasonryGrid extends HTMLElement {
   }
 
   /**
-   * Packs items into columns by LPT (Longest Processing Time) bin packing:
-   * sorts them by descending height, then greedily assigns each to the
-   * shortest column. This is mathematically proven to produce the best
-   * greedy approximation for multi-way number partitioning and ensures tall
-   * items (e.g. portrait images) are spread evenly across columns before
-   * shorter items fill gaps.
+   * Assigns items to columns by LPT (Longest Processing Time).
    *
    * Within each column, items are re-sorted by their original DOM index to
    * preserve the intended visual ordering. Columns can differ in item count, so
