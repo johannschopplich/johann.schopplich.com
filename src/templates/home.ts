@@ -17,12 +17,14 @@ const WAVE_FRAMES: [frame: number, durationMs: number][] = [
 const INTRO_DELAY_MS = 750
 
 export default function () {
-  const link = document.querySelector<HTMLElement>('[data-wave]')
-  const figure = link?.querySelector<SVGGElement>('svg g')
-  if (!link || !figure) return
+  // The page holds the figure twice, and the screen width decides which one shows.
+  for (const wrapper of document.querySelectorAll<HTMLElement>('[data-wave]')) {
+    const figure = wrapper.querySelector<SVGGElement>('svg g')
+    if (!figure) continue
 
-  wave(figure, INTRO_DELAY_MS)
-  link.addEventListener('pointerenter', () => wave(figure))
+    wave(figure, INTRO_DELAY_MS)
+    wrapper.addEventListener('pointerenter', () => wave(figure))
+  }
 }
 
 function wave(figure: SVGGElement, delay = 0) {
