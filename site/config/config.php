@@ -80,16 +80,11 @@ return [
                 'templates' => [
                     'error',
                     'linktree',
-                    'uploads',
                     'voices',
                     'voice'
                 ]
             ]
         ]
-    ],
-
-    'johannschopplich.thumb-router' => [
-        'allowedPages' => ['uploads']
     ],
 
     'johannschopplich.copilot' => [
