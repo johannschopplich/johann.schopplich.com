@@ -11,23 +11,8 @@ $text = preg_replace_callback(
 ?>
 <div class="relative px-gutter pt-5xl md:pt-8xl">
   <div class="prose" style="--un-decoration-color: transparent; --un-prose-links: var(--un-color-link);">
-    <h1 class="headline" style="--un-decoration-offset: max(2px, 0.1em);">
-      <?php
-      $words = explode(' ', $block->heading());
-      $lastWord = array_pop($words);
-      ?>
-      <?= implode(' ', $words) ?>
-      <span class="whitespace-nowrap">
-        <?= $lastWord ?>
-        <?php /* The figure's last two columns are room for its waving hand. */ ?>
-        <a
-          href="<?= page('about')->url() ?>"
-          class="icon-inline [--figure-h:round(0.825em,4.5px)] mr-[calc(var(--figure-h)_*_-2_/_9)] h-$figure-h"
-        >
-          <?= icon('johann.svg') ?>
-          <span class="sr-only"><?= page('about')->title()->escape() ?></span>
-        </a>
-      </span>
+    <h1 class="headline">
+      <?= $block->heading() ?>
     </h1>
 
     <?php if ($block->text()->isNotEmpty()): ?>
@@ -46,4 +31,14 @@ $text = preg_replace_callback(
       </div>
     <?php endif ?>
   </div>
+
+  <?php /* The figure stands on the line of the section head that follows: the type of a section title makes `0.5lh` half the height of that head. Its right margin clears the link in the head, which shows its long label from `sm`. */ ?>
+  <a
+    href="<?= page('about')->url() ?>"
+    class="icon-inline section-title [--figure-h:round(down,var(--un-section-gap),9px)] absolute right-$un-content-gutter -bottom-$un-section-gap mr-[5rem] -mb-[0.5lh] h-$figure-h sm:mr-[11rem]"
+    data-wave
+  >
+    <?= icon('johann.svg') ?>
+    <span class="sr-only"><?= page('about')->title()->escape() ?></span>
+  </a>
 </div>

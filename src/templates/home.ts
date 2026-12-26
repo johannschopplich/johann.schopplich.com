@@ -17,13 +17,18 @@ const WAVE_FRAMES: [frame: number, durationMs: number][] = [
 const INTRO_DELAY_MS = 750
 
 export default function () {
-  if (prefersReducedMotion.matches) return
+  const link = document.querySelector<HTMLElement>('[data-wave]')
+  const figure = link?.querySelector<SVGGElement>('svg g')
+  if (!link || !figure) return
 
-  const figure = document.querySelector<SVGGElement>('h1.headline a svg g')
-  if (figure) setTimeout(wave, INTRO_DELAY_MS, figure)
+  wave(figure, INTRO_DELAY_MS)
+  link.addEventListener('pointerenter', () => wave(figure))
 }
 
-function wave(figure: SVGGElement) {
+function wave(figure: SVGGElement, delay = 0) {
+  // An animation that still waits out its delay counts as running.
+  if (prefersReducedMotion.matches || figure.getAnimations().length > 0) return
+
   const duration = WAVE_FRAMES.reduce((sum, [, durationMs]) => sum + durationMs, 0)
   let elapsed = 0
 
@@ -33,5 +38,5 @@ function wave(figure: SVGGElement) {
     return { transform: `translateX(${-frame * 100}%)`, offset, easing: 'step-end' }
   })
 
-  figure.animate([...keyframes, { transform: 'none' }], { duration })
+  figure.animate([...keyframes, { transform: 'none' }], { duration, delay })
 }
