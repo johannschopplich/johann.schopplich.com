@@ -132,6 +132,9 @@ export default defineConfig<Theme>({
       // As thin as the 1px border it sits on, so it stays centered.
       cross:
         'relative after:content-empty after:absolute after:top-[-6px] after:left-[-6px] after:size-[11px] after:[background:linear-gradient(var(--un-color-primary-accent)_0_0)_center/1px_100%_no-repeat,linear-gradient(var(--un-color-primary-accent)_0_0)_center/100%_1px_no-repeat]',
+      // The halo keeps the dots off the letters.
+      'dot-field':
+        '[--halo:var(--un-color-background)] relative isolate [text-shadow:0_0_3px_var(--halo),0_0_3px_var(--halo),0_0_5px_var(--halo),0_0_5px_var(--halo),0_0_8px_var(--halo),0_0_8px_var(--halo)] before:content-empty before:absolute before:inset-0 before:-z-1 before:bg-contrast-soft before:[mask:var(--un-dots)_0_0/7px_7px] before:opacity-60',
       leader:
         'flex gap-3 items-center after:content-empty after:flex-1 after:border-b after:border-theme-border',
       'tile-grid':
