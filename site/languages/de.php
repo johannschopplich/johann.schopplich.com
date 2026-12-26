@@ -19,7 +19,7 @@ return [
         'generic.contact' => 'Sag Hallo',
         'articles.allBy' => 'Alle Artikel von',
         'articles.all' => 'Alle Artikel',
-        'articles.popular' => 'Artikel, die mir wichtig sind',
+        'articles.popular' => 'Mir wichtig',
         'article.publishedAt' => 'vom',
         'projects.all' => 'Alle Projekte',
         'project.more' => 'Mehr zum Projekt',
