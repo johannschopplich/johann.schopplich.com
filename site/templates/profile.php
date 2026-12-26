@@ -72,12 +72,7 @@
 <div class="pb-8xl">
   <?php if (($entries = $page->career()->toStructure())->isNotEmpty()): ?>
     <section>
-      <?php snippet('components/section-head', [
-        'title' => t('cv.career'),
-        'url' => page('chronicle')?->url(),
-        'label' => page('chronicle')?->title()->escape(),
-        'class' => 'mb-3xl'
-      ]) ?>
+      <h2 class="sr-only"><?= t('cv.career') ?></h2>
 
       <div class="px-gutter">
         <?php snippet('components/career-timeline', ['entries' => $entries]) ?>
