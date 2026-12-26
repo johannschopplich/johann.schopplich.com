@@ -55,7 +55,7 @@ if ($photos) {
       </a>
     <?php else: ?>
       <h3 class="card-title mb-1">
-        <a href="<?= $url ?>" class="link-default hyphenate">
+        <a href="<?= $url ?>" class="link-default">
           <span class="absolute inset-0" aria-hidden="true"></span>
           <?= $title ?>
         </a>

@@ -22,7 +22,7 @@
       <h3 class="card-title">
         <a
           href="<?= $project->url() ?>"
-          class="link-default hyphenate">
+          class="link-default">
           <span class="absolute inset-0" aria-hidden="true"></span>
           <?= $project->title()->escape() ?>
         </a>

@@ -27,7 +27,7 @@ if ($query->isEmpty()) {
         <h3 class="card-title mb-1">
           <a
             href="<?= $article->url() ?>"
-            class="link-default hyphenate">
+            class="link-default">
             <span class="absolute inset-0" aria-hidden="true"></span>
             <?= $article->title()->escape() ?>
           </a>
