@@ -28,14 +28,14 @@ $yearLines = 'background-image: repeating-linear-gradient(to right, var(--un-col
 $barClass = fn (array $stage) => match (true) {
   $stage['isCurrent'] => 'bg-primary-accent',
   // The last entry is the degree.
-  $stage['entry']->isLast() => 'bg-theme-background bg-[image:repeating-linear-gradient(-45deg,var(--un-color-contrast-soft)_0_1px,transparent_1px_6px)] border-1 border-solid border-contrast-medium',
-  default => 'bg-contrast-lower border-1 border-solid border-current'
+  $stage['entry']->isLast() => 'bg-theme-background bg-[image:repeating-linear-gradient(-45deg,var(--un-color-contrast-soft)_0_1px,transparent_1px_6px)] border-1 border-contrast-medium',
+  default => 'bg-contrast-lower border-1 border-current'
 };
 
 ?>
 <div class="[--label-w:0px] lg:[--label-w:17rem]">
   <div
-    class="sticky top-[calc(var(--un-header-height,3.2rem)_-_1px)] z-10 flex py-xs pl-$label-w bg-theme-background border-b border-solid border-theme-border"
+    class="sticky top-[calc(var(--un-header-height,3.2rem)_-_1px)] z-10 flex py-xs pl-$label-w bg-theme-background border-b border-theme-border"
     aria-hidden="true"
   >
     <?php foreach (range($axisStart, $axisEnd - 1) as $year): ?>
@@ -56,10 +56,10 @@ $barClass = fn (array $stage) => match (true) {
       // A long role breaks after a comma.
       $roleParts = $entry->role()->escape()->split();
       ?>
-      <li class="pt-xl max-lg:not-first:pt-0 lg:border-solid lg:border-theme-border lg:not-first:border-t">
+      <li class="pt-xl max-lg:not-first:pt-0 lg:border-theme-border lg:not-first:border-t">
         <div class="relative lg:grid lg:grid-cols-[var(--label-w)_1fr] lg:items-start">
           <?php // The year lines end below the bar, and the label covers them below `lg`. The first entry's hang from the axis. A later entry's hang from the line that opens it on `lg`, and from a line at the height of the employer below `lg`. ?>
-          <div class="absolute left-$label-w right-0 -top-$spacing-xl bottom-4 <?php e(!$entry->isFirst(), 'max-lg:top-[0.5lh] max-lg:text-lg max-lg:border-t max-lg:border-solid max-lg:border-theme-border') ?> lg:bottom-auto lg:h-[calc(var(--spacing-xl)_+_1.625rem)]" style="<?= $yearLines ?>" aria-hidden="true"></div>
+          <div class="absolute left-$label-w right-0 -top-$spacing-xl bottom-4 <?php e(!$entry->isFirst(), 'max-lg:top-[0.5lh] max-lg:text-lg max-lg:border-t max-lg:border-theme-border') ?> lg:bottom-auto lg:h-[calc(var(--spacing-xl)_+_1.625rem)]" style="<?= $yearLines ?>" aria-hidden="true"></div>
 
           <div class="relative max-lg:mb-xs lg:pr-lg">
             <h3 class="title text-lg">
@@ -109,7 +109,7 @@ $barClass = fn (array $stage) => match (true) {
           <?php endif ?>
 
           <?php if (($facts = $entry->facts()->toStructure())->isNotEmpty()): ?>
-            <div class="overflow-hidden mt-lg border-y border-solid border-theme-border">
+            <div class="overflow-hidden mt-lg border-y border-theme-border">
               <div class="tile-grid grid-cols-2 xl:grid-cols-4">
                 <?php foreach ($facts as $fact): ?>
                   <div class="tile">

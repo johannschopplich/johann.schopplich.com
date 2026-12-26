@@ -67,7 +67,7 @@ https://github.com/johannschopplich/johann.schopplich.com
   <header class="
     sticky -top-px z-20 pt-px
     bg-theme-background/75 bg-[image:radial-gradient(rgba(255,255,255,0)_1px,_var(--un-color-background)_1px)] bg-[length:3px_3px]
-    border-b border-b-transparent border-solid transition-border-color backdrop-blur-[8px]
+    border-b border-b-transparent transition-border-color backdrop-blur-[8px]
     [&.is-pinned]:border-theme-border
   ">
     <div class="px-gutter py-xs">

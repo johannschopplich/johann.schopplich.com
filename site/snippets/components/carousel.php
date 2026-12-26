@@ -65,9 +65,9 @@ $cellHeight = match ($height ?? null) {
           style="--cell-bg: <?= $cellBg ?>; --cell-border: <?= $cellBorder ?>"
         >
           <?php if ($mockup === 'desktop'): ?>
-            <div class="self-stretch flex items-center gap-1 px-1.5 h-4 border-x border-t border-solid border-$cell-border rounded-t-lg">
+            <div class="self-stretch flex items-center gap-1 px-1.5 h-4 border-x border-t border-$cell-border rounded-t-lg">
               <?php foreach (range(1, 3) as $i): ?>
-                <div class="h-1.5 w-1.5 border border-solid border-$cell-border rounded-full"></div>
+                <div class="h-1.5 w-1.5 border border-$cell-border rounded-full"></div>
               <?php endforeach ?>
             </div>
           <?php endif ?>
@@ -83,7 +83,7 @@ $cellHeight = match ($height ?? null) {
               // `--max-ar` is how wide the mockup may grow relative to its own
               // height – uncapped, a flat screenshot turns into a slab – and
               // below `md` the cell runs full width, so its `p-lg` counts.
-              'desktop' => 'w-auto h-[min(calc((100%-1rem)*min(1,var(--max-ar)/var(--ar))),calc((100vw-2.25rem)/var(--ar)))] border border-solid border-$cell-border rounded-b-lg',
+              'desktop' => 'w-auto h-[min(calc((100%-1rem)*min(1,var(--max-ar)/var(--ar))),calc((100vw-2.25rem)/var(--ar)))] border border-$cell-border rounded-b-lg',
               default => 'w-auto h-[min(calc(100vw/var(--ar)),var(--cell-h))]'
             } ?>"
             data-thumbhash="<?= $image->thumbhash() ?>"

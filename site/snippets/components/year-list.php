@@ -5,11 +5,11 @@
 ?>
 <div class="px-gutter">
   <?php // A flex gap skips a year that the kind filter hides. ?>
-  <div class="max-lg:flex max-lg:flex-col max-lg:gap-5xl lg:border-b lg:border-solid lg:border-theme-border">
+  <div class="max-lg:flex max-lg:flex-col max-lg:gap-5xl lg:border-b lg:border-theme-border">
     <?php foreach ($rowsByYear as $year => $rows): ?>
       <section
         id="<?= $year ?>"
-        class="relative max-lg:scroll-mt-xl lg:grid lg:grid-cols-[12rem_minmax(0,1fr)] lg:border-t lg:border-solid lg:border-theme-border"
+        class="relative max-lg:scroll-mt-xl lg:grid lg:grid-cols-[12rem_minmax(0,1fr)] lg:border-t lg:border-theme-border"
       >
         <?php // Below `lg`, the year covers the line of the row that follows it. ?>
         <div class="max-lg:relative max-lg:z-1 max-lg:bg-theme-background lg:pt-xl">
@@ -18,7 +18,7 @@
           </h2>
         </div>
 
-        <div class="relative lg:cross lg:border-l lg:border-solid lg:border-theme-border">
+        <div class="relative lg:cross lg:border-l lg:border-theme-border">
           <?php foreach ($rows as $row): ?>
             <?php snippet('components/year-row', $row) ?>
           <?php endforeach ?>

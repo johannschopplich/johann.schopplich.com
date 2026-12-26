@@ -4,7 +4,7 @@
 /** @var \Kirby\Cms\Site $site */
 /** @var \Kirby\Cms\Page $page */
 
-$toolClass = 'grid place-items-center size-8 hover:bg-contrast-lowest focus:bg-contrast-lowest aria-[pressed=true]:border aria-[pressed=true]:border-solid aria-[pressed=true]:border-theme-border';
+$toolClass = 'grid place-items-center size-8 hover:bg-contrast-lowest focus:bg-contrast-lowest aria-[pressed=true]:border aria-[pressed=true]:border-theme-border';
 
 ?>
 

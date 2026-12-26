@@ -130,10 +130,10 @@ export default defineConfig<Theme>({
       cross:
         'relative after:content-empty after:absolute after:top-[-6px] after:left-[-6px] after:size-[11px] after:[background:linear-gradient(var(--un-color-primary-accent)_0_0)_center/1px_100%_no-repeat,linear-gradient(var(--un-color-primary-accent)_0_0)_center/100%_1px_no-repeat]',
       leader:
-        'flex gap-3 items-center after:content-empty after:flex-1 after:border-b after:border-solid after:border-theme-border',
+        'flex gap-3 items-center after:content-empty after:flex-1 after:border-b after:border-theme-border',
       'tile-grid':
         'relative grid -mx-$un-tile-gutter before:content-empty before:absolute before:inset-y-0 before:right-0 before:z-1 before:w-[1px] before:bg-theme-background after:content-empty after:absolute after:inset-x-0 after:bottom-0 after:h-[1px] after:bg-theme-background',
-      tile: 'relative px-$un-tile-gutter py-xl before:content-empty before:absolute before:inset-x-$un-tile-gutter before:bottom-0 before:border-b before:border-solid before:border-theme-border after:content-empty after:absolute after:inset-y-5 after:right-0 after:border-r after:border-solid after:border-theme-border',
+      tile: 'relative px-$un-tile-gutter py-xl before:content-empty before:absolute before:inset-x-$un-tile-gutter before:bottom-0 before:border-b before:border-theme-border after:content-empty after:absolute after:inset-y-5 after:right-0 after:border-r after:border-theme-border',
 
       // The `group` is the link itself or the box around it.
       'reveal-on-hover':

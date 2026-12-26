@@ -11,7 +11,7 @@
 
 <div class="pt-5xl pb-8xl md:pt-8xl">
 
-  <div class="overflow-x-clip px-gutter border-b border-solid border-theme-border">
+  <div class="overflow-x-clip px-gutter border-b border-theme-border">
     <?= icon('page-on-legs.svg', 'runaway block -ml-[24px] w-auto h-[88px] md:-ml-[30px] md:h-[110px]') ?>
   </div>
 

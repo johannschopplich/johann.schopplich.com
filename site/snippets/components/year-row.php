@@ -27,7 +27,7 @@ if ($photos) {
   <?= attr(['data-kind' => $kind ?? null]) ?>
   class="
     relative -mx-gutter px-gutter py-xl
-    before:content-empty before:absolute before:-top-px before:inset-x-$un-content-gutter before:border-t before:border-solid before:border-theme-border
+    before:content-empty before:absolute before:-top-px before:inset-x-$un-content-gutter before:border-t before:border-theme-border
     hover:bg-contrast-lowest
     <?php e($image, 'md:grid md:grid-cols-[minmax(0,1fr)_auto] md:gap-x-2xl md:items-center') ?>
     lg:ml-0 lg:-mr-$un-tile-gutter lg:pl-3xl lg:pr-$un-tile-gutter lg:before:left-$spacing-3xl lg:before:right-$un-tile-gutter

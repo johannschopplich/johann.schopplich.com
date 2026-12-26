@@ -28,8 +28,8 @@ $details = $page->details()->toStructure();
 
 <div class="px-gutter pb-8xl">
   <?php if ($details->isNotEmpty()): ?>
-    <div class="border-t border-solid border-theme-border lg:grid lg:grid-cols-[minmax(0,calc(var(--container-prose)_+_var(--spacing-3xl)))_minmax(15rem,1fr)]">
-      <aside class="py-xl max-lg:border-b max-lg:border-solid max-lg:border-theme-border lg:sticky lg:top-[var(--un-header-height,3.2rem)] lg:self-start lg:order-2 lg:pl-3xl">
+    <div class="border-t border-theme-border lg:grid lg:grid-cols-[minmax(0,calc(var(--container-prose)_+_var(--spacing-3xl)))_minmax(15rem,1fr)]">
+      <aside class="py-xl max-lg:border-b max-lg:border-theme-border lg:sticky lg:top-[var(--un-header-height,3.2rem)] lg:self-start lg:order-2 lg:pl-3xl">
         <dl class="flex flex-col gap-3 m-0">
           <?php foreach ($details as $detail): ?>
             <div>
@@ -47,7 +47,7 @@ $details = $page->details()->toStructure();
         </dl>
       </aside>
 
-      <div class="relative pt-xl pb-5xl lg:cross lg:pr-3xl lg:border-r lg:border-solid lg:border-theme-border lg:after:left-auto lg:after:right-[-6px]">
+      <div class="relative pt-xl pb-5xl lg:cross lg:pr-3xl lg:border-r lg:border-theme-border lg:after:left-auto lg:after:right-[-6px]">
         <div class="prose is-contained max-lg:max-w-prose">
           <?= $page->text()->toBlocks() ?>
         </div>
@@ -59,7 +59,7 @@ $details = $page->details()->toStructure();
     </div>
   <?php endif ?>
 
-  <div class="pt-lg border-t border-solid border-theme-border">
+  <div class="pt-lg border-t border-theme-border">
     <a href="<?= $page->parent()->url() ?>" class="action-link link-default">
       <span class="i-tabler-arrow-left mr-1" aria-hidden="true"></span>
       <span><?= t('projects.all') ?></span>
