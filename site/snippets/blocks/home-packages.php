@@ -12,7 +12,7 @@ if ($packages === []) {
 <?php snippet('components/section-head', [
   'title' => t('packages'),
   'url' => 'https://github.com/johannschopplich',
-  'label' => t('packages.more'),
+  'label' => t('packages.all'),
   'isExternal' => true
 ]) ?>
 

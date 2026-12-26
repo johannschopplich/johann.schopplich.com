@@ -25,7 +25,7 @@ return [
         'project.more' => 'More About the Project',
         'photography.all' => 'All Photos',
         'packages' => 'Open Source',
-        'packages.more' => 'All Packages',
+        'packages.all' => 'All Packages',
         'packages.downloads' => 'Downloads / month',
         'cv.career' => 'Career',
         'cv.present' => 'present',

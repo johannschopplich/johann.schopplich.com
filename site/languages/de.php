@@ -25,7 +25,7 @@ return [
         'project.more' => 'Mehr zum Projekt',
         'photography.all' => 'Alle Fotos',
         'packages' => 'Open Source',
-        'packages.more' => 'Alle Packages',
+        'packages.all' => 'Alle Packages',
         'packages.downloads' => 'Downloads / Monat',
         'cv.career' => 'Werdegang',
         'cv.present' => 'heute',
