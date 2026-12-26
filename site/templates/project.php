@@ -47,9 +47,7 @@ $details = $page->details()->toStructure();
         </dl>
       </aside>
 
-      <div class="relative pt-xl pb-5xl lg:pr-3xl lg:border-r lg:border-solid lg:border-theme-border">
-        <span class="cross absolute top-0 -right-px max-lg:hidden" aria-hidden="true"></span>
-
+      <div class="relative pt-xl pb-5xl lg:cross lg:pr-3xl lg:border-r lg:border-solid lg:border-theme-border lg:after:left-auto lg:after:right-[-6px]">
         <div class="prose is-contained max-lg:max-w-prose">
           <?= $page->text()->toBlocks() ?>
         </div>

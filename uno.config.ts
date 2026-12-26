@@ -130,6 +130,9 @@ export default defineConfig<Theme>({
         'underline decoration-size-$un-decoration-thickness underline-offset-$un-decoration-offset decoration-current',
 
       'section-divider': 'h-section',
+      // As thin as the 1px border it sits on, so it stays centered.
+      cross:
+        'relative after:content-empty after:absolute after:top-[-6px] after:left-[-6px] after:size-[11px] after:[background:linear-gradient(var(--un-color-primary-accent)_0_0)_center/1px_100%_no-repeat,linear-gradient(var(--un-color-primary-accent)_0_0)_center/100%_1px_no-repeat]',
       leader:
         'flex gap-3 items-center after:content-empty after:flex-1 after:border-b after:border-solid after:border-theme-border',
       'tile-grid':

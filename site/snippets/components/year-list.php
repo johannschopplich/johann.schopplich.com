@@ -18,9 +18,7 @@
           </h2>
         </div>
 
-        <div class="relative lg:border-l lg:border-solid lg:border-theme-border">
-          <span class="cross absolute top-0 left-0 z-1 max-lg:hidden" aria-hidden="true"></span>
-
+        <div class="relative lg:cross lg:border-l lg:border-solid lg:border-theme-border">
           <?php foreach ($rows as $row): ?>
             <?php snippet('components/year-row', $row) ?>
           <?php endforeach ?>
