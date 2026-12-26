@@ -135,6 +135,10 @@ export default defineConfig<Theme>({
         'relative grid -mx-$un-tile-gutter before:content-empty before:absolute before:inset-y-0 before:right-0 before:z-1 before:w-[1px] before:bg-theme-background after:content-empty after:absolute after:inset-x-0 after:bottom-0 after:h-[1px] after:bg-theme-background',
       tile: 'relative px-$un-tile-gutter py-xl before:content-empty before:absolute before:inset-x-$un-tile-gutter before:bottom-0 before:border-b before:border-solid before:border-theme-border after:content-empty after:absolute after:inset-y-5 after:right-0 after:border-r after:border-solid after:border-theme-border',
 
+      // The `group` is the link itself or the box around it.
+      'reveal-on-hover':
+        'z-2 hidden opacity-0 transition translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 group-has-[a:focus-visible]:opacity-100 group-has-[a:focus-visible]:translate-y-0 motion-reduce:transition-none lg:[@media(hover:hover)]:block',
+
       // Ten pixel rows high: steps of 5px keep each row on whole device pixels at 2x.
       // Centered on the capitals, about 0.75em: `1cap` is wrong for Cooper Hewitt.
       'brand-icon':

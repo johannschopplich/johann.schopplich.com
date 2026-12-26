@@ -44,7 +44,7 @@ if ($query->isEmpty()) {
             height="<?= $image->height() ?>"
             alt=""
             loading="lazy"
-            class="absolute right-5 bottom-[calc(100%-2rem)] z-2 hidden w-auto max-w-60 max-h-60 opacity-0 transition translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-has-[a:focus-visible]:opacity-100 group-has-[a:focus-visible]:translate-y-0 motion-reduce:transition-none lg:[@media(hover:hover)]:block"
+            class="reveal-on-hover absolute right-5 bottom-[calc(100%-2rem)] w-auto max-w-60 max-h-60"
           >
         <?php endif ?>
       </div>
