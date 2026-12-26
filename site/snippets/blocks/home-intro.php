@@ -9,7 +9,7 @@ $text = preg_replace_callback(
 );
 
 // On phones, the figure stands in the heading, after the greeting that ends on the first comma. It takes the room that the first line of the German heading leaves, and its two empty columns on the right, the room for the waving hand, overlap the space that follows.
-$figure = '<span class="icon-inline [--figure-h:round(down,clamp(36px,100vw_-_315px,72px),9px)] mr-[calc(var(--figure-h)_*_-2_/_9)] h-$figure-h sm:hidden" aria-hidden="true" data-wave>' . icon('johann.svg') . '</span>';
+$figure = '<span class="icon-inline [--figure-h:round(down,clamp(36px,100vw_-_19.5rem,72px),9px)] mr-[calc(var(--figure-h)_*_-2_/_9)] h-$figure-h sm:hidden" aria-hidden="true" data-wave>' . icon('johann.svg') . '</span>';
 $heading = preg_replace('/^([^,]+,)\s+/', '<span class="whitespace-nowrap">$1 ' . $figure . '</span> ', $block->heading()->value(), 1);
 
 ?>
