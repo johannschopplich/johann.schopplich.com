@@ -8,7 +8,7 @@ $text = preg_replace_callback(
   $block->text()->permalinksToUrls()->value() ?? ''
 );
 
-// The figure follows the comma that ends the greeting, tied to it by a non-breaking space. The clamp subtracts the width of the German first line, and the negative margin lets the two empty columns on the right, the room for the waving hand, overlap the space that follows.
+// The figure follows the comma that ends the greeting. The clamp subtracts the width of the German first line, and the negative margin lets the two empty columns on the right, the room for the waving hand, overlap the space that follows.
 $figure = '<span class="whitespace-nowrap sm:hidden" aria-hidden="true">&nbsp;<span class="icon-inline [--figure-h:round(down,clamp(36px,100cqi_-_17.25rem,72px),9px)] mr-[calc(var(--figure-h)_*_-2_/_9)] h-$figure-h" data-wave>' . icon('johann.svg') . '</span></span>';
 $heading = preg_replace('/^([^,<]+,)\s+/', '$1' . $figure . ' ', $block->heading());
 
