@@ -8,14 +8,14 @@ $text = preg_replace_callback(
   $block->text()->permalinksToUrls()->value() ?? ''
 );
 
-// On phones, the figure stands in the heading, after the greeting that ends on the first comma. It takes the room that the first line of the German heading leaves, and its two empty columns on the right, the room for the waving hand, overlap the space that follows.
-$figure = '<span class="icon-inline [--figure-h:round(down,clamp(36px,100vw_-_19.5rem,72px),9px)] mr-[calc(var(--figure-h)_*_-2_/_9)] h-$figure-h sm:hidden" aria-hidden="true" data-wave>' . icon('johann.svg') . '</span>';
-$heading = preg_replace('/^([^,]+,)\s+/', '<span class="whitespace-nowrap">$1 ' . $figure . '</span> ', $block->heading()->value(), 1);
+// The figure follows the comma that ends the greeting, tied to it by a non-breaking space. The clamp subtracts the width of the German first line, and the negative margin lets the two empty columns on the right, the room for the waving hand, overlap the space that follows.
+$figure = '<span class="whitespace-nowrap sm:hidden" aria-hidden="true" data-wave>&nbsp;<span class="icon-inline [--figure-h:round(down,clamp(36px,100cqi_-_17.25rem,72px),9px)] mr-[calc(var(--figure-h)_*_-2_/_9)] h-$figure-h">' . icon('johann.svg') . '</span></span>';
+$heading = preg_replace('/^([^,<]+,)\s+/', '$1' . $figure . ' ', $block->heading());
 
 ?>
 <div class="relative px-gutter pt-5xl md:pt-8xl">
   <div class="prose" style="--un-decoration-color: transparent; --un-prose-links: var(--un-color-link);">
-    <h1 class="headline">
+    <h1 class="headline @container">
       <?= $heading ?>
     </h1>
 
@@ -36,7 +36,7 @@ $heading = preg_replace('/^([^,]+,)\s+/', '<span class="whitespace-nowrap">$1 ' 
     <?php endif ?>
   </div>
 
-  <?php /* From `sm`, the figure stands on the line of the section head that follows: the type of a section title makes `0.5lh` half the height of that head. Its right margin clears the link in the head. */ ?>
+  <?php /* The figure stands on the line of the section head that follows: the type of a section title makes `0.5lh` half the height of that head. Its right margin clears the link in the head. */ ?>
   <a
     href="<?= page('about')->url() ?>"
     class="icon-inline section-title [--figure-h:round(down,min(var(--un-section-gap),117px),9px)] absolute right-$un-content-gutter -bottom-$un-section-gap mr-[11rem] -mb-[0.5lh] h-$figure-h max-sm:hidden"
