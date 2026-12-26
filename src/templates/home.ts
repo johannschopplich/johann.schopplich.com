@@ -17,19 +17,18 @@ const WAVE_FRAMES: [frame: number, durationMs: number][] = [
 const INTRO_DELAY_MS = 750
 
 export default function () {
-  // The page holds the figure twice, and the screen width decides which one shows.
-  for (const wrapper of document.querySelectorAll<HTMLElement>('[data-wave]')) {
-    const figure = wrapper.querySelector<SVGGElement>('svg g')
-    if (!figure) continue
+  for (const figure of document.querySelectorAll<HTMLElement>('[data-wave]')) {
+    const sprite = figure.querySelector<SVGGElement>('svg g')
+    if (!sprite) continue
 
-    wave(figure, INTRO_DELAY_MS)
-    wrapper.addEventListener('pointerenter', () => wave(figure))
+    wave(sprite, INTRO_DELAY_MS)
+    figure.addEventListener('pointerenter', () => wave(sprite))
   }
 }
 
-function wave(figure: SVGGElement, delay = 0) {
+function wave(sprite: SVGGElement, delay = 0) {
   // An animation that still waits out its delay counts as running.
-  if (prefersReducedMotion.matches || figure.getAnimations().length > 0) return
+  if (prefersReducedMotion.matches || sprite.getAnimations().length > 0) return
 
   const duration = WAVE_FRAMES.reduce((sum, [, durationMs]) => sum + durationMs, 0)
   let elapsed = 0
@@ -40,5 +39,5 @@ function wave(figure: SVGGElement, delay = 0) {
     return { transform: `translateX(${-frame * 100}%)`, offset, easing: 'step-end' }
   })
 
-  figure.animate([...keyframes, { transform: 'none' }], { duration, delay })
+  sprite.animate([...keyframes, { transform: 'none' }], { duration, delay })
 }
