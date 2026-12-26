@@ -1,10 +1,4 @@
 @layer components {
-  .image-zoom-trigger {
-    display: block;
-    width: 100%;
-    cursor: zoom-in;
-  }
-
   .image-zoom {
     container-type: size;
     width: 100%;

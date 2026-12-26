@@ -118,7 +118,7 @@ export function install() {
   for (const image of images) {
     const trigger = document.createElement('button')
     trigger.type = 'button'
-    trigger.className = 'image-zoom-trigger'
+    trigger.className = 'block w-full cursor-zoom-in'
     trigger.ariaHasPopup = 'dialog'
     trigger.ariaLabel = [labelZoom, image.alt].filter(Boolean).join(': ')
     trigger.addEventListener('click', () => open(image))

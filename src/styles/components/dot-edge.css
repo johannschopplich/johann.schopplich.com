@@ -1,24 +1,24 @@
 @layer components {
   .dot-edge {
-    --_edge: 8px;
+    --edge: 8px;
     position: relative;
     isolation: isolate;
 
     &::before {
       content: '';
       position: absolute;
-      inset: var(--_edge) calc(-1 * var(--_edge)) calc(-1 * var(--_edge)) var(--_edge);
+      inset: var(--edge) calc(-1 * var(--edge)) calc(-1 * var(--edge)) var(--edge);
       background-color: var(--un-color-contrast-soft);
       mask-image: var(--un-dots);
       mask-size: 7px 7px;
       /* The strips to the right and bottom. */
       clip-path: polygon(
-        calc(100% - var(--_edge)) 0,
+        calc(100% - var(--edge)) 0,
         100% 0,
         100% 100%,
         0 100%,
-        0 calc(100% - var(--_edge)),
-        calc(100% - var(--_edge)) calc(100% - var(--_edge))
+        0 calc(100% - var(--edge)),
+        calc(100% - var(--edge)) calc(100% - var(--edge))
       );
       pointer-events: none;
     }
@@ -27,15 +27,8 @@
     .prose figure > &::before {
       @media (--below-sm) {
         inset-inline-end: 0;
-        clip-path: inset(calc(100% - var(--_edge)) 0 0);
+        clip-path: inset(calc(100% - var(--edge)) 0 0);
       }
-    }
-  }
-
-  figure.dot-edge::before {
-    @media (--below-md) {
-      inset-inline-end: 0;
-      clip-path: inset(calc(100% - var(--_edge)) 0 0);
     }
   }
 }

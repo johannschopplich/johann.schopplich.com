@@ -62,7 +62,7 @@ https://github.com/johannschopplich/johann.schopplich.com
 
 <body class="min-h-[100svh] md:pt-sm" data-template="<?= $page->intendedTemplate()->name() ?>">
 
-  <a href="#main" class="skip-link"><?= t('skip-link') ?></a>
+  <a href="#main" class="absolute top-4 left-4 z-40 px-3 py-2 text-white bg-primary-600 hover:bg-primary-800 not-focus:sr-only"><?= t('skip-link') ?></a>
 
   <header class="
     sticky -top-px z-20 pt-px

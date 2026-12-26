@@ -2,7 +2,7 @@
 
 /** @var array<int, \Kirby\Cms\Files> $photosByYear */
 
-// Target width-to-height ratios of a row, for the breakpoints in `photo-rows.css`.
+// Target width-to-height ratios of a row, for the breakpoints in `$photoClass`.
 $rowRatios = ['md' => 2, 'lg' => 3.2, '2xl' => 4];
 
 $photos = [];
@@ -46,13 +46,17 @@ foreach ($rowRatios as $breakpoint => $rowRatio) {
   }
 }
 
+// The photos of a row share its width by their aspect ratio, so all get the same height.
+// The `0.1px` keeps rounding from pushing the last photo into the next row.
+$photoClass = 'w-full md:[--share:var(--share-md)] md:[--gap-count:var(--gap-count-md)] md:w-[calc((100%-var(--gap-count)*var(--spacing-lg))*var(--share)-0.1px)] lg:[--share:var(--share-lg)] lg:[--gap-count:var(--gap-count-lg)] 2xl:[--share:var(--share-2xl)] 2xl:[--gap-count:var(--gap-count-2xl)]';
+
 ?>
-<div class="photo-rows" data-label-zoom="<?= t('zoom.open') ?>" data-label-close="<?= t('zoom.close') ?>">
+<div class="flex flex-wrap gap-x-lg gap-y-5xl items-start md:gap-y-lg" data-label-zoom="<?= t('zoom.open') ?>" data-label-close="<?= t('zoom.close') ?>">
   <?php foreach ($photos as $index => $photo): ?>
     <figure <?= attr([
       'id' => $anchors[$index] ?? null,
       // A jump to the first year shows the chapter's heading, too.
-      'class' => $index === 0 ? 'scroll-mt-16' : null,
+      'class' => ($index === 0 ? 'scroll-mt-16 ' : '') . $photoClass,
       'style' => $styles[$index]
     ]) ?>>
       <img

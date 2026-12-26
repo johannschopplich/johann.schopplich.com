@@ -218,15 +218,5 @@
       font-family: var(--un-font-family-heading);
       font-weight: 500;
     }
-
-    & :where(.note):not(:where(.not-prose, .not-prose *)) {
-      background-color: var(--un-prose-bg-soft);
-      border: 1px solid var(--un-color-border);
-      padding: 1.25rem 1rem;
-
-      @media (--sm) {
-        padding-inline: 1.25rem;
-      }
-    }
   }
 }

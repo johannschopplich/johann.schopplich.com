@@ -8,7 +8,8 @@ $complementaryLanguage = $kirby
   ->first();
 ?>
 <footer class="sticky top-100vh">
-  <div class="frame-box cross dot-edge pt-5xl pb-3xl bg-contrast-lowest md:pt-8xl">
+  <?php // The text inside keeps the left edge of the page. ?>
+  <div class="cross dot-edge [--inset:0.5rem] mx-$inset px-[calc(var(--un-content-gutter)_-_var(--inset)_-_1px)] pt-5xl pb-3xl bg-contrast-lowest border border-solid border-theme-border md:[--inset:max(0.75rem,calc(var(--un-content-gutter)_-_var(--spacing-3xl)))] md:pt-8xl">
     <div class="mb-5xl md:mb-8xl">
       <h2 class="title mb-3xl text-xl md:text-2xl">
         <?= t('generic.contact') ?>
