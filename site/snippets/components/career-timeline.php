@@ -53,29 +53,36 @@ $barClass = fn (array $stage) => match (true) {
       $entry = $stage['entry'];
       // A bar in the right half of the axis has no room for its period to the right of its start.
       $isPeriodFlipped = $stage['start'] > $axisStart + $span / 2;
+      // A long role breaks after a comma.
+      $roleParts = $entry->role()->escape()->split();
       ?>
-      <li class="pt-xl not-first:border-t not-first:border-solid not-first:border-theme-border">
-        <div class="lg:grid lg:grid-cols-[var(--label-w)_1fr] lg:items-start">
-          <div class="relative pr-lg max-lg:mb-xs">
+      <li class="pt-xl max-lg:not-first:pt-0 lg:border-solid lg:border-theme-border lg:not-first:border-t">
+        <div class="relative lg:grid lg:grid-cols-[var(--label-w)_1fr] lg:items-start">
+          <?php // The year lines end below the bar. Below `lg`, they hang from a line at the height of the employer, and the label covers them. On `lg`, they hang from the line that opens the entry, the axis for the first one. ?>
+          <div class="absolute left-$label-w right-0 bottom-4 max-lg:top-[0.5lh] max-lg:text-lg max-lg:border-t max-lg:border-solid max-lg:border-theme-border lg:-top-$spacing-xl lg:bottom-auto lg:h-[calc(var(--spacing-xl)_+_1.625rem)]" style="<?= $yearLines ?>" aria-hidden="true"></div>
+
+          <div class="relative max-lg:mb-xs lg:pr-lg">
             <h3 class="title text-lg">
-              <?php if ($entry->url()->isNotEmpty()): ?>
-                <a href="<?= $entry->url() ?>" class="link-default" target="_blank">
-                  <span class="absolute inset-0" aria-hidden="true"></span>
-                  <?= brandIcon($entry->url()->value(), 'brand-icon') . $entry->company()->escape() ?>
-                </a>
-              <?php else: ?>
-                <?= $entry->company()->escape() ?>
-              <?php endif ?>
+              <span class="inline-block max-lg:pr-3 max-lg:bg-theme-background lg:pb-1">
+                <?php if ($entry->url()->isNotEmpty()): ?>
+                  <a href="<?= $entry->url() ?>" class="link-default" target="_blank">
+                    <span class="absolute inset-0" aria-hidden="true"></span>
+                    <?= brandIcon($entry->url()->value(), 'brand-icon') . $entry->company()->escape() ?>
+                  </a>
+                <?php else: ?>
+                  <?= $entry->company()->escape() ?>
+                <?php endif ?>
+              </span>
             </h3>
-            <p class="subtext mt-1 text-contrast-medium">
-              <?= $entry->role()->escape() ?>
+            <p class="subtext text-contrast-medium">
+              <?php foreach ($roleParts as $index => $rolePart): ?>
+                <span class="inline-block max-lg:pr-3 max-lg:bg-theme-background max-lg:not-last:-mr-3"><?= $rolePart ?><?php e($index < count($roleParts) - 1, ',') ?></span>
+              <?php endforeach ?>
             </p>
           </div>
 
           <div class="lg:mt-1.5">
             <div class="relative h-[0.875rem]" aria-hidden="true">
-              <?php // On `lg`, the year lines reach up to the line that opens the entry: the axis for the first one. ?>
-              <div class="absolute inset-x-0 -top-1.5 -bottom-1.5 lg:top-[calc(-1_*_var(--spacing-xl)_-_0.375rem)]" style="<?= $yearLines ?>"></div>
               <div
                 class="absolute inset-y-0 <?= $barClass($stage) ?>"
                 style="left: <?= $percent($stage['start']) ?>; width: calc(<?= $percent($stage['end']) ?> - <?= $percent($stage['start']) ?>);"
