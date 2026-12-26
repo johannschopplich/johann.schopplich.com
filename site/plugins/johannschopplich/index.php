@@ -269,11 +269,17 @@ if (!function_exists('icon')) {
     }
 }
 
+if (!function_exists('linkHost')) {
+    function linkHost(string $url): string
+    {
+        return preg_replace('/^www\./', '', parse_url($url, PHP_URL_HOST) ?: '');
+    }
+}
+
 if (!function_exists('brandIcon')) {
     function brandIcon(string $url, string|null $class = null): string|null
     {
-        $host = preg_replace('/^www\./', '', parse_url($url, PHP_URL_HOST) ?: '');
-        $symbol = match ($host) {
+        $symbol = match (linkHost($url)) {
             'finanzfluss.de' => 'finanzfluss.svg',
             'inter-medien.com' => 'inter-medien.svg',
             'katapult-magazin.de' => 'katapult.svg',

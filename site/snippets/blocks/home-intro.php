@@ -4,7 +4,9 @@
 
 $text = preg_replace_callback(
   '~<a href="([^"]+)"[^>]*>~',
-  fn ($match) => $match[0] . brandIcon($match[1], 'brand-icon'),
+  fn ($match) => str_replace('<a ', '<a class="link-default group relative" ', $match[0])
+    . trim(snippet('components/link-preview', ['url' => $match[1]], true))
+    . brandIcon($match[1], 'brand-icon'),
   $block->text()->permalinksToUrls()->value() ?? ''
 );
 
