@@ -31,3 +31,4 @@ scripts/sync-content.sh --upload   # dry run; --apply rsyncs storage/content (no
   `xl:`; within one breakpoint loosely follow the base group order, with
   breakpoint+state combos at the end of that run. `dark:` variants stay next
   to their base class. Loose ordering within groups.
+- The UnoCSS scanner misses a class glued to `<?php` or built from parts. A running `unocss --watch` sees a new file only after a restart.
