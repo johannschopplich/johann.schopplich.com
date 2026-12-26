@@ -35,7 +35,7 @@ $text = preg_replace_callback(
   <?php /* The figure stands on the line of the section head that follows: the type of a section title makes `0.5lh` half the height of that head. Its right margin clears the link in the head, which shows its long label from `sm`. */ ?>
   <a
     href="<?= page('about')->url() ?>"
-    class="icon-inline section-title [--figure-h:round(down,var(--un-section-gap),9px)] absolute right-$un-content-gutter -bottom-$un-section-gap mr-[5rem] -mb-[0.5lh] h-$figure-h sm:mr-[11rem]"
+    class="icon-inline section-title [--figure-h:round(down,min(var(--un-section-gap),117px),9px)] absolute right-$un-content-gutter -bottom-$un-section-gap mr-[5rem] -mb-[0.5lh] h-$figure-h sm:mr-[11rem]"
     data-wave
   >
     <?= icon('johann.svg') ?>
