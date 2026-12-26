@@ -75,7 +75,7 @@ $iconClass = 'size-[1.25em] [&>svg]:size-full';
       </p>
 
       <?php foreach ($site->footerPages()->toPages() as $p): ?>
-        <a href="<?= $p->url() ?>" style="--un-decoration-color: var(--un-color-primary-accent)">
+        <a href="<?= $p->url() ?>" class="link-default [--un-decoration-color:var(--un-color-primary-accent)]">
           <?= $p->title() ?>
         </a>
       <?php endforeach ?>

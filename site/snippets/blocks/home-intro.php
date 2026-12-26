@@ -18,7 +18,7 @@ $heading = preg_replace('/^([^,<]+,)\s+/', '$1' . $figure . ' ', $block->heading
 
 ?>
 <div class="relative px-gutter pt-5xl md:pt-8xl">
-  <div class="prose" style="--un-decoration-color: transparent; --un-prose-links: var(--un-color-link);">
+  <div class="prose [--un-decoration-color:transparent] [--un-prose-links:var(--un-color-link)]">
     <h1 class="headline @container">
       <?= $heading ?>
     </h1>

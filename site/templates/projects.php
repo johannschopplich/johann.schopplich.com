@@ -11,7 +11,7 @@
     <?php foreach ($page->text()->toBlocks() as $block): ?>
       <?php /** @var \Kirby\Cms\Block $block */ ?>
       <?php if ($block->type() === 'heading' && $block->content()->level()->value() === 'h1'): ?>
-        <h1 class="headline" style="--un-decoration-offset: max(2px, 0.1em);"><?= $block->text()->permalinksToUrls() ?></h1>
+        <h1 class="headline [--un-decoration-offset:max(2px,0.1em)]"><?= $block->text()->permalinksToUrls() ?></h1>
       <?php else: ?>
         <div class="max-w-prose">
           <?= $block ?>

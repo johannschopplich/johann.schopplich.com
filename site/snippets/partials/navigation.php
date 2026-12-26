@@ -4,7 +4,7 @@
 /** @var \Kirby\Cms\Site $site */
 /** @var \Kirby\Cms\Page $page */
 ?>
-<nav class="flex flex-wrap gap-x-2 items-center sm:gap-x-3" style="--un-decoration-thickness: max(2px, 0.125em)">
+<nav class="[--un-decoration-thickness:max(2px,0.125em)] flex flex-wrap gap-x-2 items-center sm:gap-x-3">
   <a
     href="<?= $site->url() ?>"
     class="
