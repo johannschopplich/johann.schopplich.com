@@ -13,7 +13,7 @@
       <?php if ($block->type() === 'heading' && $block->content()->level()->value() === 'h1'): ?>
         <h1 class="headline" style="--un-decoration-offset: max(2px, 0.1em);"><?= $block->text()->permalinksToUrls() ?></h1>
       <?php else: ?>
-        <div class="max-w-prose text-contrast-medium">
+        <div class="max-w-prose">
           <?= $block ?>
         </div>
       <?php endif ?>
