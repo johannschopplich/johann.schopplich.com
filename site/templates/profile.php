@@ -77,7 +77,7 @@ $toolClass = 'grid place-items-center size-8 hover:bg-contrast-lowest focus:bg-c
   </div>
 </div>
 
-<div class="section-divider"></div>
+<div class="h-section"></div>
 
 <div class="pb-8xl">
   <?php if (($entries = $page->career()->toStructure())->isNotEmpty()): ?>

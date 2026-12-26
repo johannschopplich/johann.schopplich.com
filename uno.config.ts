@@ -119,9 +119,6 @@ export default defineConfig<Theme>({
       'section-title':
         'text-xl leading-heading font-heading font-600 text-primary-accent md:text-2xl',
       'card-title': 'title text-size-lg text-balance md:text-size-xl',
-      'bar-link':
-        'caption text-contrast-medium [--un-decoration-thickness:2px] [--un-decoration-offset:0.3em] hover:bar-link-current',
-      'bar-link-current': 'text-contrast-higher text-underline decoration-primary-accent',
       overline: 'text-sm font-500 tracking-[0.125ch] uppercase',
       caption: 'text-xs font-600 tracking-[0.125ch] uppercase',
       subtext: 'text-sm leading-dense font-500',
@@ -129,7 +126,6 @@ export default defineConfig<Theme>({
       'text-underline':
         'underline decoration-size-$un-decoration-thickness underline-offset-$un-decoration-offset decoration-current',
 
-      'section-divider': 'h-section',
       // As thin as the 1px border it sits on, so it stays centered.
       cross:
         'relative after:content-empty after:absolute after:top-[-6px] after:left-[-6px] after:size-[11px] after:[background:linear-gradient(var(--un-color-primary-accent)_0_0)_center/1px_100%_no-repeat,linear-gradient(var(--un-color-primary-accent)_0_0)_center/100%_1px_no-repeat]',
@@ -139,8 +135,6 @@ export default defineConfig<Theme>({
         'relative grid -mx-$un-tile-gutter before:content-empty before:absolute before:inset-y-0 before:right-0 before:z-1 before:w-[1px] before:bg-theme-background after:content-empty after:absolute after:inset-x-0 after:bottom-0 after:h-[1px] after:bg-theme-background',
       tile: 'relative px-$un-tile-gutter py-xl before:content-empty before:absolute before:inset-x-$un-tile-gutter before:bottom-0 before:border-b before:border-solid before:border-theme-border after:content-empty after:absolute after:inset-y-5 after:right-0 after:border-r after:border-solid after:border-theme-border',
 
-      icon: 'size-[1.25em] [&>svg]:size-full',
-      'icon-inline': 'inline-block select-none touch-manipulation [&>svg]:h-full [&>svg]:w-auto',
       // Ten pixel rows high: steps of 5px keep each row on whole device pixels at 2x.
       // Centered on the capitals, about 0.75em: `1cap` is wrong for Cooper Hewitt.
       'brand-icon':

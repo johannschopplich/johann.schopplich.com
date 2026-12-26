@@ -6,6 +6,9 @@ $complementaryLanguage = $kirby
   ->languages()
   ->filter(fn ($language) => $language->code() !== $kirby->languageCode())
   ->first();
+
+$iconClass = 'size-[1.25em] [&>svg]:size-full';
+
 ?>
 <footer class="sticky top-100vh">
   <?php // The text inside keeps the left edge of the page. ?>
@@ -46,7 +49,7 @@ $complementaryLanguage = $kirby
         href="<?= $page->url($complementaryLanguage->code()) ?>"
         hreflang="<?= $complementaryLanguage->code() ?>"
         class="subtext link-default inline-flex items-center gap-2">
-        <span class="icon" aria-hidden="true">
+        <span class="<?= $iconClass ?>" aria-hidden="true">
           <?= icon('earth.svg') ?>
         </span>
         <span>
@@ -56,10 +59,10 @@ $complementaryLanguage = $kirby
       <button
         class="link-default inline-flex items-center gap-2 text-sm"
         data-theme-switcher>
-        <span class="icon dark:hidden" aria-hidden="true"><?= icon('sun.svg') ?></span>
+        <span class="<?= $iconClass ?> dark:hidden" aria-hidden="true"><?= icon('sun.svg') ?></span>
         <span class="font-500 dark:hidden"><?= t('theme.switch.off') ?></span>
 
-        <span class="icon light:hidden" aria-hidden="true"><?= icon('moon-stars.svg') ?></span>
+        <span class="<?= $iconClass ?> light:hidden" aria-hidden="true"><?= icon('moon-stars.svg') ?></span>
         <span class="font-500 light:hidden"><?= t('theme.switch.on') ?></span>
       </button>
     </div>

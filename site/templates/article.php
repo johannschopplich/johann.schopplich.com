@@ -7,7 +7,7 @@
 snippet('layouts/default', slots: true);
 
 snippet('sections/text-section');
-echo '<div class="section-divider"></div>';
+echo '<div class="h-section"></div>';
 snippet('components/article-tiles', [
   'title' => t('articles.popular'),
   'query' => $kirby->collection('popularArticles')->not($page)

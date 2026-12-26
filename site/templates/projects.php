@@ -21,7 +21,7 @@
   </div>
 </div>
 
-<div class="section-divider"></div>
+<div class="h-section"></div>
 
 <div class="pb-8xl space-y-section">
   <?php foreach ($children = $page->children()->listed() as $project): ?>

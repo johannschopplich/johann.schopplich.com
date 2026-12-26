@@ -25,8 +25,9 @@ $kinds = [
       <legend class="sr-only"><?= t('chronicle.show') ?></legend>
       <?php foreach ($kinds as $kind => $label): ?>
         <label class="
-          bar-link relative cursor-pointer
-          has-[:checked]:bar-link-current
+          caption [--un-decoration-thickness:2px] [--un-decoration-offset:0.3em] relative text-contrast-medium cursor-pointer
+          hover:text-contrast-higher hover:text-underline hover:decoration-primary-accent
+          has-[:checked]:text-contrast-higher has-[:checked]:text-underline has-[:checked]:decoration-primary-accent
           has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2
         ">
           <input type="radio" name="kind" value="<?= $kind ?>" class="sr-only" autocomplete="off" <?php e($kind === 'all', 'checked') ?>>

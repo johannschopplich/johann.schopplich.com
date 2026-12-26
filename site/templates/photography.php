@@ -18,7 +18,7 @@
   <?php endif ?>
 </div>
 
-<div class="section-divider"></div>
+<div class="h-section"></div>
 
 <div class="pb-8xl space-y-section">
   <?php foreach ($page->chapters() as $title => $photosByYear): ?>

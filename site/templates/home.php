@@ -7,7 +7,7 @@
 
 <?php snippet('layouts/default', slots: true) ?>
 <?php $sections = $page->sections()->toBlocks()->values(fn ($block) => trim($block->toHtml())) ?>
-<?= implode('<div class="section-divider"></div>', array_filter($sections)) ?>
+<?= implode('<div class="h-section"></div>', array_filter($sections)) ?>
 
 <div class="pb-8xl"></div>
 <?php endsnippet() ?>
