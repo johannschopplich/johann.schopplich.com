@@ -67,7 +67,7 @@ $barClass = fn (array $stage) => match (true) {
                 <?= $entry->company()->escape() ?>
               <?php endif ?>
             </h3>
-            <p class="subtext text-contrast-medium">
+            <p class="subtext mt-1 text-contrast-medium">
               <?= $entry->role()->escape() ?>
             </p>
           </div>
@@ -82,7 +82,8 @@ $barClass = fn (array $stage) => match (true) {
               ></div>
             </div>
 
-            <div class="relative mt-1 h-[1.125rem]">
+            <?php // On `lg`, the period shares a line with the role. ?>
+            <div class="relative mt-1 h-[1.125rem] lg:mt-2">
               <p
                 class="caption absolute text-contrast-medium whitespace-nowrap <?php e($isPeriodFlipped, '-translate-x-full') ?>"
                 style="left: <?= $percent($isPeriodFlipped ? $stage['end'] : $stage['start']) ?>;"
