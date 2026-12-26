@@ -1,5 +1,5 @@
 type: serp-preview
-faviconUrl: /assets/icon.svg
+faviconUrl: /favicon.ico
 siteTitle: '{{ site.title.value }}'
 siteUrl: '{{ kirby.url }}'
 titleSeparator: '-'
