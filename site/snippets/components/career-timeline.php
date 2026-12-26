@@ -58,8 +58,8 @@ $barClass = fn (array $stage) => match (true) {
       ?>
       <li class="pt-xl max-lg:not-first:pt-0 lg:border-solid lg:border-theme-border lg:not-first:border-t">
         <div class="relative lg:grid lg:grid-cols-[var(--label-w)_1fr] lg:items-start">
-          <?php // The year lines end below the bar. Below `lg`, they hang from a line at the height of the employer, and the label covers them. On `lg`, they hang from the line that opens the entry, the axis for the first one. ?>
-          <div class="absolute left-$label-w right-0 bottom-4 max-lg:top-[0.5lh] max-lg:text-lg max-lg:border-t max-lg:border-solid max-lg:border-theme-border lg:-top-$spacing-xl lg:bottom-auto lg:h-[calc(var(--spacing-xl)_+_1.625rem)]" style="<?= $yearLines ?>" aria-hidden="true"></div>
+          <?php // The year lines end below the bar, and the label covers them below `lg`. The first entry's hang from the axis. A later entry's hang from the line that opens it on `lg`, and from a line at the height of the employer below `lg`. ?>
+          <div class="absolute left-$label-w right-0 -top-$spacing-xl bottom-4 <?php e(!$entry->isFirst(), 'max-lg:top-[0.5lh] max-lg:text-lg max-lg:border-t max-lg:border-solid max-lg:border-theme-border') ?> lg:bottom-auto lg:h-[calc(var(--spacing-xl)_+_1.625rem)]" style="<?= $yearLines ?>" aria-hidden="true"></div>
 
           <div class="relative max-lg:mb-xs lg:pr-lg">
             <h3 class="title text-lg">
