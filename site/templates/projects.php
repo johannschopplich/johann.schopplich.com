@@ -13,8 +13,8 @@
       <?php if ($block->type() === 'heading' && $block->content()->level()->value() === 'h1'): ?>
         <h1 class="headline [--un-decoration-offset:max(2px,0.1em)]"><?= $block->text()->permalinksToUrls() ?></h1>
       <?php else: ?>
-        <div class="max-w-prose">
-          <?= $block ?>
+        <div class="max-w-prose [&_a:has(svg)]:whitespace-nowrap">
+          <?= preg_replace_callback('~<a href="([^"]+)"[^>]*>~', fn ($match) => $match[0] . brandIcon($match[1], 'brand-icon'), $block->toHtml()) ?>
         </div>
       <?php endif ?>
     <?php endforeach ?>

@@ -281,6 +281,7 @@ if (!function_exists('brandIcon')) {
     {
         $symbol = match (linkHost($url)) {
             'finanzfluss.de' => 'finanzfluss.svg',
+            'github.com' => 'github.svg',
             'inter-medien.com' => 'inter-medien.svg',
             'katapult-magazin.de' => 'katapult.svg',
             'kirby.tools' => 'kirby-tools.svg',
