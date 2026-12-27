@@ -13,7 +13,7 @@ $text = preg_replace_callback(
 $figureClass = 'inline-block select-none touch-manipulation [&>svg]:h-full [&>svg]:w-auto';
 
 // The figure follows the comma that ends the greeting. The clamp subtracts the width of the German first line. The left margin is optical kerning: the comma sits too low to meet the hand. The right margin lets the two empty columns, the room for the waving hand, overlap the space that follows, and adds a little air.
-$figure = '<span class="whitespace-nowrap sm:hidden" aria-hidden="true">&nbsp;<span class="[--figure-h:round(down,clamp(36px,100cqi_-_17rem,63px),9px)] ' . $figureClass . ' -ml-[0.15em] mr-[calc(var(--figure-h)_*_-2_/_9_+_0.1em)] h-$figure-h" data-wave>' . icon('johann.svg') . '</span></span>';
+$figure = '<span class="whitespace-nowrap sm:hidden" aria-hidden="true">&nbsp;<span class="[--figure-h:round(down,clamp(36px,100cqi_-_17rem,54px),9px)] ' . $figureClass . ' -ml-[0.15em] mr-[calc(var(--figure-h)_*_-2_/_9_+_0.1em)] h-$figure-h" data-wave>' . icon('johann.svg') . '</span></span>';
 $heading = preg_replace('/^([^,<]+,)\s+/', '$1' . $figure . ' ', $block->heading());
 
 ?>
