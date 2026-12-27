@@ -149,11 +149,12 @@ export default defineConfig<Theme>({
       // Centered on the capitals, about 0.75em: `1cap` is wrong for Cooper Hewitt.
       'brand-icon':
         '[--icon-h:round(1.1em,5px)] inline-block mr-[0.4em] h-$icon-h w-auto align-[calc((0.75em_-_var(--icon-h))_/_2)]',
+      'brand-links': '[&_a:has(svg)]:whitespace-nowrap',
       'action-link':
         'inline-flex items-center -m-2 p-2 text-xs/[1.05] font-heading font-500 uppercase tracking-[0.125ch]',
     },
   ],
-  safelist: ['sr-only', 'invisible'],
+  safelist: ['sr-only', 'invisible', 'brand-icon'],
   outputToCssLayers: true,
   presets: [
     presetWind4({

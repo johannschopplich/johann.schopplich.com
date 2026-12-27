@@ -64,11 +64,13 @@ $toolClass = 'grid place-items-center size-8 hover:bg-contrast-lowest focus:bg-c
       </div>
     <?php endif ?>
 
-    <div class="prose px-lg max-w-prose md:px-0 xl:flex xl:flex-col xl:pb-[2.25rem]">
+    <div class="prose brand-links px-lg max-w-prose md:px-0 xl:flex xl:flex-col xl:pb-[2.25rem]">
       <?php foreach ($page->bio()->toBlocks() as $block): ?>
         <?php /** @var \Kirby\Cms\Block $block */ ?>
         <?php if ($block->type() === 'heading'): ?>
           <h1 class="headline xl:pb-xl xl:mb-auto"><?= $block->text()->permalinksToUrls() ?></h1>
+        <?php elseif ($block->type() === 'text'): ?>
+          <?= $block->text()->permalinksToUrls()->withBrandIcons() ?>
         <?php else: ?>
           <?= $block ?>
         <?php endif ?>

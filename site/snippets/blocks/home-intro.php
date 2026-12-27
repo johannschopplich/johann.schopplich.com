@@ -5,9 +5,8 @@
 $text = preg_replace_callback(
   '~<a href="([^"]+)"[^>]*>~',
   fn ($match) => str_replace('<a ', '<a class="link-default group relative" ', $match[0])
-    . trim(snippet('components/link-preview', ['url' => $match[1]], true))
-    . brandIcon($match[1], 'brand-icon'),
-  $block->text()->permalinksToUrls()->value() ?? ''
+    . trim(snippet('components/link-preview', ['url' => $match[1]], true)),
+  $block->text()->permalinksToUrls()->withBrandIcons()->value()
 );
 
 $figureClass = 'inline-block select-none touch-manipulation [&>svg]:h-full [&>svg]:w-auto';
@@ -24,7 +23,7 @@ $heading = preg_replace('/^([^,<]+,)\s+/', '$1' . $figure . ' ', $block->heading
     </h1>
 
     <?php if ($block->text()->isNotEmpty()): ?>
-      <div class="max-w-prose text-pretty text-contrast-medium [&_a:has(svg)]:whitespace-nowrap">
+      <div class="brand-links max-w-prose text-pretty text-contrast-medium">
         <?= $text ?>
       </div>
     <?php endif ?>

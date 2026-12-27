@@ -220,6 +220,14 @@ App::plugin('johannschopplich/website', [
         },
         'toListedPage' => function (\Kirby\Content\Field $field): \Kirby\Cms\Page|null {
             return $field->toListedPages()->first();
+        },
+        // Puts the brand icon in front of the text of each link that has one.
+        'withBrandIcons' => function (\Kirby\Content\Field $field): \Kirby\Content\Field {
+            return $field->value(fn ($html) => preg_replace_callback(
+                '~<a href="([^"]+)"[^>]*>~',
+                fn ($match) => $match[0] . brandIcon($match[1], 'brand-icon'),
+                $html ?? ''
+            ));
         }
     ],
     'hooks' => [
