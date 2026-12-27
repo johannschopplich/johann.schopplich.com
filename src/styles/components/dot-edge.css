@@ -23,6 +23,11 @@
       pointer-events: none;
     }
 
+    /* The dots reach into the gap above the caption. */
+    & + figcaption {
+      margin-top: 1rem;
+    }
+
     /* Pictures that run to the edge of the screen have no room on the right. */
     .prose figure > &::before {
       @media (--below-sm) {
