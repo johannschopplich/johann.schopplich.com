@@ -12,7 +12,7 @@
 <div class="pt-5xl pb-8xl md:pt-8xl">
 
   <div class="overflow-x-clip px-gutter border-b border-theme-border">
-    <?= icon('page-on-legs.svg', 'runaway block -ml-[24px] w-auto h-[88px] md:-ml-[30px] md:h-[110px]') ?>
+    <?= icon('page-on-legs.svg', 'runaway [--page-h:round(down,var(--spacing-6xl),11px)] block -ml-[calc(var(--page-h)_*_3_/_11)] w-auto h-$page-h md:[--page-h:round(down,var(--spacing-8xl),11px)]') ?>
   </div>
 
   <div class="px-gutter pt-5xl">
