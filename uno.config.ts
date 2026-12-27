@@ -144,7 +144,7 @@ export default defineConfig<Theme>({
 
       // The `group` is the link itself or the box around it. The delay filters out a passing pointer.
       'reveal-on-hover':
-        'z-2 hidden opacity-0 transition translate-y-2 pointer-events-none group-hover:delay-150 group-focus-visible:delay-150 group-has-[a:focus-visible]:delay-150 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 group-has-[a:focus-visible]:opacity-100 group-has-[a:focus-visible]:translate-y-0 motion-reduce:duration-0 lg:[@media(hover:hover)]:block',
+        '[--reveal-from:0.5rem] z-2 hidden opacity-0 transition translate-y-$reveal-from pointer-events-none group-hover:delay-150 group-focus-visible:delay-150 group-has-[a:focus-visible]:delay-150 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 group-has-[a:focus-visible]:opacity-100 group-has-[a:focus-visible]:translate-y-0 motion-reduce:duration-0 lg:[@media(hover:hover)]:block',
 
       // Ten pixel rows high: steps of 5px keep each row on whole device pixels at 2x.
       // Centered on the capitals, about 0.75em: `1cap` is wrong for Cooper Hewitt.
