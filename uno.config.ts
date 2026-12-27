@@ -137,6 +137,7 @@ export default defineConfig<Theme>({
         '[--halo:var(--un-color-background)] relative isolate [text-shadow:0_0_3px_var(--halo),0_0_3px_var(--halo),0_0_5px_var(--halo),0_0_5px_var(--halo),0_0_8px_var(--halo),0_0_8px_var(--halo)] before:content-empty before:absolute before:inset-0 before:-z-1 before:bg-contrast-soft before:[mask:var(--un-dots)_0_0/7px_7px] before:opacity-60',
       leader:
         'flex gap-3 items-center after:content-empty after:flex-1 after:border-b after:border-theme-border',
+      'leader-end': 'order-1 whitespace-nowrap tabular-nums',
       'tile-grid':
         'relative grid -mx-$un-tile-gutter before:content-empty before:absolute before:inset-y-0 before:right-0 before:z-1 before:w-[1px] before:bg-theme-background after:content-empty after:absolute after:inset-x-0 after:bottom-0 after:h-[1px] after:bg-theme-background',
       tile: 'relative px-$un-tile-gutter py-xl before:content-empty before:absolute before:inset-x-$un-tile-gutter before:bottom-0 before:border-b before:border-theme-border after:content-empty after:absolute after:inset-y-5 after:right-0 after:border-r after:border-theme-border',

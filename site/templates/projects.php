@@ -39,6 +39,7 @@
 
         <p class="subtext leader text-contrast-medium">
           <?= $project->subtitle()->escape() ?>
+          <span class="leader-end"><?= $project->years() ?></span>
         </p>
       </div>
 

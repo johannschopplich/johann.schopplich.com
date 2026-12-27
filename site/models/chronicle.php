@@ -65,13 +65,13 @@ class ChroniclePage extends Page
     private function projectRows(): array
     {
         $projects = $this->kirby()->page('projects')->children()->listed()->filter(
-            fn (ProjectPage $project) => $project->startYear() !== null
+            fn (ProjectPage $project) => $project->from()->isNotEmpty()
         );
 
         return $projects->values(fn (ProjectPage $project) => [
             'kind' => 'projects',
             // Projects only name years, so they sit in the middle of theirs.
-            'time' => mktime(0, 0, 0, 7, 1, $project->startYear()),
+            'time' => mktime(0, 0, 0, 7, 1, $project->from()->toInt()),
             'caption' => t('chronicle.project') . ' / ' . $project->years(),
             'title' => $project->title()->escape(),
             'url' => $project->url(),

@@ -12,10 +12,11 @@ $parts = [
 ];
 
 foreach ($page->children()->listed() as $project) {
+  /** @var \ProjectPage $project */
   $parts[] = '## ' . $project->title()->value();
   $parts[] = '- **URL:** ' . $project->markdownUrl();
   if ($project->subtitle()->isNotEmpty()) {
-    $parts[] = '*' . $project->subtitle()->value() . '*';
+    $parts[] = '*' . $project->subtitleWithYears() . '*';
   }
   if ($project->description()->isNotEmpty()) {
     $parts[] = $project->description()->value();

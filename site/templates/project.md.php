@@ -2,7 +2,7 @@
 
 /** @var \Kirby\Cms\App $kirby */
 /** @var \Kirby\Cms\Site $site */
-/** @var \Kirby\Cms\Page $page */
+/** @var \ProjectPage $page */
 
 $kirby->response()->type('text/markdown');
 
@@ -24,10 +24,11 @@ $details = implode(
 
 echo renderMarkdown(
   snippet('llm/frontmatter', ['fields' => [
-    ...($page->subtitle()->isNotEmpty() ? ['subtitle' => $page->subtitle()->value()] : [])
+    ...($page->subtitle()->isNotEmpty() ? ['subtitle' => $page->subtitle()->value()] : []),
+    ...($page->years() ? ['years' => $page->years()] : [])
   ]], true),
   '# ' . $page->title()->value(),
-  $page->subtitle()->isNotEmpty() ? '*' . $page->subtitle()->value() . '*' : null,
+  $page->subtitle()->isNotEmpty() ? '*' . $page->subtitleWithYears() . '*' : null,
   $details,
   snippet('llm/blocks', ['blocks' => $page->text()->toBlocks()], true)
 );

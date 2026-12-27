@@ -13,7 +13,7 @@ fields:
     query: kirby.page("projects").children.listed
     max: 3
     subpages: false
-    info: '{{ page.subtitle }}'
+    info: '{{ page.subtitleWithYears }}'
     image:
       query: page.thumbnail.toFile
       cover: true

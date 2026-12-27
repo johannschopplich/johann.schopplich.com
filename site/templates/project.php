@@ -17,6 +17,7 @@ $details = $page->details()->toStructure();
 
     <p class="subtext leader mt-1 text-contrast-medium">
       <?= $page->subtitle()->escape() ?>
+      <span class="leader-end"><?= $page->years() ?></span>
     </p>
   </div>
 

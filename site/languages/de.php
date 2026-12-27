@@ -23,6 +23,7 @@ return [
         'article.publishedAt' => 'vom',
         'projects.all' => 'Alle Projekte',
         'project.more' => 'Mehr zum Projekt',
+        'project.since' => 'seit {year}',
         'photography.all' => 'Alle Fotos',
         'packages' => 'Open Source',
         'packages.all' => 'Alle Packages',

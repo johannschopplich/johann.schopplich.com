@@ -29,7 +29,7 @@
       </h3>
 
       <p class="subtext text-contrast-medium">
-        <?= $project->discipline()->escape() ?>
+        <?= $project->subtitle()->escape() ?>
       </p>
     </div>
   <?php endforeach ?>

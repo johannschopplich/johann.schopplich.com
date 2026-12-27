@@ -12,27 +12,26 @@ class ProjectPage extends \Kirby\Cms\Page
         );
     }
 
-    /**
-     * Strips the years: “Mobile App (since 2022)” → “Mobile App”.
-     */
-    public function discipline(): \Kirby\Content\Field
-    {
-        return $this->subtitle()->value(
-            fn (string|null $subtitle) => preg_replace('/\s*\([^()]*\d{4}[^()]*\)$/u', '', $subtitle ?? '')
-        );
-    }
-
-    /**
-     * Extracts the years: “Mobile App (since 2022)” → “since 2022”.
-     */
     public function years(): string|null
     {
-        return preg_match('/\(([^()]*\d{4}[^()]*)\)$/u', $this->subtitle()->value() ?? '', $matches) ? $matches[1] : null;
+        if ($this->from()->isEmpty()) {
+            return null;
+        }
+
+        $from = $this->from()->toInt();
+
+        if ($this->to()->isEmpty()) {
+            return tt('project.since', replace: ['year' => $from], locale: $this->kirby()->languageCode());
+        }
+
+        $to = $this->to()->toInt();
+
+        return $from === $to ? (string) $from : $from . '–' . $to;
     }
 
-    public function startYear(): int|null
+    public function subtitleWithYears(): string
     {
-        return preg_match('/\d{4}/', $this->years() ?? '', $matches) ? (int) $matches[0] : null;
+        return implode(', ', array_filter([$this->subtitle()->value(), $this->years()]));
     }
 
     public function metadata(): array

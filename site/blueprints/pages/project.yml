@@ -41,6 +41,28 @@ tabs:
                   en: Subtitle
                 type: text
                 required: true
+              from:
+                label:
+                  de: Von
+                  en: From
+                type: number
+                min: 2000
+                step: 1
+                width: 1/2
+                required: true
+                translate: false
+              to:
+                label:
+                  de: Bis
+                  en: To
+                type: number
+                min: 2000
+                step: 1
+                width: 1/2
+                help:
+                  de: Leer, solange das Projekt läuft.
+                  en: Empty while the project is ongoing.
+                translate: false
               thumbnail:
                 extends: fields/thumbnail
                 required: true
