@@ -20,7 +20,7 @@ if ($query->isEmpty()) {
       <div class="group tile">
         <p class="caption mb-1 text-contrast-medium">
           <time datetime="<?= $article->published()->toDate('Y-m-d') ?>">
-            <?= $article->published()->toDate(dateFormatter()) ?>
+            <?= $article->published()->toLocalizedDate() ?>
           </time>
         </p>
 

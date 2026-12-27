@@ -42,7 +42,7 @@ if ($isPlain): ?>
     </blockquote>
     <figcaption>
       <a href="<?= $url ?>">
-        <?= $author ?><?php if ($published->isNotEmpty()): ?>, <?= $published->toDate(dateFormatter()) ?><?php endif ?>
+        <?= $author ?><?php if ($published->isNotEmpty()): ?>, <?= $published->toLocalizedDate() ?><?php endif ?>
       </a>
     </figcaption>
   </figure>
@@ -99,7 +99,7 @@ if ($isPlain): ?>
     <?php if ($published->isNotEmpty()): ?>
       <footer>
         <a href="<?= $url ?>" class="text-[0.875em] text-contrast-medium">
-          <?= $published->toDate(dateFormatter()) ?>
+          <?= $published->toLocalizedDate() ?>
         </a>
       </footer>
     <?php endif ?>

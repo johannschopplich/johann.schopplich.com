@@ -22,7 +22,7 @@ if ($page->parent()?->intendedTemplate()?->name() === 'articles') {
         <span>
           <?= t('article.publishedAt') ?>
           <time datetime="<?= $page->published()->toDate('Y-m-d') ?>">
-            <?= $page->published()->toDate(dateFormatter()) ?>
+            <?= $page->published()->toLocalizedDate() ?>
           </time>
         </span>
       </p>

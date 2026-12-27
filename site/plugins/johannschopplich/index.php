@@ -221,6 +221,19 @@ App::plugin('johannschopplich/website', [
         'toListedPage' => function (\Kirby\Content\Field $field): \Kirby\Cms\Page|null {
             return $field->toListedPages()->first();
         },
+        'toLocalizedDate' => function (
+            \Kirby\Content\Field $field,
+            int $dateType = IntlDateFormatter::LONG,
+            int $timeType = IntlDateFormatter::NONE,
+            string|null $pattern = null
+        ): string|null {
+            static $formatters = [];
+            $locale = App::instance()->languageCode() ?? 'en';
+            $key = "{$locale}:{$dateType}:{$timeType}:{$pattern}";
+            $formatters[$key] ??= new IntlDateFormatter($locale, $dateType, $timeType, pattern: $pattern);
+
+            return $field->toDate($formatters[$key]);
+        },
         // Puts the brand icon in front of the text of each link that has one.
         'withBrandIcons' => function (\Kirby\Content\Field $field): \Kirby\Content\Field {
             return $field->value(fn ($html) => preg_replace_callback(
@@ -299,19 +312,6 @@ if (!function_exists('brandIcon')) {
         };
 
         return $symbol ? icon($symbol, $class) : null;
-    }
-}
-
-if (!function_exists('dateFormatter')) {
-    function dateFormatter(
-        int $dateType = IntlDateFormatter::LONG,
-        int $timeType = IntlDateFormatter::NONE,
-        string|null $pattern = null
-    ): IntlDateFormatter {
-        static $formatters = [];
-        $locale = App::instance()->languageCode() ?? 'en';
-        $key = "{$locale}:{$dateType}:{$timeType}:{$pattern}";
-        return $formatters[$key] ??= IntlDateFormatter::create($locale, $dateType, $timeType, pattern: $pattern);
     }
 }
 
