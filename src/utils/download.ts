@@ -1,7 +1,4 @@
-export function downloadFile(data: Blob | string, filename: string, mimeType?: string): void {
-  const blob =
-    typeof data === 'string' ? new Blob([data], { type: mimeType || 'text/plain' }) : data
-
+export function downloadFile(blob: Blob, filename: string): void {
   const url = URL.createObjectURL(blob)
   const anchor = document.createElement('a')
   anchor.href = url

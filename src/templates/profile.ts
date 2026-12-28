@@ -2,7 +2,7 @@ import type { Drauu, DrawingMode } from 'drauu'
 import { downloadFile, isBelow, useAlpine } from '../utils'
 
 const DRAW_COLOR = '#fff'
-const EXPORT_COLOR = '#000'
+const EXPORT_QUALITY = 0.92
 
 const BRUSH_SIZE_STEPS: Record<string, number> = { '+': 1, '=': 1, '-': -1 }
 
@@ -47,31 +47,50 @@ export default function () {
       this.drauu?.clear()
     },
 
-    download() {
+    async download() {
       if (!this.drauu?.el) return
 
-      const clone = this.drauu.el.cloneNode(true) as SVGElement
+      const pageImage = this.$root.parentElement!.querySelector('img')!
+      const { width, height } = pageImage.getBoundingClientRect()
 
-      for (const el of clone.querySelectorAll(`[fill="${DRAW_COLOR}"]`)) {
-        el.setAttribute('fill', EXPORT_COLOR)
-      }
+      const canvas = document.createElement('canvas')
+      canvas.width = Number(pageImage.getAttribute('width'))
+      canvas.height = Number(pageImage.getAttribute('height'))
 
-      const rect = this.drauu.el.getBoundingClientRect()
-      const width = Math.round(rect.width)
-      const height = Math.round(rect.height)
+      // The page shows a smaller source than the photo has pixels.
+      const photo = new Image()
+      photo.sizes = `${canvas.width}px`
+      photo.srcset = pageImage.srcset
 
-      // Set proper SVG attributes for export.
-      clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
-      clone.setAttribute('viewBox', `0 0 ${width} ${height}`)
-      clone.setAttribute('width', String(width))
-      clone.setAttribute('height', String(height))
+      const drawingSvg = this.drauu.el.cloneNode(true) as SVGElement
+      drawingSvg.setAttribute('viewBox', `0 0 ${width} ${height}`)
+      // On a canvas, Firefox distorts an SVG that has only a `viewBox`.
+      drawingSvg.setAttribute('width', String(canvas.width))
+      drawingSvg.setAttribute('height', String(canvas.height))
 
-      clone.removeAttribute('id')
-      clone.removeAttribute('class')
+      const drawing = new Image()
+      const drawingMarkup = new XMLSerializer().serializeToString(drawingSvg)
+      drawing.src = `data:image/svg+xml,${encodeURIComponent(drawingMarkup)}`
 
-      const data = clone.outerHTML
-      const filename = `johann-${new Date().toJSON().slice(0, 10)}.svg`
-      downloadFile(data, filename, 'image/svg+xml')
+      const [photoSource] = await Promise.all([
+        photo.decode().then(
+          () => photo,
+          () => pageImage,
+        ),
+        drawing.decode(),
+      ])
+
+      const context = canvas.getContext('2d')!
+      context.drawImage(photoSource, 0, 0, canvas.width, canvas.height)
+      context.drawImage(drawing, 0, 0, canvas.width, canvas.height)
+
+      canvas.toBlob(
+        (blob) => {
+          if (blob) downloadFile(blob, `johann-${new Date().toJSON().slice(0, 10)}.jpg`)
+        },
+        'image/jpeg',
+        EXPORT_QUALITY,
+      )
     },
 
     registerKeyboardShortcuts() {
