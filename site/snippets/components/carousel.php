@@ -13,8 +13,8 @@ use OzdemirBurak\Iris\Color\Hex;
 // capped by it. Cells stretch to the tallest, so a short image gets matted.
 // The name is a contract: `home-photos.php` sizes its slotted card with `h-$cell-h`.
 $cellHeight = match ($height ?? null) {
-  'tight' => '[--cell-h:25svh] md:[--cell-h:min(50vw,37.5svh)] 2xl:[--cell-h:25svh]',
-  default => '[--cell-h:clamp(50svh,50vw,75svh)] md:[--cell-h:min(50vw,75svh)] 2xl:[--cell-h:min(50vw,50svh)]'
+  'tight' => '[--cell-h:25svh] md:[--cell-h:min(50vw,31svh)] 2xl:[--cell-h:25svh]',
+  default => '[--cell-h:clamp(50svh,50vw,75svh)] md:[--cell-h:min(50vw,62svh)] 2xl:[--cell-h:min(50vw,50svh)]'
 };
 
 ?>
