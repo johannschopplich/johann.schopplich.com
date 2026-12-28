@@ -50,6 +50,11 @@ fields:
       - value: desktop
         text: Desktop
         icon: display
+      - value: phone
+        text:
+          de: Telefon
+          en: Phone
+        icon: mobile
       - value: none
         text:
           de: Keine
@@ -71,5 +76,5 @@ fields:
     type: color
     width: 1/2
     help:
-      de: Ohne Farbe folgt das Dokument der Hintergrundfarbe, der Browser bleibt dunkel.
-      en: Without a color the document follows the background color, the browser stays dark.
+      de: Ohne Farbe folgt das Dokument der Hintergrundfarbe, Browser und Telefon bleiben dunkel.
+      en: Without a color the document follows the background color, browser and phone stay dark.

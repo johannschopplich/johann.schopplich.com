@@ -35,6 +35,12 @@ $cellHeight = match ($height ?? null) {
       $alt = $slide?->altText() ?? $image->alt()->value() ?? '';
       $mockup = $slide?->mockup()->value() ?: 'none';
       $isDocument = $mockup === 'document';
+      $frameClass = match ($mockup) {
+        'document' => 'p-2 h-full w-fit border border-dashed border-$cell-border md:p-3',
+        // A fixed radius turns the phone into a pill in the tight row.
+        'phone' => 'relative overflow-hidden h-full w-fit border border-$cell-border rounded-[calc(var(--cell-h)*0.05)] before:content-empty before:absolute before:top-[1.5%] before:left-1/2 before:z-1 before:h-[2.5%] before:w-[18%] before:bg-$cell-border before:rounded-full before:-translate-x-1/2',
+        default => null
+      };
       $bgHex = $slide?->bgColor()->value() ?: null;
       $borderHex = $slide?->borderColor()->value() ?: null;
 
@@ -60,6 +66,7 @@ $cellHeight = match ($height ?? null) {
           class="overflow-hidden [background:var(--cell-bg)] <?= match ($mockup) {
             'document' => 'px-5xl py-xl h-$cell-h md:px-8xl md:py-5xl xl:px-[9rem]',
             'desktop' => '[--max-ar:1.6] flex flex-col items-center justify-center p-lg h-$cell-h md:p-5xl',
+            'phone' => 'px-5xl py-lg h-$cell-h md:px-8xl md:py-5xl',
             default => 'flex items-center justify-center h-full'
           } ?>"
           style="--cell-bg: <?= $cellBg ?>; --cell-border: <?= $cellBorder ?>"
@@ -72,13 +79,14 @@ $cellHeight = match ($height ?? null) {
             </div>
           <?php endif ?>
 
-          <?php if ($isDocument): ?>
-            <div class="p-2 h-full w-fit border border-dashed border-$cell-border md:p-3">
+          <?php if ($frameClass): ?>
+            <div class="<?= $frameClass ?>">
           <?php endif ?>
 
           <img
             class="pointer-events-none select-none aspect-[var(--ar)] <?= match ($mockup) {
               'document' => 'object-cover w-auto h-full shadow-[0_1px_3px_0_oklch(0_0_0/0.1),_0_4px_12px_-2px_oklch(0_0_0/0.08)]',
+              'phone' => 'w-auto h-full',
               // Fills the cell minus the `1rem` chrome bar, under two caps:
               // `--max-ar` is how wide the mockup may grow relative to its own
               // height – uncapped, a flat screenshot turns into a slab – and
@@ -96,7 +104,7 @@ $cellHeight = match ($height ?? null) {
             alt="<?= esc($alt, 'attr') ?>"
           >
 
-          <?php if ($isDocument): ?>
+          <?php if ($frameClass): ?>
             </div>
           <?php endif ?>
         </div>
