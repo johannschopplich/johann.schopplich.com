@@ -4,14 +4,6 @@ import { downloadFile, isBelow, useAlpine } from '../utils'
 const DRAW_COLOR = '#fff'
 const EXPORT_COLOR = '#000'
 
-const KEYBOARD_MODES: Record<string, DrawingMode> = {
-  l: 'line',
-  d: 'draw',
-  s: 'stylus',
-  r: 'rectangle',
-  e: 'ellipse',
-}
-
 const BRUSH_SIZE_STEPS: Record<string, number> = { '+': 1, '=': 1, '-': -1 }
 
 export default function () {
@@ -84,6 +76,9 @@ export default function () {
 
     registerKeyboardShortcuts() {
       const drawingArea = this.$root.parentElement!
+      const shortcutButtons = [
+        ...this.$root.querySelectorAll<HTMLButtonElement>('button[aria-keyshortcuts]'),
+      ]
 
       window.addEventListener('keydown', (event) => {
         if (!this.drauu) return
@@ -102,18 +97,21 @@ export default function () {
           return
         }
 
-        if (event.shiftKey || event.ctrlKey || event.metaKey || event.altKey) return
-
-        const mode = KEYBOARD_MODES[key]
-        if (mode) this.setMode(mode)
+        if (event.ctrlKey || event.metaKey || event.altKey) return
 
         const step = BRUSH_SIZE_STEPS[key]
         if (step) {
           this.brushSize = Math.min(Math.max(this.brushSize + step, 1), 9)
           this.updateBrushSize()
+          return
         }
 
-        if (key === 'c') this.clear()
+        // On some layouts, `+` itself needs Shift.
+        if (event.shiftKey) return
+
+        shortcutButtons
+          .find((button) => button.getAttribute('aria-keyshortcuts')!.toLowerCase() === key)
+          ?.click()
       })
     },
   }))

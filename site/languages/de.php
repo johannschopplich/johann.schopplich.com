@@ -41,6 +41,8 @@ return [
         'drauu.stylus' => 'Stift',
         'drauu.draw' => 'Freihand',
         'drauu.line' => 'Linie',
+        'drauu.rectangle' => 'Rechteck',
+        'drauu.ellipse' => 'Ellipse',
         'drauu.size' => 'Strichstärke',
         'drauu.clear' => 'Löschen',
         'drauu.download' => 'Herunterladen',

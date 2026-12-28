@@ -6,6 +6,14 @@
 
 $toolClass = 'grid place-items-center size-8 hover:bg-contrast-lowest focus:bg-contrast-lowest aria-[pressed=true]:border aria-[pressed=true]:border-theme-border';
 
+$modes = [
+  'stylus' => ['icon' => 'fountain-pen.svg', 'key' => 'S'],
+  'draw' => ['icon' => 'pencil.svg', 'key' => 'D'],
+  'line' => ['icon' => 'line.svg', 'key' => 'L'],
+  'rectangle' => ['icon' => 'rectangle.svg', 'key' => 'R'],
+  'ellipse' => ['icon' => 'ellipse.svg', 'key' => 'E']
+];
+
 ?>
 
 <?php snippet('layouts/default', slots: true) ?>
@@ -27,38 +35,31 @@ $toolClass = 'grid place-items-center size-8 hover:bg-contrast-lowest focus:bg-c
 
         <div
           x-data="drauuControls"
-          class="hidden items-center gap-1 mt-xs md:flex">
-          <button
-            class="<?= $toolClass ?>"
-            @click="setMode('stylus')"
-            :aria-pressed="mode === 'stylus'"
-            aria-label="<?= t('drauu.stylus') ?>"
-            title="<?= t('drauu.stylus') ?>"><?= icon('fountain-pen.svg') ?></button>
-          <button
-            class="<?= $toolClass ?>"
-            @click="setMode('draw')"
-            :aria-pressed="mode === 'draw'"
-            aria-label="<?= t('drauu.draw') ?>"
-            title="<?= t('drauu.draw') ?>"><?= icon('pencil.svg') ?></button>
-          <button
-            class="<?= $toolClass ?>"
-            @click="setMode('line')"
-            :aria-pressed="mode === 'line'"
-            aria-label="<?= t('drauu.line') ?>"
-            title="<?= t('drauu.line') ?>"><?= icon('line.svg') ?></button>
+          class="hidden flex-wrap items-center gap-1 mt-xs md:flex">
+          <?php foreach ($modes as $mode => ['icon' => $icon, 'key' => $key]): ?>
+            <button
+              class="<?= $toolClass ?>"
+              @click="setMode('<?= $mode ?>')"
+              :aria-pressed="mode === '<?= $mode ?>'"
+              aria-label="<?= t('drauu.' . $mode) ?>"
+              aria-keyshortcuts="<?= $key ?>"
+              title="<?= t('drauu.' . $mode) ?> (<?= $key ?>)"><?= icon($icon) ?></button>
+          <?php endforeach ?>
           <span class="relative">
             <select
               class="appearance-none pl-1 pr-[1em] h-8 font-heading hover:bg-contrast-lowest focus:bg-contrast-lowest"
               x-model.number="brushSize"
               @change="updateBrushSize()"
-              title="<?= t('drauu.size') ?>">
+              aria-label="<?= t('drauu.size') ?>"
+              aria-keyshortcuts="Plus -"
+              title="<?= t('drauu.size') ?> (+/−)">
               <?php foreach (range(1, 9) as $number): ?>
                 <option value="<?= $number ?>" <?php e($number === 3, ' selected') ?>><?= $number ?></option>
               <?php endforeach ?>
             </select>
             <svg class="absolute top-1/2 right-0 w-[1em] -translate-y-1/2 pointer-events-none" viewBox="0 0 16 4" aria-hidden="true"><path d="M4 0h6L7 4" /></svg>
           </span>
-          <button @click="clear()" class="<?= $toolClass ?> ml-auto" aria-label="<?= t('drauu.clear') ?>" title="<?= t('drauu.clear') ?>"><?= icon('trash.svg') ?></button>
+          <button @click="clear()" class="<?= $toolClass ?> ml-auto" aria-label="<?= t('drauu.clear') ?>" aria-keyshortcuts="C" title="<?= t('drauu.clear') ?> (C)"><?= icon('trash.svg') ?></button>
           <button @click="download()" class="<?= $toolClass ?>" aria-label="<?= t('drauu.download') ?>" title="<?= t('drauu.download') ?>"><?= icon('download.svg') ?></button>
         </div>
       </div>

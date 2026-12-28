@@ -41,6 +41,8 @@ return [
         'drauu.stylus' => 'Stylus',
         'drauu.draw' => 'Draw',
         'drauu.line' => 'Line',
+        'drauu.rectangle' => 'Rectangle',
+        'drauu.ellipse' => 'Ellipse',
         'drauu.size' => 'Stroke Width',
         'drauu.clear' => 'Clear',
         'drauu.download' => 'Download',
