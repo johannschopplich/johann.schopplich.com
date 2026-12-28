@@ -1,6 +1,8 @@
 <?php
 
 use JohannSchopplich\Website\GalleryImageBlock;
+use Kirby\Cms\File;
+use Kirby\Image\Focus;
 use OzdemirBurak\Iris\Color\Hex;
 
 /** @var \Kirby\Template\Slots $slots */
@@ -35,10 +37,18 @@ $cellHeight = match ($height ?? null) {
       $alt = $slide?->altText() ?? $image->alt()->value() ?? '';
       $mockup = $slide?->mockup()->value() ?: 'none';
       $isDocument = $mockup === 'document';
+      $isBleed = $slide?->bleed()->toBool() && in_array($mockup, ['document', 'phone'], true);
+      // The frame grows past the cell and slides along the focus point: at the
+      // top it runs off the bottom edge, at the bottom off the top edge. Below
+      // `md`, the cell is too narrow for an enlarged document.
+      $bleedClass = 'md:relative md:top-[calc(100%*(1-var(--zoom))*var(--focus-y))] md:h-[calc(100%*var(--zoom))]';
+      $focusY = $isBleed && $image instanceof File && $image->focus()->isNotEmpty()
+        ? Focus::parse(Focus::normalize($image->focus()->value()))[1]
+        : 0;
       $frameClass = match ($mockup) {
-        'document' => 'p-2 h-full w-fit border border-dashed border-$cell-border md:p-3',
+        'document' => 'h-full w-fit border-dashed border-$cell-border ' . ($isBleed ? 'max-md:p-2 max-md:border md:[--zoom:2] ' . $bleedClass : 'p-2 border md:p-3'),
         // A fixed radius turns the phone into a pill in the tight row.
-        'phone' => 'relative overflow-hidden h-full w-fit border border-$cell-border rounded-[calc(var(--cell-h)*0.05)] before:content-empty before:absolute before:top-[1.5%] before:left-1/2 before:z-1 before:h-[2.5%] before:w-[18%] before:bg-$cell-border before:rounded-full before:-translate-x-1/2',
+        'phone' => 'relative overflow-hidden h-full w-fit border border-$cell-border rounded-[calc(var(--cell-h)*0.05*var(--zoom,1))] before:content-empty before:absolute before:top-[1.5%] before:left-1/2 before:z-1 before:h-[2.5%] before:w-[18%] before:bg-$cell-border before:rounded-full before:-translate-x-1/2' . ($isBleed ? ' md:[--zoom:1.5] ' . $bleedClass : ''),
         default => null
       };
       $bgHex = $slide?->bgColor()->value() ?: null;
@@ -69,7 +79,7 @@ $cellHeight = match ($height ?? null) {
             'phone' => 'px-5xl py-lg h-$cell-h md:px-8xl md:py-5xl',
             default => 'flex items-center justify-center h-full'
           } ?>"
-          style="--cell-bg: <?= $cellBg ?>; --cell-border: <?= $cellBorder ?>"
+          style="--cell-bg: <?= $cellBg ?>; --cell-border: <?= $cellBorder ?><?php e($isBleed, '; --focus-y: ' . $focusY) ?>"
         >
           <?php if ($mockup === 'desktop'): ?>
             <div class="self-stretch flex items-center gap-1 px-1.5 h-4 border-x border-t border-$cell-border rounded-t-lg">

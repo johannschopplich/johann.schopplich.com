@@ -60,6 +60,17 @@ fields:
           de: Keine
           en: None
         icon: cancel-small
+  bleed:
+    label:
+      de: Anschnitt
+      en: Bleed
+    type: toggle
+    text:
+      de: Vergrößert zeigen und anschneiden
+      en: Show enlarged and cut off
+    help:
+      de: Gilt für Dokument und Telefon, ab Tablet-Breite. Der Fokuspunkt der Datei bestimmt, welcher Teil sichtbar bleibt, ohne Fokuspunkt ist es der obere.
+      en: Applies to document and phone, from tablet width up. The file's focus point decides which part stays visible; without one, it is the top.
   bgColor:
     label:
       de: Hintergrundfarbe
