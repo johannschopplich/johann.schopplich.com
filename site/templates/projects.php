@@ -28,19 +28,27 @@
     <?php /** @var \ProjectPage $project */ ?>
     <div>
       <div class="relative px-gutter pb-lg">
-        <h2 class="title text-2xl">
-          <a
-            href="<?= $project->url() ?>"
-            class="link-default">
-            <span class="absolute inset-0" aria-hidden="true"></span>
-            <?= $project->title()->escape() ?>
-          </a>
-        </h2>
+        <div class="lg:flex lg:gap-3 lg:items-baseline">
+          <h2 class="title text-2xl lg:leader lg:flex-1">
+            <a
+              href="<?= $project->url() ?>"
+              class="link-default">
+              <span class="absolute inset-0" aria-hidden="true"></span>
+              <?= $project->title()->escape() ?>
+            </a>
+          </h2>
 
-        <p class="subtext leader text-contrast-medium">
-          <?= $project->subtitle()->escape() ?>
-          <span class="leader-end"><?= $project->years() ?></span>
-        </p>
+          <p class="subtext max-lg:leader lg:whitespace-nowrap">
+            <?= $project->subtitle()->escape() ?><span class="max-lg:hidden">,</span>
+            <span class="leader-end"><?= $project->years() ?></span>
+          </p>
+        </div>
+
+        <?php if ($project->description()->isNotEmpty()): ?>
+          <div class="prose mt-3 max-w-prose text-sm text-pretty text-contrast-medium lg:mt-2">
+            <p><?= esc($project->descriptionWithoutEmoji()) ?></p>
+          </div>
+        <?php endif ?>
       </div>
 
       <?php snippet('components/carousel', [

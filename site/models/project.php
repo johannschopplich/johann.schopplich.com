@@ -29,6 +29,13 @@ class ProjectPage extends \Kirby\Cms\Page
         return $from === $to ? (string) $from : $from . '–' . $to;
     }
 
+    public function descriptionWithoutEmoji(): string
+    {
+        $description = $this->description()->value();
+
+        return preg_replace('/^[\p{Extended_Pictographic}\x{FE0F}\x{200D}]+\s*/u', '', $description) ?? $description;
+    }
+
     public function subtitleWithYears(): string
     {
         return implode(', ', array_filter([$this->subtitle()->value(), $this->years()]));
