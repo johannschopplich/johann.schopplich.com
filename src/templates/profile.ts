@@ -5,14 +5,14 @@ const DRAW_COLOR = '#fff'
 const EXPORT_COLOR = '#000'
 
 const KEYBOARD_MODES: Record<string, DrawingMode> = {
-  KeyL: 'line',
-  KeyD: 'draw',
-  KeyS: 'stylus',
-  KeyR: 'rectangle',
-  KeyE: 'ellipse',
+  l: 'line',
+  d: 'draw',
+  s: 'stylus',
+  r: 'rectangle',
+  e: 'ellipse',
 }
 
-const BRUSH_SIZE_STEPS: Record<string, number> = { Equal: 1, Minus: -1 }
+const BRUSH_SIZE_STEPS: Record<string, number> = { '+': 1, '=': 1, '-': -1 }
 
 export default function () {
   if (isBelow('md')) return
@@ -91,7 +91,9 @@ export default function () {
         // Elsewhere on the page, the keys belong to the browser and to assistive tools.
         if (!drawingArea.matches(':hover, :focus-within')) return
 
-        if (event.code === 'KeyZ' && (event.ctrlKey || event.metaKey)) {
+        const key = event.key.toLowerCase()
+
+        if (key === 'z' && (event.ctrlKey || event.metaKey)) {
           if (event.shiftKey) {
             this.drauu.redo()
           } else {
@@ -102,16 +104,16 @@ export default function () {
 
         if (event.shiftKey || event.ctrlKey || event.metaKey || event.altKey) return
 
-        const mode = KEYBOARD_MODES[event.code]
+        const mode = KEYBOARD_MODES[key]
         if (mode) this.setMode(mode)
 
-        const step = BRUSH_SIZE_STEPS[event.code]
+        const step = BRUSH_SIZE_STEPS[key]
         if (step) {
           this.brushSize = Math.min(Math.max(this.brushSize + step, 1), 9)
           this.updateBrushSize()
         }
 
-        if (event.code === 'KeyC') this.clear()
+        if (key === 'c') this.clear()
       })
     },
   }))
