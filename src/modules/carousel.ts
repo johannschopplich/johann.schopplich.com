@@ -1,3 +1,5 @@
+import { prefersReducedMotion } from '../components/_shared'
+
 // Blossom keeps its drag engine off wherever `ontouchmove` exists, so a
 // touchscreen laptop would download it for nothing.
 const shouldLoadBlossom =
@@ -9,6 +11,7 @@ export async function install() {
 
   for (const scroller of scrollers) {
     syncCounter(scroller)
+    centerCutOffSlideOnClick(scroller)
   }
 
   if (!shouldLoadBlossom) return
@@ -57,13 +60,37 @@ function syncCounter(scroller: HTMLElement) {
   )
 }
 
+function centerCutOffSlideOnClick(scroller: HTMLElement) {
+  scroller.addEventListener('click', (event) => {
+    const slide = (event.target as Element).closest<HTMLElement>('[role="group"]')
+    if (!slide) return
+
+    const slideRect = slide.getBoundingClientRect()
+    const scrollerRect = scroller.getBoundingClientRect()
+    // Slides sit on fractional pixels.
+    const isCutOff =
+      slideRect.left < scrollerRect.left - 1 || slideRect.right > scrollerRect.right + 1
+    if (!isCutOff) return
+
+    // Blossom restores the scroll styles just before the click, and Safari
+    // scrolls back unless they render first.
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        scroller.scrollBy({
+          left: getOffsetFromCenter(scroller, slide),
+          behavior: prefersReducedMotion.matches ? 'instant' : 'smooth',
+        })
+      })
+    })
+  })
+}
+
 function findCenteredSlideIndex(scroller: HTMLElement, slides: HTMLElement[]) {
-  const center = scroller.scrollLeft + scroller.clientWidth / 2
   let closestIndex = 0
   let closestDistance = Infinity
 
   for (const [index, slide] of slides.entries()) {
-    const distance = Math.abs(slide.offsetLeft + slide.offsetWidth / 2 - center)
+    const distance = Math.abs(getOffsetFromCenter(scroller, slide))
     if (distance < closestDistance) {
       closestIndex = index
       closestDistance = distance
@@ -71,4 +98,8 @@ function findCenteredSlideIndex(scroller: HTMLElement, slides: HTMLElement[]) {
   }
 
   return closestIndex
+}
+
+function getOffsetFromCenter(scroller: HTMLElement, slide: HTMLElement) {
+  return slide.offsetLeft + slide.offsetWidth / 2 - (scroller.scrollLeft + scroller.clientWidth / 2)
 }
