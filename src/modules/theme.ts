@@ -5,12 +5,18 @@ import { colors } from '../generated/tokens.json' with { type: 'json' }
 
 const themes = ['light', 'dark'] as const
 
+const prefersDark = matchMedia('(prefers-color-scheme: dark)')
+
 const themeColor: Record<(typeof themes)[number], string> = {
   light: colors.background.light.hex,
   dark: colors.background.dark.hex,
 }
 
 export function install() {
+  prefersDark.addEventListener('change', () => {
+    if (!localStorage.getItem('color-scheme')) applyTheme(getSystemTheme())
+  })
+
   const themeSwitcher = document.querySelector('[data-theme-switcher]')
 
   themeSwitcher?.addEventListener('click', () => {
@@ -26,6 +32,10 @@ export function install() {
   })
 }
 
+function getSystemTheme() {
+  return prefersDark.matches ? 'dark' : 'light'
+}
+
 function getNextTheme(currentTheme?: string) {
   return themes.find((theme) => theme !== currentTheme)!
 }
@@ -34,9 +44,7 @@ function applyTheme(theme: (typeof themes)[number]) {
   document.documentElement.dataset.theme = theme
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', themeColor[theme])
 
-  const systemTheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-
-  if (theme === systemTheme) {
+  if (theme === getSystemTheme()) {
     localStorage.removeItem('color-scheme')
   } else {
     localStorage.setItem('color-scheme', theme)
