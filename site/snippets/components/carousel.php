@@ -11,16 +11,35 @@ use OzdemirBurak\Iris\Color\Hex;
 /** @var string|null $height */
 /** @var string|null $label What the gallery shows, for pages with several */
 
-// A mockup cell takes this as a fixed height, an image without one is only
-// capped by it. Cells stretch to the tallest, so a short image gets matted.
-// The name is a contract: `home-photos.php` sizes its slotted card with `h-$cell-h`.
+// `--cell-h` is a contract: `home-photos.php` sizes its slotted card with
+// `h-$cell-h`.
 $cellHeight = match ($height ?? null) {
   'tight' => '[--cell-h:25svh] md:[--cell-h:min(50vw,31svh)] 2xl:[--cell-h:25svh]',
   default => '[--cell-h:clamp(50svh,50vw,75svh)] md:[--cell-h:min(50vw,62svh)] 2xl:[--cell-h:min(50vw,50svh)]'
 };
 
+$slides = $query->values(function ($item) {
+  $block = $item instanceof GalleryImageBlock ? $item : null;
+
+  return [
+    'block' => $block,
+    'image' => $block?->source() ?? $item,
+    'mockup' => $block?->mockup()->value() ?: 'none'
+  ];
+});
+
+// Without a mockup, the row is as tall as the narrowest image at full width,
+// at most `--cell-h`.
+$isRowMockupless = array_unique(array_column($slides, 'mockup')) === ['none'];
+$narrowestRatio = $isRowMockupless
+  ? min(array_map(fn ($slide) => $slide['image']->ratio(), $slides))
+  : null;
+$rowHeight = $isRowMockupless
+  ? '[--row-h:min(calc(100vw/var(--row-ar)),var(--cell-h))]'
+  : '[--row-h:var(--cell-h)]';
+
 ?>
-<div class="<?= $cellHeight ?>" data-carousel>
+<div class="<?= $cellHeight ?> <?= $rowHeight ?>"<?php if ($isRowMockupless): ?> style="--row-ar: <?= round($narrowestRatio, 6) ?>"<?php endif ?> data-carousel>
   <div
     class="relative overflow-x-auto overscroll-x-contain flex gap-xs snap-x snap-mandatory [scrollbar-width:none] children:snap-center"
     tabindex="0"
@@ -29,33 +48,28 @@ $cellHeight = match ($height ?? null) {
     aria-label="<?= t('carousel.label') . (isset($label) ? ': ' . esc($label, 'attr') : '') ?>"
     data-carousel-scroller
   >
-    <?php foreach ($query->values() as $index => $item): ?>
+    <?php foreach ($slides as $index => ['block' => $block, 'image' => $image, 'mockup' => $mockup]): ?>
       <?php
-      $slide = $item instanceof GalleryImageBlock ? $item : null;
       /** @var \Kirby\Cms\File|\Kirby\Filesystem\Asset $image */
-      $image = $slide?->source() ?? $item;
-      $alt = $slide?->altText() ?? $image->alt()->value() ?? '';
-      $mockup = $slide?->mockup()->value() ?: 'none';
+      $alt = $block?->altText() ?? $image->alt()->value() ?? '';
       $isDocument = $mockup === 'document';
-      $isBleed = $slide?->bleed()->toBool() && in_array($mockup, ['document', 'phone'], true);
+      $isBleed = $block?->bleed()->toBool() && in_array($mockup, ['document', 'phone'], true);
       // The frame grows past the cell and slides along the focus point: at the
       // top it runs off the bottom edge, at the bottom off the top edge. It
       // never grows wider than the viewport inside the padding of the cell.
-      $bleedClass = 'relative top-[calc(100%*var(--focus-y))] w-fit h-[min(calc(100%*var(--zoom)),calc((100vw-2*var(--cell-px))/var(--ar)))] -translate-y-[calc(100%*var(--focus-y))]';
-      $focusY = $isBleed && $image instanceof File && $image->focus()->isNotEmpty()
-        ? Focus::parse(Focus::normalize($image->focus()->value()))[1]
-        : 0;
+      $bleedFrameClass = 'relative top-[calc(100%*var(--focus-y))] w-fit h-[min(calc(100%*var(--zoom)),calc((100vw-2*var(--cell-px))/var(--ar)))] -translate-y-[calc(100%*var(--focus-y))]';
+      [$focusX, $focusY] = $image instanceof File && $image->focus()->isNotEmpty()
+        ? Focus::parse(Focus::normalize($image->focus()->value()))
+        : [0.5, 0];
       $frameClass = match ($mockup) {
-        'document' => $isBleed ? '[--zoom:2] ' . $bleedClass : 'p-2 h-full w-fit border border-dashed border-$cell-border md:p-3',
+        'document' => $isBleed ? '[--zoom:2] ' . $bleedFrameClass : 'p-2 h-full w-fit border border-dashed border-$cell-border md:p-3',
         // A fixed radius turns the phone into a pill in the tight row.
-        'phone' => ($isBleed ? '[--zoom:1.5] ' . $bleedClass : 'relative h-full w-fit') . ' overflow-hidden border border-$cell-border rounded-[calc(var(--cell-h)*0.05*var(--zoom,1))] before:content-empty before:absolute before:top-[1.5%] before:left-1/2 before:z-1 before:h-[2.5%] before:w-[18%] before:bg-$cell-border before:rounded-full before:-translate-x-1/2',
+        'phone' => ($isBleed ? '[--zoom:1.5] ' . $bleedFrameClass : 'relative h-full w-fit') . ' overflow-hidden border border-$cell-border rounded-[calc(var(--cell-h)*0.05*var(--zoom,1))] before:content-empty before:absolute before:top-[1.5%] before:left-1/2 before:z-1 before:h-[2.5%] before:w-[18%] before:bg-$cell-border before:rounded-full before:-translate-x-1/2',
         default => null
       };
-      $bgHex = $slide?->bgColor()->value() ?: null;
-      $borderHex = $slide?->borderColor()->value() ?: null;
+      $bgHex = $block?->bgColor()->value() ?: null;
+      $borderHex = $block?->borderColor()->value() ?: null;
 
-      // A mockup-less image is sized by width, so below `md` it can end shorter
-      // than the row and the cell shows through above and below it.
       $cellBg = $bgHex ?? ($mockup === 'none'
         ? $image->averageColor()
         : 'var(--un-color-contrast-lower)');
@@ -77,9 +91,9 @@ $cellHeight = match ($height ?? null) {
             'document' => ($isBleed ? '[--cell-px:var(--un-content-gutter)]' : '[--cell-px:var(--spacing-5xl)]') . ' px-$cell-px py-xl h-$cell-h md:[--cell-px:var(--spacing-8xl)] md:py-5xl xl:[--cell-px:9rem]',
             'desktop' => '[--max-ar:1.6] [--cell-px:var(--spacing-lg)] flex flex-col items-center justify-center px-$cell-px py-lg h-$cell-h md:[--cell-px:var(--spacing-5xl)] md:py-5xl',
             'phone' => '[--cell-px:var(--spacing-5xl)] px-$cell-px py-lg h-$cell-h md:[--cell-px:var(--spacing-8xl)] md:py-5xl',
-            default => 'flex items-center justify-center h-full'
+            default => null
           } ?>"
-          style="--cell-bg: <?= $cellBg ?>; --cell-border: <?= $cellBorder ?>; --ar: <?= round($image->ratio(), 6) ?><?php e($isBleed, '; --focus-y: ' . $focusY) ?>"
+          style="--cell-bg: <?= $cellBg ?>; --cell-border: <?= $cellBorder ?>; --ar: <?= round($image->ratio(), 6) ?>; --focus-x: <?= $focusX ?>; --focus-y: <?= $focusY ?>"
         >
           <?php if ($mockup === 'desktop'): ?>
             <div class="self-stretch flex items-center gap-1 px-1.5 h-4 border-x border-t border-$cell-border rounded-t-lg">
@@ -104,7 +118,9 @@ $cellHeight = match ($height ?? null) {
               // With a border, WebKit applies the aspect ratio to the content box and
               // the image ends narrower than the chrome bar.
               'desktop' => 'w-auto h-[min(calc((100%-1rem)*min(1,var(--max-ar)/var(--ar))),calc((100vw-2*var(--cell-px))/var(--ar)))] rounded-b-lg outline -outline-offset-1 outline-$cell-border',
-              default => 'w-auto h-[min(calc(100vw/var(--ar)),var(--cell-h))]'
+              // Where the image is wider than the screen, it slides along the
+              // focus point and its sides are cut off.
+              default => 'relative left-[calc(100%*var(--focus-x))] max-w-none w-auto h-$row-h -translate-x-[calc(100%*var(--focus-x))]'
             } ?>"
             data-thumbhash="<?= $image->thumbhash() ?>"
             loading="lazy"
