@@ -23,7 +23,7 @@
 <div class="pb-8xl space-y-section">
   <?php foreach ($page->chapters() as $title => $photosByYear): ?>
     <section>
-      <h2 class="title leader px-gutter pb-lg text-2xl tabular-nums">
+      <h2 class="title leader-digits px-gutter pb-lg text-2xl tabular-nums">
         <?= $title ?>
       </h2>
 

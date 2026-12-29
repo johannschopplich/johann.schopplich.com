@@ -13,7 +13,7 @@
       >
         <?php // Below `lg`, the year covers the line of the row that follows it. ?>
         <div class="max-lg:relative max-lg:z-1 max-lg:bg-theme-background lg:pt-xl">
-          <h2 class="title text-2xl/none tabular-nums max-lg:leader md:text-3xl/none lg:sticky lg:top-[calc(var(--un-header-height,3.2rem)_+_var(--spacing-xl))] lg:pb-lg">
+          <h2 class="title text-2xl/none tabular-nums max-lg:leader-digits md:text-3xl/none lg:sticky lg:top-[calc(var(--un-header-height,3.2rem)_+_var(--spacing-xl))] lg:pb-lg">
             <?= $year ?>
           </h2>
         </div>

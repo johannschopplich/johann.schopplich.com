@@ -34,6 +34,9 @@
 
     --un-section-gap: var(--spacing-8xl);
 
+    /* How far a leader rule sits above the baseline: just above the middle of the lowercase letters. */
+    --un-leader-rise: 0.57ex;
+
     --un-decoration-thickness: max(1px, 0.1em);
     --un-decoration-offset: max(2px, 0.15em);
 

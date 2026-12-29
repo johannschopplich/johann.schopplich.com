@@ -9,10 +9,10 @@ $text = preg_replace_callback(
   $block->text()->permalinksToUrls()->withBrandIcons()->value()
 );
 
-$figureClass = 'inline-block select-none touch-manipulation [&>svg]:h-full [&>svg]:w-auto';
+$figureClass = 'select-none touch-manipulation [&>svg]:w-auto';
 
 // The figure follows the comma that ends the greeting. The clamp subtracts the width of the German first line. The left margin is optical kerning: the comma sits too low to meet the hand. The right margin lets the two empty columns, the room for the waving hand, overlap the space that follows, and adds a little air.
-$figure = '<span class="whitespace-nowrap sm:hidden" aria-hidden="true">&nbsp;<span class="[--figure-h:round(down,clamp(36px,100cqi_-_17rem,54px),9px)] ' . $figureClass . ' -ml-[0.15em] mr-[calc(var(--figure-h)_*_-2_/_9_+_0.1em)] h-$figure-h" data-wave>' . icon('johann.svg') . '</span></span>';
+$figure = '<span class="whitespace-nowrap sm:hidden" aria-hidden="true">&nbsp;<span class="[--figure-h:round(down,clamp(36px,100cqi_-_17rem,54px),9px)] inline-block -ml-[0.15em] mr-[calc(var(--figure-h)_*_-2_/_9_+_0.1em)] h-$figure-h ' . $figureClass . ' [&>svg]:h-full" data-wave>' . icon('johann.svg') . '</span></span>';
 $heading = preg_replace('/^([^,<]+,)\s+/', '$1' . $figure . ' ', $block->heading());
 
 ?>
@@ -39,10 +39,10 @@ $heading = preg_replace('/^([^,<]+,)\s+/', '$1' . $figure . ' ', $block->heading
     <?php endif ?>
   </div>
 
-  <?php /* The figure stands on the line of the section head that follows: the type of a section title makes `0.5lh` half the height of that head. Its right margin clears the link in the head. */ ?>
+  <?php /* The link is a line of its own over the heading of the section head that follows, with the same type. The figure stands on that line as high as the rule of the head sits, so its feet meet the rule in every browser, and its negative top margin keeps the line from growing. The right margin of the link clears the link in the head. */ ?>
   <a
     href="<?= page('about')->url() ?>"
-    class="section-title [--figure-h:round(down,min(var(--un-section-gap),117px),9px)] absolute right-$un-content-gutter -bottom-$un-section-gap <?= $figureClass ?> mr-[11rem] -mb-[0.5lh] h-$figure-h max-sm:hidden"
+    class="section-title [--figure-h:round(down,min(var(--un-section-gap),117px),9px)] absolute top-[calc(100%_+_var(--un-section-gap))] right-$un-content-gutter block mr-[11rem] <?= $figureClass ?> [&>svg]:inline [&>svg]:mt-[calc(var(--figure-h)_*_-1)] [&>svg]:h-$figure-h [&>svg]:align-$un-leader-rise max-sm:hidden"
     data-wave
   >
     <?= icon('johann.svg') ?>

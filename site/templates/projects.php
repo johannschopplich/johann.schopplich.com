@@ -28,19 +28,21 @@
     <?php /** @var \ProjectPage $project */ ?>
     <div>
       <div class="relative px-gutter pb-lg">
-        <div class="lg:flex lg:gap-3 lg:items-baseline">
-          <h2 class="title text-2xl lg:leader lg:flex-1">
+        <div class="title text-2xl lg:leader">
+          <h2>
             <a
               href="<?= $project->url() ?>"
               class="link-default">
-              <span class="absolute inset-0" aria-hidden="true"></span>
+              <span class="absolute inset-0 z-1" aria-hidden="true"></span>
               <?= $project->title()->escape() ?>
             </a>
           </h2>
 
-          <p class="subtext max-lg:leader lg:whitespace-nowrap">
-            <?= $project->subtitle()->escape() ?><span class="max-lg:hidden">,</span>
-            <span class="leader-end"><?= $project->years() ?></span>
+          <p class="text-theme-base lg:leader-label">
+            <span class="subtext font-normal max-lg:leader lg:relative lg:top-$un-leader-rise">
+              <?= $project->subtitle()->escape() ?><span class="max-lg:hidden">,</span>
+              <span class="leader-end"><?= $project->years() ?></span>
+            </span>
           </p>
         </div>
 
