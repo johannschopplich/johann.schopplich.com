@@ -27,8 +27,8 @@
   <?php foreach ($children = $page->children()->listed() as $project): ?>
     <?php /** @var \ProjectPage $project */ ?>
     <div>
-      <div class="relative px-gutter pb-lg">
-        <div class="title text-2xl lg:leader">
+      <div class="relative px-gutter pb-lg max-lg:flex max-lg:flex-col">
+        <div class="title text-2xl max-lg:contents lg:leader">
           <h2>
             <a
               href="<?= $project->url() ?>"
@@ -38,7 +38,7 @@
             </a>
           </h2>
 
-          <p class="text-theme-base lg:leader-label">
+          <p class="text-theme-base max-lg:order-1 max-lg:mt-3 lg:leader-label">
             <span class="subtext font-normal max-lg:leader lg:relative lg:top-$un-leader-rise">
               <?= $project->subtitle()->escape() ?><span class="max-lg:hidden">,</span>
               <span class="leader-end"><?= $project->years() ?></span>
@@ -47,7 +47,7 @@
         </div>
 
         <?php if ($project->description()->isNotEmpty()): ?>
-          <div class="prose mt-3 max-w-prose text-sm text-pretty text-contrast-medium lg:mt-2">
+          <div class="prose mt-2 max-w-prose text-sm text-pretty text-contrast-medium">
             <p><?= esc($project->descriptionWithoutEmoji()) ?></p>
           </div>
         <?php endif ?>
