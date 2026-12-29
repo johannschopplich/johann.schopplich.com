@@ -39,16 +39,16 @@ $cellHeight = match ($height ?? null) {
       $isDocument = $mockup === 'document';
       $isBleed = $slide?->bleed()->toBool() && in_array($mockup, ['document', 'phone'], true);
       // The frame grows past the cell and slides along the focus point: at the
-      // top it runs off the bottom edge, at the bottom off the top edge. Below
-      // `md`, the cell is too narrow for an enlarged document.
-      $bleedClass = 'md:relative md:top-[calc(100%*(1-var(--zoom))*var(--focus-y))] md:h-[calc(100%*var(--zoom))]';
+      // top it runs off the bottom edge, at the bottom off the top edge. It
+      // never grows wider than the viewport inside the padding of the cell.
+      $bleedClass = 'relative top-[calc(100%*var(--focus-y))] w-fit h-[min(calc(100%*var(--zoom)),calc((100vw-2*var(--cell-px))/var(--ar)))] -translate-y-[calc(100%*var(--focus-y))]';
       $focusY = $isBleed && $image instanceof File && $image->focus()->isNotEmpty()
         ? Focus::parse(Focus::normalize($image->focus()->value()))[1]
         : 0;
       $frameClass = match ($mockup) {
-        'document' => 'h-full w-fit border-dashed border-$cell-border ' . ($isBleed ? 'max-md:p-2 max-md:border md:[--zoom:2] ' . $bleedClass : 'p-2 border md:p-3'),
+        'document' => $isBleed ? '[--zoom:2] ' . $bleedClass : 'p-2 h-full w-fit border border-dashed border-$cell-border md:p-3',
         // A fixed radius turns the phone into a pill in the tight row.
-        'phone' => 'relative overflow-hidden h-full w-fit border border-$cell-border rounded-[calc(var(--cell-h)*0.05*var(--zoom,1))] before:content-empty before:absolute before:top-[1.5%] before:left-1/2 before:z-1 before:h-[2.5%] before:w-[18%] before:bg-$cell-border before:rounded-full before:-translate-x-1/2' . ($isBleed ? ' md:[--zoom:1.5] ' . $bleedClass : ''),
+        'phone' => ($isBleed ? '[--zoom:1.5] ' . $bleedClass : 'relative h-full w-fit') . ' overflow-hidden border border-$cell-border rounded-[calc(var(--cell-h)*0.05*var(--zoom,1))] before:content-empty before:absolute before:top-[1.5%] before:left-1/2 before:z-1 before:h-[2.5%] before:w-[18%] before:bg-$cell-border before:rounded-full before:-translate-x-1/2',
         default => null
       };
       $bgHex = $slide?->bgColor()->value() ?: null;
@@ -74,12 +74,12 @@ $cellHeight = match ($height ?? null) {
       >
         <div
           class="overflow-hidden [background:var(--cell-bg)] <?= match ($mockup) {
-            'document' => 'px-5xl py-xl h-$cell-h md:px-8xl md:py-5xl xl:px-[9rem]',
-            'desktop' => '[--max-ar:1.6] flex flex-col items-center justify-center p-lg h-$cell-h md:p-5xl',
-            'phone' => 'px-5xl py-lg h-$cell-h md:px-8xl md:py-5xl',
+            'document' => ($isBleed ? '[--cell-px:var(--un-content-gutter)]' : '[--cell-px:var(--spacing-5xl)]') . ' px-$cell-px py-xl h-$cell-h md:[--cell-px:var(--spacing-8xl)] md:py-5xl xl:[--cell-px:9rem]',
+            'desktop' => '[--max-ar:1.6] [--cell-px:var(--spacing-lg)] flex flex-col items-center justify-center px-$cell-px py-lg h-$cell-h md:[--cell-px:var(--spacing-5xl)] md:py-5xl',
+            'phone' => '[--cell-px:var(--spacing-5xl)] px-$cell-px py-lg h-$cell-h md:[--cell-px:var(--spacing-8xl)] md:py-5xl',
             default => 'flex items-center justify-center h-full'
           } ?>"
-          style="--cell-bg: <?= $cellBg ?>; --cell-border: <?= $cellBorder ?><?php e($isBleed, '; --focus-y: ' . $focusY) ?>"
+          style="--cell-bg: <?= $cellBg ?>; --cell-border: <?= $cellBorder ?>; --ar: <?= round($image->ratio(), 6) ?><?php e($isBleed, '; --focus-y: ' . $focusY) ?>"
         >
           <?php if ($mockup === 'desktop'): ?>
             <div class="self-stretch flex items-center gap-1 px-1.5 h-4 border-x border-t border-$cell-border rounded-t-lg">
@@ -100,8 +100,8 @@ $cellHeight = match ($height ?? null) {
               // Fills the cell minus the `1rem` chrome bar, under two caps:
               // `--max-ar` is how wide the mockup may grow relative to its own
               // height – uncapped, a flat screenshot turns into a slab – and
-              // below `md` the cell runs full width, so its `p-lg` counts.
-              'desktop' => 'w-auto h-[min(calc((100%-1rem)*min(1,var(--max-ar)/var(--ar))),calc((100vw-2.25rem)/var(--ar)))] border border-$cell-border rounded-b-lg',
+              // below `md` the cell runs full width, so its padding counts.
+              'desktop' => 'w-auto h-[min(calc((100%-1rem)*min(1,var(--max-ar)/var(--ar))),calc((100vw-2*var(--cell-px))/var(--ar)))] border border-$cell-border rounded-b-lg',
               default => 'w-auto h-[min(calc(100vw/var(--ar)),var(--cell-h))]'
             } ?>"
             data-thumbhash="<?= $image->thumbhash() ?>"
@@ -110,7 +110,6 @@ $cellHeight = match ($height ?? null) {
             data-sizes="auto"
             width="<?= $image->width() ?>"
             height="<?= $image->height() ?>"
-            style="--ar: <?= round($image->width() / $image->height(), 6) ?>"
             alt="<?= esc($alt, 'attr') ?>"
           >
 

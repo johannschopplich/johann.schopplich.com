@@ -69,8 +69,8 @@ fields:
       de: Vergrößert zeigen und anschneiden
       en: Show enlarged and cut off
     help:
-      de: Gilt für Dokument und Telefon, ab Tablet-Breite. Der Fokuspunkt der Datei bestimmt, welcher Teil sichtbar bleibt, ohne Fokuspunkt ist es der obere.
-      en: Applies to document and phone, from tablet width up. The file's focus point decides which part stays visible; without one, it is the top.
+      de: Gilt für Dokument und Telefon. Der Fokuspunkt der Datei bestimmt, welcher Teil sichtbar bleibt, ohne Fokuspunkt ist es der obere.
+      en: Applies to document and phone. The file's focus point decides which part stays visible; without one, it is the top.
   bgColor:
     label:
       de: Hintergrundfarbe
@@ -87,5 +87,5 @@ fields:
     type: color
     width: 1/2
     help:
-      de: Ohne Farbe folgt das Dokument der Hintergrundfarbe, Browser und Telefon bleiben dunkel.
-      en: Without a color the document follows the background color, browser and phone stay dark.
+      de: Ohne Farbe folgt das Dokument der Hintergrundfarbe, Browser und Telefon bleiben dunkel. Ein angeschnittenes Dokument hat keinen Rahmen.
+      en: Without a color the document follows the background color, browser and phone stay dark. A cut-off document has no border.
