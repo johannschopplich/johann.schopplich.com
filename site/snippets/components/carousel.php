@@ -101,7 +101,9 @@ $cellHeight = match ($height ?? null) {
               // `--max-ar` is how wide the mockup may grow relative to its own
               // height – uncapped, a flat screenshot turns into a slab – and
               // below `md` the cell runs full width, so its padding counts.
-              'desktop' => 'w-auto h-[min(calc((100%-1rem)*min(1,var(--max-ar)/var(--ar))),calc((100vw-2*var(--cell-px))/var(--ar)))] border border-$cell-border rounded-b-lg',
+              // With a border, WebKit applies the aspect ratio to the content box and
+              // the image ends narrower than the chrome bar.
+              'desktop' => 'w-auto h-[min(calc((100%-1rem)*min(1,var(--max-ar)/var(--ar))),calc((100vw-2*var(--cell-px))/var(--ar)))] rounded-b-lg outline -outline-offset-1 outline-$cell-border',
               default => 'w-auto h-[min(calc(100vw/var(--ar)),var(--cell-h))]'
             } ?>"
             data-thumbhash="<?= $image->thumbhash() ?>"
