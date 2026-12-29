@@ -46,11 +46,11 @@ https://github.com/johannschopplich/johann.schopplich.com
   <?= vite()->js('main.ts') ?>
 
   <?= css([
-    'assets/fonts/CooperHewitt.css',
+    'assets/fonts/CooperHewitt.css?v=3',
     'assets/fonts/IosevkaAile.css',
     'assets/fonts/IosevkaMono.css'
   ]) ?>
-  <link rel="preload" href="/assets/fonts/woff2/CooperHewitt-Semibold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/woff2/CooperHewitt-Semibold.woff2?v=3" as="font" type="font/woff2" crossorigin>
 
   <script>
     <?= vite()->isDev()

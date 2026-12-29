@@ -8,7 +8,7 @@ end_of_line = lf
 trim_trailing_whitespace = true
 insert_final_newline = true
 
-[*.php]
+[*.{php,py}]
 indent_size = 4
 
 [site/snippets/llm/frontmatter.php]

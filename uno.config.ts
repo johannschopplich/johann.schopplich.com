@@ -147,9 +147,8 @@ export default defineConfig<Theme>({
         '[--reveal-from:0.5rem] z-2 hidden opacity-0 transition translate-y-$reveal-from pointer-events-none group-hover:delay-150 group-focus-visible:delay-150 group-has-[a:focus-visible]:delay-150 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 group-has-[a:focus-visible]:opacity-100 group-has-[a:focus-visible]:translate-y-0 motion-reduce:duration-0 lg:[@media(hover:hover)]:block',
 
       // Ten pixel rows high: steps of 5px keep each row on whole device pixels at 2x.
-      // Centered on the capitals, about 0.75em: `1cap` is wrong for Cooper Hewitt.
       'brand-icon':
-        '[--icon-h:round(1.1em,5px)] inline-block mr-[0.4em] h-$icon-h w-auto align-[calc((0.75em_-_var(--icon-h))_/_2)]',
+        '[--icon-h:round(1.1em,5px)] inline-block mr-[0.4em] h-$icon-h w-auto align-[calc((1cap_-_var(--icon-h))_/_2)]',
       'brand-links': '[&_a:has(svg)]:whitespace-nowrap',
       'action-link':
         'inline-flex items-center -m-2 p-2 text-xs/[1.05] font-heading font-500 uppercase tracking-[0.125ch]',
