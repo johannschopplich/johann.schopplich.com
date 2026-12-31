@@ -155,7 +155,8 @@ export default defineConfig<Theme>({
       // Ten pixel rows high: steps of 5px keep each row on whole device pixels at 2x.
       'brand-icon':
         '[--icon-h:round(1.1em,5px)] inline-block mr-[0.4em] h-$icon-h w-auto align-[calc((1cap_-_var(--icon-h))_/_2)]',
-      'brand-links': '[&_a:has(svg)]:whitespace-nowrap',
+      'brand-links':
+        '[&_a:has(svg)]:whitespace-nowrap [&_.brand-icon]:ml-[2px] [&_.brand-icon]:mr-[0.25em]',
       'action-link':
         'inline-flex items-center -m-2 p-2 text-xs/[1.05] font-heading font-500 uppercase tracking-[0.125ch]',
     },
