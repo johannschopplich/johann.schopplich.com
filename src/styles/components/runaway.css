@@ -1,18 +1,19 @@
 @layer components {
   /*
    * The frames of `page-on-legs.svg` sit side by side: standing,
-   * stepping back, crouching, then the run.
+   * stepping back, crouching, then the run. Their holds follow the beat in
+   * `brand-icon.css`.
    */
   .runaway {
     @media (prefers-reduced-motion: no-preference) {
       animation:
-        runaway-step-back 0.55s 0.9s step-end,
-        runaway-run-off 1.25s 1.45s ease-in forwards;
+        runaway-step-back 0.72s 0.9s step-end,
+        runaway-run-off 1.2s 1.62s ease-in forwards;
 
       & g {
         animation:
-          runaway-wind-up 0.55s 0.9s step-end,
-          runaway-run 0.2s 1.45s steps(4) 7;
+          runaway-wind-up 0.72s 0.9s step-end,
+          runaway-run 0.24s 1.62s steps(4) 5;
       }
     }
   }
@@ -23,7 +24,7 @@
       translate: calc(-100% / 11);
     }
 
-    18%,
+    16.67%,
     100% {
       translate: calc(-200% / 11);
     }
@@ -44,11 +45,11 @@
       transform: translateX(-100%);
     }
 
-    18% {
+    16.67% {
       transform: none;
     }
 
-    36%,
+    33.33%,
     100% {
       transform: translateX(-200%);
     }

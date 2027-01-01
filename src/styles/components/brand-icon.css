@@ -44,17 +44,16 @@
   /* A looping ring reads as a loading spinner. */
   a:is(:hover, :focus-visible) .brand-icon .hexagon > path {
     @media (prefers-reduced-motion: no-preference) {
-      animation: hexagon-draw calc((sibling-index() - 1) * 80ms) step-end;
+      animation: hexagon-draw calc((sibling-index() - 1) * 60ms) step-end;
     }
   }
 
   /*
    * One pixel of the drawing is one unit of its `viewBox`.
    *
-   * Every hold of the hippo and the ice lasts whole beats of 60 ms: 1 passes
-   * between two poses, 2 is a twitch such as a blink, 4 a moment to settle, 8 a
-   * look, and 12 a long look. Rests are free. A beat is 0.5% of the hippo's loop
-   * and a sixtieth of the ice's.
+   * Every hold lasts whole beats of 60 ms: 1 passes between two poses, 2 is a
+   * twitch such as a blink, 4 a moment to settle, 8 a look, and 12 a long look.
+   * Rests are free.
    */
   @keyframes hippo-duck {
     0%,
