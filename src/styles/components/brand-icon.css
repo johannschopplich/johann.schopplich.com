@@ -75,15 +75,15 @@
 
   @keyframes hippo-look {
     0%,
-    6.37%,
+    5.4%,
     12.58% {
       transform: translateY(1px);
     }
 
     0.56%,
-    6.85%,
+    5.89%,
     13.15%,
-    57.82%,
+    57.02%,
     62.5% {
       transform: none;
     }
@@ -92,14 +92,14 @@
       transform: translateX(-1px);
     }
 
-    58.47% {
+    57.66% {
       transform: translateX(1px);
     }
   }
 
   @keyframes hippo-blink {
     0%,
-    5.97%,
+    5%,
     12.58%,
     14.19%,
     64.6%,
@@ -108,7 +108,7 @@
     }
 
     0.97%,
-    7.58%,
+    6.61%,
     13.15%,
     15.08%,
     65.48%,
@@ -119,7 +119,7 @@
 
   @keyframes hippo-ear-left {
     0%,
-    5.97% {
+    5% {
       transform: none;
     }
 
@@ -136,7 +136,7 @@
       transform: none;
     }
 
-    7.26% {
+    6.29% {
       transform: scaleX(0.5);
     }
 
@@ -148,7 +148,7 @@
 
   @keyframes hippo-snout {
     0%,
-    5.97% {
+    5% {
       transform: translateX(-12px);
     }
 
@@ -156,17 +156,17 @@
       transform: translateX(-24px);
     }
 
-    6.37%,
+    5.4%,
     13.15% {
       transform: none;
     }
 
-    6.85%,
+    5.89%,
     12.58% {
       transform: scaleX(-1) translateX(-12px);
     }
 
-    7.26% {
+    6.29% {
       transform: scaleX(-1) translateX(-24px);
     }
   }
