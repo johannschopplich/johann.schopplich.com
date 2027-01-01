@@ -24,6 +24,13 @@
     }
   }
 
+  /* A looping ring reads as a loading spinner. */
+  a:is(:hover, :focus-visible) .brand-icon .hexagon > path {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: hexagon-draw calc((sibling-index() - 1) * 80ms) step-end;
+    }
+  }
+
   /* One pixel of the drawing is one unit of its `viewBox`. */
   @keyframes bear-duck {
     0%,
@@ -105,6 +112,12 @@
 
     29.58% {
       transform: none;
+    }
+  }
+
+  @keyframes hexagon-draw {
+    from {
+      opacity: 0;
     }
   }
 }
