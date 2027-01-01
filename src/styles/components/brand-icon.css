@@ -1,21 +1,21 @@
 @layer components {
-  /* `brand-icon.css` in `byjohann.link` holds the same bear scene. */
+  /* `brand-icon.css` in `byjohann.link` holds the same hippo scene. */
   :is([data-template='profile'], a:hover, a:focus-visible) .brand-icon {
     @media (prefers-reduced-motion: no-preference) {
-      & :is(.bear, .bear-head, .bear-eyes, .bear-ear) {
-        animation: bear-duck 12.4s step-end infinite;
+      & :is(.hippo, .hippo-head, .hippo-eyes, .hippo-ear) {
+        animation: hippo-duck 12.4s step-end infinite;
       }
 
-      & .bear-head {
-        animation-name: bear-look;
+      & .hippo-head {
+        animation-name: hippo-look;
       }
 
-      & .bear-eyes {
-        animation-name: bear-blink;
+      & .hippo-eyes {
+        animation-name: hippo-blink;
       }
 
-      & .bear-ear {
-        animation-name: bear-ear;
+      & .hippo-ear {
+        animation-name: hippo-ear;
       }
 
       & :is(.ice-tip, .ice-drop) {
@@ -36,7 +36,7 @@
   }
 
   /* One pixel of the drawing is one unit of its `viewBox`. */
-  @keyframes bear-duck {
+  @keyframes hippo-duck {
     0%,
     67.5% {
       transform: none;
@@ -60,7 +60,7 @@
     }
   }
 
-  @keyframes bear-look {
+  @keyframes hippo-look {
     0%,
     53.87% {
       transform: translateX(-1px);
@@ -79,7 +79,7 @@
     }
   }
 
-  @keyframes bear-blink {
+  @keyframes hippo-blink {
     0%,
     13.23%,
     15.16%,
@@ -96,7 +96,7 @@
     }
   }
 
-  @keyframes bear-ear {
+  @keyframes hippo-ear {
     0%,
     33.71%,
     35.48% {
