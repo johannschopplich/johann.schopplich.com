@@ -1,0 +1,110 @@
+@layer components {
+  /* `finanzfluss.svg` in `byjohann.link` holds the same bear scene. */
+  :is([data-template='profile'], a:hover, a:focus-visible) .brand-icon {
+    @media (prefers-reduced-motion: no-preference) {
+      & :is(.bear, .bear-head, .bear-eyes) {
+        animation: bear-duck 10.31s step-end infinite;
+      }
+
+      & .bear-head {
+        animation-name: bear-look;
+      }
+
+      & .bear-eyes {
+        animation-name: bear-blink;
+      }
+
+      & :is(.ice-tip, .ice-drop) {
+        animation: ice-tip 3.55s step-end infinite;
+      }
+
+      & .ice-drop {
+        animation-name: ice-drop;
+      }
+    }
+  }
+
+  /* One pixel of the drawing is one unit of its `viewBox`. */
+  @keyframes bear-duck {
+    0%,
+    51.5% {
+      transform: none;
+    }
+
+    27.93%,
+    50.82% {
+      transform: translateY(2px);
+    }
+
+    28.52%,
+    35.89% {
+      transform: translateY(4px);
+    }
+
+    29.1% {
+      transform: translateY(6px);
+    }
+  }
+
+  @keyframes bear-look {
+    0%,
+    38.8% {
+      transform: translateX(-1px);
+    }
+
+    5.82%,
+    12.51%,
+    46.56% {
+      transform: none;
+    }
+
+    6.69%,
+    42.68% {
+      transform: translateX(1px);
+    }
+  }
+
+  @keyframes bear-blink {
+    0%,
+    15.91%,
+    18.23%,
+    49.08% {
+      opacity: 1;
+    }
+
+    14.84%,
+    17.17%,
+    48.01% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes ice-tip {
+    0%,
+    29.58% {
+      opacity: 1;
+    }
+
+    11.27% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes ice-drop {
+    0% {
+      transform: translateY(1px);
+    }
+
+    14.37% {
+      transform: translateY(2px);
+    }
+
+    18.87% {
+      transform: translateY(3px);
+    }
+
+    29.58% {
+      transform: none;
+    }
+  }
+}
