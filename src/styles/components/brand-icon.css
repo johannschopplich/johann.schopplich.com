@@ -1,9 +1,9 @@
 @layer components {
-  /* `finanzfluss.svg` in `byjohann.link` holds the same bear scene. */
+  /* `brand-icon.css` in `byjohann.link` holds the same bear scene. */
   :is([data-template='profile'], a:hover, a:focus-visible) .brand-icon {
     @media (prefers-reduced-motion: no-preference) {
       & :is(.bear, .bear-head, .bear-eyes) {
-        animation: bear-duck 10.31s step-end infinite;
+        animation: bear-duck 14.31s step-end infinite;
       }
 
       & .bear-head {
@@ -34,54 +34,54 @@
   /* One pixel of the drawing is one unit of its `viewBox`. */
   @keyframes bear-duck {
     0%,
-    51.5% {
+    65.06% {
       transform: none;
     }
 
-    27.93%,
-    50.82% {
+    48.08%,
+    64.57% {
       transform: translateY(2px);
     }
 
-    28.52%,
-    35.89% {
+    48.5%,
+    53.81% {
       transform: translateY(4px);
     }
 
-    29.1% {
+    48.92% {
       transform: translateY(6px);
     }
   }
 
   @keyframes bear-look {
     0%,
-    38.8% {
+    55.9% {
       transform: translateX(-1px);
     }
 
-    5.82%,
-    12.51%,
-    46.56% {
+    4.19%,
+    9.01%,
+    61.5% {
       transform: none;
     }
 
-    6.69%,
-    42.68% {
+    4.82%,
+    58.7% {
       transform: translateX(1px);
     }
   }
 
   @keyframes bear-blink {
     0%,
-    15.91%,
-    18.23%,
-    49.08% {
+    11.46%,
+    13.14%,
+    63.31% {
       opacity: 1;
     }
 
-    14.84%,
-    17.17%,
-    48.01% {
+    10.69%,
+    12.37%,
+    62.54% {
       opacity: 0;
     }
   }
