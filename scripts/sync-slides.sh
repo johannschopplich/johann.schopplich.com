@@ -75,9 +75,8 @@ for slide in "${SLIDES[@]}"; do
   source_path="$REPOS_DIR/$source"
   target_path="$(resolve_target_path "$target")"
 
-  for language in en de; do
-    [[ -f "$target_path.$language.txt" ]] || echo "Write $(basename "$target_path").$language.txt by hand, see AGENTS.md." >&2
-  done
+  [[ -f "$target_path.en.txt" ]] || echo "Write $(basename "$target_path").en.txt by hand, with Template: image, a Uuid, and the English Alt." >&2
+  [[ -f "$target_path.de.txt" ]] || echo "Write $(basename "$target_path").de.txt by hand, with the German Alt." >&2
 
   # A copy carries the time of its source. A target with another time is overwritten, one replaced in the Panel too.
   [[ -f "$target_path" && ! "$source_path" -nt "$target_path" && ! "$source_path" -ot "$target_path" ]] && continue
