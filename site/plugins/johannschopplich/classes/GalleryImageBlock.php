@@ -2,11 +2,13 @@
 
 namespace JohannSchopplich\Website;
 
-class GalleryImageBlock extends ImageBlock
+use Kirby\Cms\Block;
+use Kirby\Cms\File;
+
+class GalleryImageBlock extends Block
 {
-    public function altText(): string
+    public function source(): File|null
     {
-        $alt = $this->isRemote() ? $this->alt() : $this->source()?->alt();
-        return $alt?->value() ?? '';
+        return $this->image()->toFile();
     }
 }

@@ -1,7 +1,6 @@
 <?php
 
 use JohannSchopplich\Website\GalleryImageBlock;
-use Kirby\Cms\File;
 use Kirby\Image\Focus;
 use OzdemirBurak\Iris\Color\Hex;
 
@@ -50,15 +49,14 @@ $rowHeight = $isRowMockupless
   >
     <?php foreach ($slides as $index => ['block' => $block, 'image' => $image, 'mockup' => $mockup]): ?>
       <?php
-      /** @var \Kirby\Cms\File|\Kirby\Filesystem\Asset $image */
-      $alt = $block?->altText() ?? $image->alt()->value() ?? '';
+      /** @var \Kirby\Cms\File $image */
       $isDocument = $mockup === 'document';
       $isBleed = $block?->bleed()->toBool() && in_array($mockup, ['document', 'phone'], true);
       // The frame grows past the cell and slides along the focus point: at the
       // top it runs off the bottom edge, at the bottom off the top edge. It
       // never grows wider than the viewport inside the padding of the cell.
       $bleedFrameClass = 'relative top-[calc(100%*var(--focus-y))] w-fit h-[min(calc(100%*var(--zoom)),calc((100vw-2*var(--cell-px))/var(--ar)))] -translate-y-[calc(100%*var(--focus-y))]';
-      [$focusX, $focusY] = $image instanceof File && $image->focus()->isNotEmpty()
+      [$focusX, $focusY] = $image->focus()->isNotEmpty()
         ? Focus::parse(Focus::normalize($image->focus()->value()))
         : [0.5, 0];
       $frameClass = match ($mockup) {
@@ -128,7 +126,7 @@ $rowHeight = $isRowMockupless
             data-sizes="auto"
             width="<?= $image->width() ?>"
             height="<?= $image->height() ?>"
-            alt="<?= esc($alt, 'attr') ?>"
+            alt="<?= $image->alt()->escape('attr') ?>"
           >
 
           <?php if ($frameClass): ?>
