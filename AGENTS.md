@@ -16,7 +16,7 @@ scripts/sync-slides.sh             # dry run; --apply copies slide files from si
 
 ## Conventions
 
-- An image added outside the Panel gets its content files by hand: `<name>.<ext>.en.txt` with `Template: image`, a `Uuid`, and its `Alt`, and `<name>.<ext>.de.txt` with the German `Alt`.
+- `getkirby/kql` and Kirby Headless serve the sibling repo `byjohann.link`, which queries `/api/kql`; no template here does.
 - A slide file is either a raw subject, such as a photo or a capture, or a graphic that a sibling repo composed. The file of a raw subject holds only the subject: its mockup, bleed, background, and border color are set on its `gallery-image` block. A graphic can get them there too.
 - Code that renders a slide lives in a sibling repo, never here. A slide file from a sibling repo gets an entry in `SLIDES` in `scripts/sync-slides.sh`; a block with `location: web` loads its image by URL and needs none.
 - `uno.config.ts` is the design system in code: parts that several files share or that come in variants, such as buttons, cards, and chips, are shortcuts there. Textures, effects, and animations live there too. A shortcut name that starts with a variant, such as `hover-` or `link-`, generates nothing.

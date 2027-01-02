@@ -1,7 +1,8 @@
 import { prefersReducedMotion } from '../components/_shared'
 
-// Blossom keeps its drag engine off wherever `ontouchmove` exists, so a
-// touchscreen laptop would download it for nothing.
+// Touch stays on native scroll-snap, since a carousel moved by transforms
+// drops frames there. Blossom keeps its drag engine off wherever `ontouchmove`
+// exists, so a touchscreen laptop would download it for nothing.
 const shouldLoadBlossom =
   matchMedia('(hover: hover) and (pointer: fine)').matches && !('ontouchmove' in window)
 
