@@ -18,7 +18,7 @@ scripts/sync-slides.sh             # dry run; --apply copies slide files from si
 
 - Serves the sibling repo `byjohann.link`, which queries `/api/kql`.
 - A slide file is either a raw subject, such as a photo or a capture, or a graphic that a sibling repo composed. The file of a raw subject holds only the subject: its mockup, bleed, background, and border color are set on its `gallery-image` block. A graphic can get them there too.
-- Code that renders a slide lives in a sibling repo, never here. A slide file from a sibling repo gets an entry in `SLIDES` in `scripts/sync-slides.sh`; a block with `location: web` loads its image by URL and needs none.
+- Code that renders a slide lives in a sibling repo, never here. A slide file from a sibling repo gets an entry in `SLIDES` in `scripts/sync-slides.sh`.
 - `uno.config.ts` is the design system in code: parts that several files share or that come in variants, such as buttons, cards, and chips, are shortcuts there. Textures, effects, and animations live there too. A shortcut name that starts with a variant, such as `hover-` or `link-`, generates nothing.
 - Every other style goes into the markup as classes. A long chain repeated in one file becomes a PHP variable, markup repeated across files a snippet.
 - `src/styles/components/*.css` holds what the config expresses poorly, such as nested selectors, `@supports`, `@starting-style`, and markup UnoCSS doesn't scan.
