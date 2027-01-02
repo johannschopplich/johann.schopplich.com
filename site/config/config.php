@@ -1,7 +1,11 @@
 <?php
 
+use Kirby\Cms\App;
 use Kirby\Cms\File;
 use Kirby\Cms\Page;
+use Kirby\Cms\User;
+use Kirby\Cms\Users;
+use Kirby\Content\Field;
 
 return [
 
@@ -59,7 +63,21 @@ return [
     ],
 
     'kql' => [
-        'auth' => 'bearer'
+        'auth' => 'bearer',
+        'classes' => [
+            'blocked' => [
+                User::class,
+                Users::class
+            ]
+        ],
+        'methods' => [
+            'blocked' => [
+                App::class . '::user',
+                App::class . '::users',
+                Field::class . '::toUser',
+                Field::class . '::toUsers'
+            ]
+        ]
     ],
 
     'headless' => [
